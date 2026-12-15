@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import SpMark from './SpMark.astro';
 import { localePath, locales, localeNames, switchLocale, type Locale } from '../lib/i18n';
 import { t } from '../lib/ui';
 
@@ -20,7 +21,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="container">
     <a class="logo" href={localePath(locale, '/')}>
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 18 L11 4 L19 18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="3" cy="18" r="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="19" cy="18" r="3" fill="var(--accent)"/></svg>
+      <SpMark />
       Roadmap Hub
     </a>
     <nav class="nav" aria-label={t(locale, 'nav.main')}>

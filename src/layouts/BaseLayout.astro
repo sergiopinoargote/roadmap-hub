@@ -8,6 +8,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { locales, switchLocale, type Locale } from '../lib/i18n';
 import { t } from '../lib/ui';
+import { author, siteName } from '../lib/site';
 
 interface Props {
   title: string;
@@ -25,21 +26,16 @@ const path = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="author" content={author.name + ' (SP)'} />
+    <meta name="copyright" content={`© ${new Date().getFullYear()} ${author.name}`} />
+    <meta name="generator" content={siteName} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="me" href={author.github} />
+    <link rel="author" href={author.github} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={switchLocale(path, l)} />)}
     <title>{fullTitle}</title>
-    <script is:inline>
-      try {
-        const t = localStorage.getItem('rh:theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-        // A language chosen earlier applies when an unprefixed (English) page is opened directly.
-        const lang = localStorage.getItem('rh:lang');
-        const first = location.pathname.split('/')[1];
-        if ((lang === 'es' || lang === 'it') && first !== 'es' && first !== 'it') {
-          location.replace('/' + lang + location.pathname + location.search + location.hash);
-        }
-      } catch {}
-    </script>
+    <script is:inline src="/boot.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">{t(locale, 'nav.skip')}</a>

@@ -68,3 +68,13 @@ The site is available in English (`/`), Spanish (`/es/`) and Italian (`/it/`). T
 - Content translations are overlays in `src/content/i18n/<lang>/`. Resources (links), ids, order and quiz answers stay English-owned, so a translation only holds titles and text.
 - A missing translation falls back to English. `pnpm validate` checks that translated ids, topic names and option counts match the English source.
 - The translations were written with AI help, so a native review is welcome.
+
+## Security and legal
+
+- Every page carries a Content-Security-Policy (added by Astro with hashes). `public/_headers` adds HSTS, `nosniff`, Referrer-Policy, Permissions-Policy and `frame-ancestors 'none'` for Netlify and Cloudflare Pages. On another host, set the same headers in its configuration.
+- No cookies, no analytics, no third-party requests. Legal pages (privacy, terms, cookies) are in `src/lib/legal.ts`, in all three languages.
+- `SECURITY.md` explains how to report a problem. `public/.well-known/security.txt` expires on 2027-12-15: renew it before then.
+- `pnpm audit:prod` checks dependencies. CI runs it weekly, and Dependabot opens update pull requests.
+- Code is MIT. Written content is CC BY 4.0, credit "Sergio Pinoargote (SP)". See `LICENSE`.
+- Code blocks are not syntax-coloured, because colouring needs inline styles that the policy blocks.
+- Known audit notes: three moderate advisories in `css-what` come through Astro's build tool `svgo`. They only affect the build, not the published site. CI fails on high severity or above; update Astro when a patched release is out.

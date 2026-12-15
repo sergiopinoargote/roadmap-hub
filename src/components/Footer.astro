@@ -1,16 +1,47 @@
 ---
 import { localePath, type Locale } from '../lib/i18n';
 import { t } from '../lib/ui';
+import SpMark from './SpMark.astro';
+import { author } from '../lib/site';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <p>{t(locale, 'footer.line')}</p>
-    <p><a href={localePath(locale, '/contributing')}>{t(locale, 'footer.link')}</a></p>
+    <div>
+      <p>{t(locale, 'footer.line')}</p>
+      <p><a href={localePath(locale, '/contributing')}>{t(locale, 'footer.link')}</a></p>
+    </div>
+    <div class="sp-sign">
+      <p class="sp-line">
+        <SpMark size={20} />
+        <span>{t(locale, 'footer.madeBy', { name: `${author.name} (SP)` })}</span>
+      </p>
+      <p>
+        <a href={author.github} rel="noopener noreferrer">GitHub</a> ·
+        <a href={author.linkedin} rel="noopener noreferrer">LinkedIn</a>
+      </p>
+      <p>© {year} {author.name}</p>
+      <nav class="legal-links" aria-label={t(locale, 'footer.legal')}>
+        <a href={localePath(locale, '/privacy')}>{t(locale, 'legal.privacy.nav')}</a> ·
+        <a href={localePath(locale, '/terms')}>{t(locale, 'legal.terms.nav')}</a> ·
+        <a href={localePath(locale, '/cookies')}>{t(locale, 'legal.cookies.nav')}</a>
+      </nav>
+    </div>
   </div>
 </footer>
+
+<style is:global>
+  .site-footer .sp-sign { text-align: right; }
+  .site-footer .sp-sign p { margin-left: auto; }
+  .site-footer .sp-line { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; color: var(--fg); font-weight: 600; }
+  @media (max-width: 40rem) {
+    .site-footer .sp-sign { text-align: left; }
+    .site-footer .sp-line { justify-content: flex-start; }
+  }
+</style>

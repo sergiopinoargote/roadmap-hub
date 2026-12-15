@@ -1,0 +1,9 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { localeStaticPaths } from '../../lib/paths';
+
+export const getStaticPaths = localeStaticPaths;
+const { locale } = Astro.props;
+---
+
+<LegalPage locale={locale} doc="privacy" />

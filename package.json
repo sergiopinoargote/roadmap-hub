@@ -14,7 +14,8 @@
     "check": "astro check",
     "test": "vitest run",
     "validate": "tsx scripts/validate-content.ts",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "audit:prod": "pnpm audit --prod --audit-level=high"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -29,5 +30,8 @@
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "vitest": "^5.1.2"
-  }
+  },
+  "author": "Sergio Pinoargote (SP) <https://github.com/sergiopinoargote>",
+  "license": "MIT",
+  "homepage": "https://github.com/sergiopinoargote"
 }

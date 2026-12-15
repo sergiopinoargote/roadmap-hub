@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legal, type LegalDoc } from '../lib/legal';
+import { legalUpdated } from '../lib/site';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  doc: LegalDoc;
+}
+const { locale, doc } = Astro.props;
+const text = legal[locale][doc];
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(legalUpdated));
+---
+
+<BaseLayout title={text.title} description={text.meta} locale={locale}>
+  <article class="section container prose">
+    <h1>{text.title}</h1>
+    <p class="muted">{text.updatedLabel}: <time datetime={legalUpdated}>{date}</time></p>
+    {
+      text.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.p.map((line) => <p>{line}</p>)}
+        </section>
+      ))
+    }
+  </article>
+</BaseLayout>
