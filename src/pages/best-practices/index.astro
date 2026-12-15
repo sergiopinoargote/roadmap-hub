@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const areas = (await getCollection('practices')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Best practices" description="Short guides on habits that make software easier to run, read and change.">
+  <section class="section container">
+    <h1>Best practices</h1>
+    <p class="muted">Short guides with concrete do and don't examples. Each one takes about five minutes to read.</p>
+    <ul class="roadmap-list">
+      {areas.map((a) => (
+        <li>
+          <a class="roadmap-item" href={`/best-practices/${a.id}`}>
+            <span class="dot" aria-hidden="true" />
+            <h3>{a.data.title}</h3>
+            <p>{a.data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
