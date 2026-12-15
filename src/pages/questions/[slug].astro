@@ -1,0 +1,148 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const sets = await getCollection('questions');
+  return sets.map((set) => ({ params: { slug: set.id }, props: { set } }));
+}
+
+const { set } = Astro.props;
+const roadmap = await getEntry('roadmaps', set.id);
+const topics = Object.fromEntries(
+  (roadmap?.data.sections ?? []).flatMap((s) => s.topics.map((t) => [t.id, t.title] as const)),
+);
+const payload = { slug: set.id, questions: set.data.questions, topics };
+const name = roadmap?.data.title ?? set.id;
+---
+
+<BaseLayout title={`${name} questions`} description={`Practice questions for the ${name} roadmap.`}>
+  <section class="section container quiz">
+    <p class="muted"><a href="/questions">All questions</a></p>
+    <h1>{name} questions</h1>
+    <div id="quiz" aria-live="polite"><noscript>This quiz needs JavaScript.</noscript></div>
+    <script type="application/json" id="quiz-data" set:html={JSON.stringify(payload)} />
+  </section>
+</BaseLayout>
+
+<script>
+  import { scoreQuiz } from '../../lib/quiz';
+  import type { Question } from '../../lib/schemas';
+
+  type Payload = { slug: string; questions: Question[]; topics: Record<string, string> };
+  const root = document.querySelector<HTMLElement>('#quiz');
+  const raw = document.querySelector('#quiz-data')?.textContent;
+
+  if (root && raw) {
+    const { slug, questions, topics } = JSON.parse(raw) as Payload;
+    const answers: (number | null)[] = questions.map(() => null);
+    let index = 0;
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) => {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+
+    function renderQuestion(): void {
+      const q = questions[index];
+      if (!q) return;
+      const wrap = el('div');
+      wrap.append(el('p', `Question ${index + 1} of ${questions.length}`, 'muted'));
+      const form = el('form');
+      const fieldset = el('fieldset');
+      fieldset.append(el('legend', q.prompt));
+      q.options.forEach((option, i) => {
+        const label = el('label', undefined, 'option');
+        const input = el('input');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.value = String(i);
+        label.append(input, el('span', option));
+        fieldset.append(label);
+      });
+      const feedback = el('p', undefined, 'feedback');
+      feedback.setAttribute('role', 'status');
+      const button = el('button', 'Check answer', 'btn btn--primary');
+      button.type = 'submit';
+      let checked = false;
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (checked) {
+          index += 1;
+          if (index < questions.length) renderQuestion();
+          else renderResults();
+          return;
+        }
+        const picked = fieldset.querySelector<HTMLInputElement>('input:checked');
+        if (!picked) {
+          feedback.textContent = 'Pick an answer first.';
+          return;
+        }
+        const value = Number(picked.value);
+        answers[index] = value;
+        checked = true;
+        for (const input of fieldset.querySelectorAll('input')) input.disabled = true;
+        const correct = value === q.answer;
+        feedback.textContent = `${correct ? 'Correct.' : `Not quite. The answer is "${q.options[q.answer] ?? ''}".`} ${q.explanation}`;
+        feedback.className = `feedback ${correct ? 'ok' : 'miss'}`;
+        button.textContent = index === questions.length - 1 ? 'See results' : 'Next question';
+      });
+
+      form.append(fieldset, feedback, button);
+      wrap.append(form);
+      root!.replaceChildren(wrap);
+      fieldset.querySelector('input')?.focus();
+    }
+
+    function renderResults(): void {
+      const result = scoreQuiz(questions, answers);
+      const wrap = el('div');
+      const heading = el('h2', `You got ${result.correct} of ${result.total}.`);
+      heading.tabIndex = -1;
+      wrap.append(heading);
+      if (result.missedTopicIds.length > 0) {
+        wrap.append(el('p', 'Review these topics:'));
+        const ul = el('ul');
+        for (const id of result.missedTopicIds) {
+          const li = el('li');
+          const a = el('a', topics[id] ?? id);
+          a.href = `/roadmaps/${slug}#${id}`;
+          li.append(a);
+          ul.append(li);
+        }
+        wrap.append(ul);
+      } else {
+        wrap.append(el('p', 'No topics to review. Nice work.'));
+      }
+      const retry = el('button', 'Try again', 'btn');
+      retry.type = 'button';
+      retry.addEventListener('click', () => {
+        answers.fill(null);
+        index = 0;
+        renderQuestion();
+      });
+      wrap.append(retry);
+      root!.replaceChildren(wrap);
+      heading.focus();
+    }
+
+    renderQuestion();
+  }
+</script>
+
+<style is:global>
+  .quiz fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+  .quiz legend { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.9rem; max-width: 40rem; }
+  .quiz .feedback { min-height: 1.5em; max-width: 40rem; }
+  .quiz .feedback.ok { color: #0e7c55; }
+  .quiz .feedback.miss { color: #b3261e; }
+  :root[data-theme='dark'] .quiz .feedback.ok { color: #4ade9b; }
+  :root[data-theme='dark'] .quiz .feedback.miss { color: #ff8a80; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .quiz .feedback.ok { color: #4ade9b; }
+    :root:not([data-theme='light']) .quiz .feedback.miss { color: #ff8a80; }
+  }
+</style>

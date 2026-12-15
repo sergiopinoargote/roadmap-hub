@@ -1,0 +1,32 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What does a browser receive from a server when it loads a normal web page?",
+      "options": [
+        "HTML that describes the page",
+        "A compiled desktop program",
+        "Only an image of the page"
+      ],
+      "answer": 0,
+      "explanation": "The server responds with HTML. The browser then requests the CSS, JavaScript and images that the HTML points to.",
+      "topicId": "how-the-web-works"
+    },
+    {
+      "id": "q2",
+      "prompt": "Which element is the best choice for the main heading of a page?",
+      "options": ["<div class=\"big\">", "<h1>", "<b>"],
+      "answer": 1,
+      "explanation": "<h1> tells browsers, search engines and screen readers that this is the main heading. A styled div says nothing about meaning.",
+      "topicId": "html"
+    },
+    {
+      "id": "q3",
+      "prompt": "Which CSS feature is designed for laying out items in rows and columns at the same time?",
+      "options": ["Grid", "Float", "Position: fixed"],
+      "answer": 0,
+      "explanation": "CSS Grid is a two-dimensional layout system. Flexbox handles one direction at a time.",
+      "topicId": "css"
+    }
+  ]
+}
