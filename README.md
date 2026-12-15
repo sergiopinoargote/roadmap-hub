@@ -47,7 +47,8 @@ Resource types: `article`, `video`, `docs`, `course`, `book`. Links must start w
 ## Structure
 
 ```text
-src/content/     roadmaps, topics, questions, practices
+src/content/     roadmaps, topics, questions, practices (English)
+src/content/i18n translation overlays: i18n/<es|it>/{roadmaps,topics,questions,practices}
 src/lib/         schemas and pure logic (tested)
 src/pages/       routes
 src/scripts/     small browser scripts (roadmap panel, theme)
@@ -58,3 +59,12 @@ scripts/         content validator
 
 - Progress ("mark as done") and the theme are stored in the visitor's browser only.
 - External links were written from official documentation but not machine-checked. If you find a broken one, please fix it in the topic file.
+
+## Languages
+
+The site is available in English (`/`), Spanish (`/es/`) and Italian (`/it/`). The header switcher remembers the choice.
+
+- UI strings live in `src/lib/ui.ts`.
+- Content translations are overlays in `src/content/i18n/<lang>/`. Resources (links), ids, order and quiz answers stay English-owned, so a translation only holds titles and text.
+- A missing translation falls back to English. `pnpm validate` checks that translated ids, topic names and option counts match the English source.
+- The translations were written with AI help, so a native review is welcome.

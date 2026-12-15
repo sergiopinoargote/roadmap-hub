@@ -1,0 +1,135 @@
+{
+  "title": "Frontend",
+  "description": "Construye la parte de la web que la gente ve y toca: páginas, estilos, interacción y rendimiento.",
+  "sections": [
+    {
+      "title": "Fundamentos de la web",
+      "topics": [
+        {
+          "id": "how-the-web-works",
+          "title": "Cómo funciona la web"
+        },
+        {
+          "id": "html",
+          "title": "HTML"
+        },
+        {
+          "id": "semantic-html",
+          "title": "HTML semántico"
+        },
+        {
+          "id": "forms",
+          "title": "Formularios"
+        },
+        {
+          "id": "css",
+          "title": "CSS"
+        }
+      ]
+    },
+    {
+      "title": "Maquetación y diseño",
+      "topics": [
+        {
+          "id": "box-model",
+          "title": "El modelo de caja"
+        },
+        {
+          "id": "flexbox",
+          "title": "Flexbox"
+        },
+        {
+          "id": "grid",
+          "title": "CSS Grid"
+        },
+        {
+          "id": "responsive-design",
+          "title": "Diseño responsive"
+        }
+      ]
+    },
+    {
+      "title": "JavaScript en el navegador",
+      "topics": [
+        {
+          "id": "javascript",
+          "title": "JavaScript"
+        },
+        {
+          "id": "dom",
+          "title": "El DOM"
+        },
+        {
+          "id": "events",
+          "title": "Eventos"
+        },
+        {
+          "id": "fetch-api",
+          "title": "Fetch y APIs"
+        },
+        {
+          "id": "async-javascript",
+          "title": "JavaScript asíncrono"
+        },
+        {
+          "id": "modules",
+          "title": "Módulos ES"
+        },
+        {
+          "id": "typescript",
+          "title": "TypeScript"
+        }
+      ]
+    },
+    {
+      "title": "Herramientas y frameworks",
+      "topics": [
+        {
+          "id": "git",
+          "title": "Git y control de versiones"
+        },
+        {
+          "id": "package-managers",
+          "title": "Gestores de paquetes"
+        },
+        {
+          "id": "build-tools",
+          "title": "Herramientas de compilación"
+        },
+        {
+          "id": "react",
+          "title": "Un framework de UI"
+        }
+      ]
+    },
+    {
+      "title": "Calidad",
+      "topics": [
+        {
+          "id": "accessibility",
+          "title": "Accesibilidad"
+        },
+        {
+          "id": "performance",
+          "title": "Rendimiento web"
+        },
+        {
+          "id": "devtools",
+          "title": "DevTools del navegador"
+        },
+        {
+          "id": "testing",
+          "title": "Pruebas"
+        },
+        {
+          "id": "web-security",
+          "title": "Seguridad web"
+        },
+        {
+          "id": "seo",
+          "title": "Conceptos básicos de SEO"
+        }
+      ]
+    }
+  ]
+}

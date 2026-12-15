@@ -1,0 +1,110 @@
+{
+  "title": "DevOps",
+  "description": "Entrega software de forma fiable automatizando compilaciones, infraestructura, despliegues y monitorización.",
+  "sections": [
+    {
+      "title": "Fundamentos",
+      "topics": [
+        {
+          "id": "what-is-devops",
+          "title": "Qué es DevOps"
+        },
+        {
+          "id": "linux-basics",
+          "title": "Conceptos básicos de Linux"
+        },
+        {
+          "id": "shell-scripting",
+          "title": "Scripts de shell"
+        },
+        {
+          "id": "networking",
+          "title": "Conceptos básicos de redes"
+        },
+        {
+          "id": "git",
+          "title": "Git"
+        }
+      ]
+    },
+    {
+      "title": "Construir y entregar",
+      "topics": [
+        {
+          "id": "ci-cd",
+          "title": "Pipelines de CI/CD"
+        },
+        {
+          "id": "docker",
+          "title": "Contenedores y Docker"
+        },
+        {
+          "id": "registries",
+          "title": "Registros de contenedores"
+        },
+        {
+          "id": "deployment-strategies",
+          "title": "Estrategias de despliegue"
+        }
+      ]
+    },
+    {
+      "title": "Infraestructura",
+      "topics": [
+        {
+          "id": "kubernetes",
+          "title": "Kubernetes"
+        },
+        {
+          "id": "terraform",
+          "title": "Infraestructura como código"
+        },
+        {
+          "id": "config-management",
+          "title": "Gestión de configuración"
+        },
+        {
+          "id": "cloud-providers",
+          "title": "Proveedores de nube"
+        },
+        {
+          "id": "gitops",
+          "title": "GitOps"
+        }
+      ]
+    },
+    {
+      "title": "Operar",
+      "topics": [
+        {
+          "id": "monitoring",
+          "title": "Monitorización y métricas"
+        },
+        {
+          "id": "logging",
+          "title": "Registros"
+        },
+        {
+          "id": "alerting",
+          "title": "Alertas y guardias"
+        },
+        {
+          "id": "secrets",
+          "title": "Gestión de secretos"
+        },
+        {
+          "id": "security-scanning",
+          "title": "Escaneo de seguridad"
+        },
+        {
+          "id": "incident-response",
+          "title": "Respuesta a incidentes"
+        },
+        {
+          "id": "sre-practices",
+          "title": "Prácticas de SRE"
+        }
+      ]
+    }
+  ]
+}

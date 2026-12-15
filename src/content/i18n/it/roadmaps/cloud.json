@@ -1,0 +1,110 @@
+{
+  "title": "Cloud computing",
+  "description": "Impara a eseguire le applicazioni sulle piattaforme cloud in modo sicuro, affidabile e a un costo sensato.",
+  "sections": [
+    {
+      "title": "Fondamenti del cloud",
+      "topics": [
+        {
+          "id": "cloud-concepts",
+          "title": "Concetti del cloud"
+        },
+        {
+          "id": "service-models",
+          "title": "IaaS, PaaS e SaaS"
+        },
+        {
+          "id": "regions-zones",
+          "title": "Regioni e zone di disponibilità"
+        },
+        {
+          "id": "shared-responsibility",
+          "title": "Responsabilità condivisa"
+        }
+      ]
+    },
+    {
+      "title": "Servizi principali",
+      "topics": [
+        {
+          "id": "iam",
+          "title": "Gestione di identità e accessi"
+        },
+        {
+          "id": "virtual-machines",
+          "title": "Macchine virtuali"
+        },
+        {
+          "id": "serverless",
+          "title": "Funzioni serverless"
+        },
+        {
+          "id": "containers-cloud",
+          "title": "Container nel cloud"
+        },
+        {
+          "id": "object-storage",
+          "title": "Archiviazione a oggetti"
+        },
+        {
+          "id": "managed-databases",
+          "title": "Database gestiti"
+        },
+        {
+          "id": "messaging",
+          "title": "Code e messaggistica"
+        }
+      ]
+    },
+    {
+      "title": "Reti",
+      "topics": [
+        {
+          "id": "vpc",
+          "title": "Reti virtuali"
+        },
+        {
+          "id": "dns-cdn",
+          "title": "DNS e CDN"
+        },
+        {
+          "id": "load-balancers",
+          "title": "Load balancer"
+        }
+      ]
+    },
+    {
+      "title": "Operare nel cloud",
+      "topics": [
+        {
+          "id": "iac",
+          "title": "Infrastruttura come codice"
+        },
+        {
+          "id": "monitoring",
+          "title": "Monitoraggio e logging"
+        },
+        {
+          "id": "cost-management",
+          "title": "Gestione dei costi"
+        },
+        {
+          "id": "high-availability",
+          "title": "Alta disponibilità"
+        },
+        {
+          "id": "disaster-recovery",
+          "title": "Backup e disaster recovery"
+        },
+        {
+          "id": "well-architected",
+          "title": "Progettazione well-architected"
+        },
+        {
+          "id": "cloud-native",
+          "title": "Cloud-native e multi-cloud"
+        }
+      ]
+    }
+  ]
+}

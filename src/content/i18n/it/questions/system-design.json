@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Cosa devi fare per prima cosa quando ti chiedono di progettare un sistema?",
+      "options": [
+        "Scegliere un database",
+        "Disegnare i server",
+        "Chiarire i requisiti e la scala"
+      ],
+      "explanation": "I requisiti e la scala determinano quasi tutte le scelte successive."
+    },
+    {
+      "id": "q2",
+      "prompt": "Qual è un motivo comune per iniziare con un monolite?",
+      "options": [
+        "È più semplice da costruire e gestire",
+        "I microservizi non sono permessi",
+        "Scala sempre meglio"
+      ],
+      "explanation": "Un monolite ha meno parti in movimento, quindi puoi dividerlo più avanti quando emerge un'esigenza reale."
+    },
+    {
+      "id": "q3",
+      "prompt": "Cosa fa un load balancer?",
+      "options": [
+        "Memorizza i dati degli utenti",
+        "Distribuisce le richieste tra i server e salta quelli non funzionanti",
+        "Comprime le immagini"
+      ],
+      "explanation": "Evita che un singolo server si sovraccarichi e migliora la disponibilità."
+    },
+    {
+      "id": "q4",
+      "prompt": "Quale problema è la parte più difficile del caching?",
+      "options": [
+        "Scrivere i dati",
+        "Dare un nome alla cache",
+        "Decidere quando i dati in cache sono obsoleti"
+      ],
+      "explanation": "I dati obsoleti causano bug, quindi serve un piano chiaro di scadenza o invalidazione."
+    },
+    {
+      "id": "q5",
+      "prompt": "A cosa serve principalmente una CDN?",
+      "options": [
+        "Servire file statici da posizioni vicine agli utenti",
+        "Eseguire database",
+        "Inviare email"
+      ],
+      "explanation": "Le CDN riducono la latenza mettendo in cache i contenuti vicino al visitatore."
+    },
+    {
+      "id": "q6",
+      "prompt": "Cos'è lo sharding?",
+      "options": [
+        "Dividere i dati tra più server",
+        "Copiare i dati in un backup",
+        "Comprimere il database"
+      ],
+      "explanation": "Ogni shard contiene una parte dei dati, il che permette a spazio e traffico di crescere oltre una macchina."
+    },
+    {
+      "id": "q7",
+      "prompt": "Durante una partizione di rete, tra cosa deve scegliere un sistema distribuito?",
+      "options": [
+        "Velocità e costo",
+        "Coerenza e disponibilità",
+        "Sicurezza e usabilità"
+      ],
+      "explanation": "Il teorema CAP dice che non puoi avere sia piena coerenza sia disponibilità mentre la rete è divisa."
+    },
+    {
+      "id": "q8",
+      "prompt": "Perché rendere le operazioni idempotenti?",
+      "options": [
+        "Così i nuovi tentativi non ripetono l'effetto",
+        "Così girano più velocemente",
+        "Così usano meno memoria"
+      ],
+      "explanation": "Se una richiesta viene ripetuta dopo un timeout, un'operazione idempotente dà lo stesso risultato."
+    },
+    {
+      "id": "q9",
+      "prompt": "Cosa fa un circuit breaker?",
+      "options": [
+        "Cifra il traffico",
+        "Smette per un po' di chiamare un servizio che sta fallendo",
+        "Aggiunge più server"
+      ],
+      "explanation": "Impedisce che una dipendenza guasta trascini giù tutto il resto."
+    },
+    {
+      "id": "q10",
+      "prompt": "Come si elimina un punto singolo di guasto?",
+      "options": [
+        "Comprando un server più grande",
+        "Eseguendo copie ridondanti in zone separate",
+        "Spegnendo il monitoraggio"
+      ],
+      "explanation": "La ridondanza significa che un singolo guasto non manda giù l'intero sistema."
+    }
+  ]
+}

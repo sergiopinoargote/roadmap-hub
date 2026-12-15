@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "¿Cuál es el objetivo principal de DevOps?",
+      "options": [
+        "Separar a los desarrolladores de operaciones",
+        "Entregar cambios pequeños de forma rápida y fiable mediante responsabilidad compartida y automatización",
+        "Sustituir las pruebas por monitorización"
+      ],
+      "explanation": "DevOps conecta la construcción y la operación del software para que los equipos lancen con frecuencia y con confianza."
+    },
+    {
+      "id": "q2",
+      "prompt": "¿Qué comando muestra los permisos de los archivos de un directorio?",
+      "options": [
+        "ls -l",
+        "cd -p",
+        "rm -a"
+      ],
+      "explanation": "ls -l lista los archivos con su propietario, grupo y bits de permisos."
+    },
+    {
+      "id": "q3",
+      "prompt": "¿Qué hace DNS?",
+      "options": [
+        "Cifra el tráfico web",
+        "Traduce nombres de dominio en direcciones IP",
+        "Equilibra la carga de los servidores"
+      ],
+      "explanation": "DNS permite a las personas usar nombres como example.com mientras los equipos se conectan con direcciones IP."
+    },
+    {
+      "id": "q4",
+      "prompt": "¿Qué hace la integración continua en cada cambio?",
+      "options": [
+        "Lo compila y lo prueba automáticamente",
+        "Borra las ramas antiguas",
+        "Reescribe el historial de commits"
+      ],
+      "explanation": "La CI detecta pronto los cambios rotos al ejecutar la compilación y las pruebas cada vez."
+    },
+    {
+      "id": "q5",
+      "prompt": "¿Por qué usar contenedores?",
+      "options": [
+        "Hacen que el código se ejecute más rápido que de forma nativa",
+        "Empaquetan una aplicación con sus dependencias para que funcione igual en todas partes",
+        "Eliminan la necesidad de un sistema operativo"
+      ],
+      "explanation": "La misma imagen se ejecuta en un portátil, en un servidor de pruebas y en producción."
+    },
+    {
+      "id": "q6",
+      "prompt": "¿Qué es un lanzamiento canary?",
+      "options": [
+        "Enviar primero una pequeña parte del tráfico a la nueva versión",
+        "Desplegar solo los viernes",
+        "Borrar la versión antigua antes de que arranque la nueva"
+      ],
+      "explanation": "Un canary limita el daño si la nueva versión tiene un problema."
+    },
+    {
+      "id": "q7",
+      "prompt": "¿Qué hace principalmente Kubernetes?",
+      "options": [
+        "Compilar código fuente",
+        "Ejecutar y escalar contenedores en varias máquinas",
+        "Almacenar datos relacionales"
+      ],
+      "explanation": "Programa los contenedores, reinicia los que fallan y reparte el tráfico entre ellos."
+    },
+    {
+      "id": "q8",
+      "prompt": "¿Cuál es el principal beneficio de la infraestructura como código?",
+      "options": [
+        "Los servidores se vuelven gratis",
+        "La infraestructura se vuelve revisable y repetible",
+        "Nadie necesita aprender la nube"
+      ],
+      "explanation": "Los cambios pasan por el control de versiones, así que puedes revisarlos y recrear el entorno."
+    },
+    {
+      "id": "q9",
+      "prompt": "¿Dónde debe guardarse una clave de API?",
+      "options": [
+        "En el repositorio de Git",
+        "En un comentario del Dockerfile",
+        "En un gestor de secretos o una variable de entorno protegida"
+      ],
+      "explanation": "Todo lo que se sube a Git puede filtrarse. Los gestores de secretos controlan el acceso y permiten la rotación."
+    },
+    {
+      "id": "q10",
+      "prompt": "¿Cuál es la primera prioridad durante un incidente?",
+      "options": [
+        "Encontrar quién lo causó",
+        "Restablecer el servicio para los usuarios",
+        "Escribir el informe final"
+      ],
+      "explanation": "Primero restablece el servicio, luego investiga la causa y escribe una revisión sin culpas."
+    }
+  ]
+}

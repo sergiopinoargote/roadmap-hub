@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Qual è l'obiettivo principale di DevOps?",
+      "options": [
+        "Separare gli sviluppatori dalle operations",
+        "Consegnare piccole modifiche in modo rapido e affidabile attraverso responsabilità condivisa e automazione",
+        "Sostituire i test con il monitoraggio"
+      ],
+      "explanation": "DevOps collega la costruzione e l'esecuzione del software così i team possono rilasciare spesso e con fiducia."
+    },
+    {
+      "id": "q2",
+      "prompt": "Quale comando mostra i permessi dei file in una directory?",
+      "options": [
+        "ls -l",
+        "cd -p",
+        "rm -a"
+      ],
+      "explanation": "ls -l elenca i file con proprietario, gruppo e bit dei permessi."
+    },
+    {
+      "id": "q3",
+      "prompt": "Cosa fa il DNS?",
+      "options": [
+        "Cifra il traffico web",
+        "Traduce i nomi di dominio in indirizzi IP",
+        "Bilancia il carico dei server"
+      ],
+      "explanation": "Il DNS permette alle persone di usare nomi come example.com mentre i computer si collegano tramite indirizzi IP."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cosa fa l'integrazione continua a ogni modifica?",
+      "options": [
+        "La compila e la testa automaticamente",
+        "Elimina i vecchi branch",
+        "Riscrive la cronologia dei commit"
+      ],
+      "explanation": "La CI individua presto le modifiche che rompono qualcosa eseguendo ogni volta build e test."
+    },
+    {
+      "id": "q5",
+      "prompt": "Perché usare i container?",
+      "options": [
+        "Fanno girare il codice più velocemente del nativo",
+        "Impacchettano un'app con le sue dipendenze così gira allo stesso modo ovunque",
+        "Eliminano il bisogno di un sistema operativo"
+      ],
+      "explanation": "La stessa immagine gira su un portatile, su un server di test e in produzione."
+    },
+    {
+      "id": "q6",
+      "prompt": "Cos'è un rilascio canary?",
+      "options": [
+        "Inviare prima una piccola quota di traffico alla nuova versione",
+        "Distribuire solo il venerdì",
+        "Eliminare la vecchia versione prima che parta la nuova"
+      ],
+      "explanation": "Un canary limita i danni se la nuova versione ha un problema."
+    },
+    {
+      "id": "q7",
+      "prompt": "Cosa fa principalmente Kubernetes?",
+      "options": [
+        "Compila il codice sorgente",
+        "Esegue e scala i container su più macchine",
+        "Memorizza dati relazionali"
+      ],
+      "explanation": "Pianifica i container, riavvia quelli che falliscono e bilancia il traffico tra di essi."
+    },
+    {
+      "id": "q8",
+      "prompt": "Qual è il vantaggio principale dell'infrastruttura come codice?",
+      "options": [
+        "I server diventano gratuiti",
+        "L'infrastruttura diventa verificabile e ripetibile",
+        "Nessuno deve imparare il cloud"
+      ],
+      "explanation": "Le modifiche passano dal controllo di versione, quindi puoi verificarle e ricreare l'ambiente."
+    },
+    {
+      "id": "q9",
+      "prompt": "Dove va conservata una chiave API?",
+      "options": [
+        "Nel repository Git",
+        "In un commento nel Dockerfile",
+        "In un gestore di segreti o in una variabile d'ambiente protetta"
+      ],
+      "explanation": "Tutto ciò che viene committato su Git può trapelare. I gestori di segreti controllano l'accesso e permettono la rotazione."
+    },
+    {
+      "id": "q10",
+      "prompt": "Qual è la prima priorità durante un incidente?",
+      "options": [
+        "Trovare chi l'ha causato",
+        "Ripristinare il servizio per gli utenti",
+        "Scrivere il rapporto finale"
+      ],
+      "explanation": "Ripristina prima il servizio, poi indaga sulla causa e scrivi una revisione senza colpe."
+    }
+  ]
+}

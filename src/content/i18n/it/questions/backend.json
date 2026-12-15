@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Quale codice di stato indica che la risorsa richiesta non esiste?",
+      "options": [
+        "403",
+        "404",
+        "500"
+      ],
+      "explanation": "404 significa \"non trovato\". 403 significa che il chiamante è noto ma non autorizzato, e 500 significa che il server stesso ha avuto un guasto."
+    },
+    {
+      "id": "q2",
+      "prompt": "Quale URL segue meglio le convenzioni REST per leggere l'ordine 42?",
+      "options": [
+        "GET /getOrder?id=42",
+        "POST /orders/read/42",
+        "GET /orders/42"
+      ],
+      "explanation": "REST usa sostantivi per le risorse e lascia che sia il metodo HTTP a descrivere l'azione."
+    },
+    {
+      "id": "q3",
+      "prompt": "Perché un server deve validare l'input anche se lo ha già fatto il browser?",
+      "options": [
+        "I client possono inviare qualsiasi richiesta senza usare la tua pagina",
+        "I browser non validano mai nulla",
+        "La validazione rende le risposte più piccole"
+      ],
+      "explanation": "Chiunque può inviare richieste direttamente alla tua API, quindi solo i controlli lato server ti proteggono."
+    },
+    {
+      "id": "q4",
+      "prompt": "Qual è la differenza tra autenticazione e autorizzazione?",
+      "options": [
+        "Significano la stessa cosa",
+        "L'autenticazione dimostra chi sei, l'autorizzazione decide cosa puoi fare",
+        "L'autorizzazione avviene solo nel browser"
+      ],
+      "explanation": "Prima il server identifica il chiamante, poi controlla i permessi per ogni azione."
+    },
+    {
+      "id": "q5",
+      "prompt": "Quale flag del cookie impedisce a JavaScript di leggerlo?",
+      "options": [
+        "Secure",
+        "SameSite",
+        "HttpOnly"
+      ],
+      "explanation": "HttpOnly nasconde il cookie agli script, il che limita i danni del cross-site scripting."
+    },
+    {
+      "id": "q6",
+      "prompt": "Come vanno salvate le password?",
+      "options": [
+        "Come hash con salt creati con un algoritmo lento come Argon2 o bcrypt",
+        "Cifrate con una chiave tenuta nel codice",
+        "In chiaro in una tabella protetta"
+      ],
+      "explanation": "Gli hash non si possono invertire, e un algoritmo lento rende costoso indovinarli."
+    },
+    {
+      "id": "q7",
+      "prompt": "Quale tecnica previene la SQL injection?",
+      "options": [
+        "Query parametrizzate",
+        "Nomi di colonna più lunghi",
+        "Convertire tutto l'input in minuscolo"
+      ],
+      "explanation": "I parametri tengono i dati separati dal testo SQL, quindi l'input non può cambiare la query."
+    },
+    {
+      "id": "q8",
+      "prompt": "Qual è la difficoltà principale della cache?",
+      "options": [
+        "È impossibile memorizzare i dati",
+        "Sapere quando i dati in cache sono obsoleti",
+        "Le cache sono sempre più lente"
+      ],
+      "explanation": "Una cache è utile solo se invalidi o fai scadere correttamente le voci obsolete."
+    },
+    {
+      "id": "q9",
+      "prompt": "Quando è più utile una coda di messaggi?",
+      "options": [
+        "Per rendere più lento il caricamento delle pagine piccole",
+        "Per dare uno stile alle email",
+        "Per spostare il lavoro lento fuori dalla richiesta così gli utenti non aspettano"
+      ],
+      "explanation": "Le code permettono a una richiesta di rispondere subito mentre un worker completa il lavoro in background."
+    },
+    {
+      "id": "q10",
+      "prompt": "Qual è la cosa migliore su cui creare un avviso?",
+      "options": [
+        "Sintomi che gli utenti percepiscono, come tasso di errore o latenza",
+        "Ogni riga di log",
+        "Solo l'uso della CPU di un server"
+      ],
+      "explanation": "Gli avvisi sui sintomi visibili agli utenti sono utili e riducono il rumore."
+    }
+  ]
+}

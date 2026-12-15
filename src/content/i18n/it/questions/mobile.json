@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Qual è un vantaggio comune degli strumenti multipiattaforma?",
+      "options": [
+        "Condividere il codice tra Android e iOS",
+        "App sempre più veloci",
+        "Non serve testare"
+      ],
+      "explanation": "Un'unica base di codice può servire entrambe le piattaforme, anche se il nativo può comunque essere migliore per esigenze specifiche della piattaforma."
+    },
+    {
+      "id": "q2",
+      "prompt": "Quale linguaggio è preferito per il nuovo sviluppo Android?",
+      "options": [
+        "Kotlin",
+        "Objective-C",
+        "PHP"
+      ],
+      "explanation": "Google consiglia Kotlin per Android e crea per primo con esso le nuove API."
+    },
+    {
+      "id": "q3",
+      "prompt": "Come descrive l'interfaccia Jetpack Compose?",
+      "options": [
+        "Solo con file XML",
+        "Con funzioni Kotlin",
+        "Con query SQL"
+      ],
+      "explanation": "Le funzioni composable descrivono la UI e si aggiornano quando lo stato cambia."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cosa fa SwiftUI quando lo stato cambia?",
+      "options": [
+        "Niente finché non riavvii",
+        "Aggiorna le view interessate",
+        "Elimina la view"
+      ],
+      "explanation": "SwiftUI è dichiarativo, quindi l'interfaccia segue i dati."
+    },
+    {
+      "id": "q5",
+      "prompt": "Quale linguaggio si usa per scrivere app React Native?",
+      "options": [
+        "Solo Java",
+        "Dart",
+        "JavaScript o TypeScript"
+      ],
+      "explanation": "React Native usa JavaScript e React per costruire componenti nativi dell'interfaccia."
+    },
+    {
+      "id": "q6",
+      "prompt": "Quale linguaggio usa Flutter?",
+      "options": [
+        "Dart",
+        "Swift",
+        "Kotlin"
+      ],
+      "explanation": "Le app Flutter sono scritte in Dart e disegnano i propri widget."
+    },
+    {
+      "id": "q7",
+      "prompt": "Cosa fa un'app offline-first?",
+      "options": [
+        "Mostra un errore senza connessione",
+        "Memorizza i dati in locale e sincronizza dopo",
+        "Richiede una connessione costante"
+      ],
+      "explanation": "I dati locali mantengono l'app utile quando la rete cade."
+    },
+    {
+      "id": "q8",
+      "prompt": "Quando un'app dovrebbe chiedere l'accesso alla fotocamera?",
+      "options": [
+        "All'installazione, per tutto",
+        "Mai",
+        "Quando la funzione lo richiede, con un motivo chiaro"
+      ],
+      "explanation": "Chiedere nel contesto aumenta fiducia e approvazione."
+    },
+    {
+      "id": "q9",
+      "prompt": "Dove dovresti testare le prestazioni?",
+      "options": [
+        "Solo nel simulatore",
+        "Su dispositivi reali e meno recenti",
+        "Solo sul telefono più nuovo"
+      ],
+      "explanation": "I dispositivi reali rivelano avvii lenti, scorrimento a scatti e consumo della batteria."
+    },
+    {
+      "id": "q10",
+      "prompt": "Dove dovrebbe memorizzare un'app un segreto come un token di autenticazione?",
+      "options": [
+        "In chiaro nelle preferenze",
+        "Nel codice sorgente dell'app",
+        "Nel keychain o keystore di sistema"
+      ],
+      "explanation": "L'archiviazione sicura protegge i segreti dalle altre app e da estrazioni casuali."
+    }
+  ]
+}

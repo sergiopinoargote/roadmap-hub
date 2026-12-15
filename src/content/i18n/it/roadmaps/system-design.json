@@ -1,0 +1,114 @@
+{
+  "title": "Progettazione di sistemi",
+  "description": "Impara a progettare sistemi che restano veloci, disponibili e manutenibili man mano che crescono.",
+  "sections": [
+    {
+      "title": "Iniziare una progettazione",
+      "topics": [
+        {
+          "id": "requirements",
+          "title": "Chiarire i requisiti"
+        },
+        {
+          "id": "estimation",
+          "title": "Stime a spanne"
+        },
+        {
+          "id": "client-server",
+          "title": "Architettura client-server"
+        },
+        {
+          "id": "monolith-microservices",
+          "title": "Monolite o microservizi"
+        }
+      ]
+    },
+    {
+      "title": "Scalare",
+      "topics": [
+        {
+          "id": "load-balancing",
+          "title": "Bilanciamento del carico"
+        },
+        {
+          "id": "caching",
+          "title": "Caching"
+        },
+        {
+          "id": "cdn",
+          "title": "CDN"
+        },
+        {
+          "id": "replication",
+          "title": "Replicazione"
+        },
+        {
+          "id": "sharding",
+          "title": "Sharding e partizionamento"
+        },
+        {
+          "id": "horizontal-vertical",
+          "title": "Scalabilità orizzontale e verticale"
+        }
+      ]
+    },
+    {
+      "title": "Dati e comunicazione",
+      "topics": [
+        {
+          "id": "choosing-databases",
+          "title": "Scegliere un database"
+        },
+        {
+          "id": "cap-consistency",
+          "title": "CAP e coerenza"
+        },
+        {
+          "id": "message-queues",
+          "title": "Code e flussi di eventi"
+        },
+        {
+          "id": "api-design",
+          "title": "Progettazione delle API"
+        },
+        {
+          "id": "idempotency",
+          "title": "Idempotenza e nuovi tentativi"
+        },
+        {
+          "id": "search",
+          "title": "Sistemi di ricerca"
+        }
+      ]
+    },
+    {
+      "title": "Affidabilità",
+      "topics": [
+        {
+          "id": "availability",
+          "title": "Disponibilità e ridondanza"
+        },
+        {
+          "id": "rate-limiting",
+          "title": "Limitazione delle richieste"
+        },
+        {
+          "id": "circuit-breakers",
+          "title": "Circuit breaker"
+        },
+        {
+          "id": "observability",
+          "title": "Osservabilità"
+        },
+        {
+          "id": "security",
+          "title": "Sicurezza nella progettazione"
+        },
+        {
+          "id": "tradeoffs",
+          "title": "Spiegare i compromessi"
+        }
+      ]
+    }
+  ]
+}

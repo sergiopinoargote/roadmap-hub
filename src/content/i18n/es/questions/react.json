@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "¿Qué devuelve un componente de React?",
+      "options": [
+        "Una consulta a una base de datos",
+        "Una descripción de una parte de la interfaz",
+        "Un archivo CSS"
+      ],
+      "explanation": "Un componente es una función que devuelve marcado que describe lo que debe aparecer en pantalla."
+    },
+    {
+      "id": "q2",
+      "prompt": "¿Cómo debe tratar un componente hijo las props que recibe?",
+      "options": [
+        "Como valores de solo lectura",
+        "Como variables que puede cambiar libremente",
+        "Como estado global"
+      ],
+      "explanation": "Las props fluyen hacia abajo desde el padre. Si algo debe cambiar, pertenece al estado."
+    },
+    {
+      "id": "q3",
+      "prompt": "¿Por qué cada elemento de una lista renderizada necesita una key?",
+      "options": [
+        "Para darle estilo al elemento",
+        "Para que React siga a los elementos cuando la lista cambia",
+        "Para poder ordenar la lista"
+      ],
+      "explanation": "Las keys estables permiten a React emparejar los elementos antiguos y nuevos para actualizar los correctos."
+    },
+    {
+      "id": "q4",
+      "prompt": "¿Qué pasa cuando actualizas el estado con su setter?",
+      "options": [
+        "La página se recarga",
+        "La variable cambia al instante y no ocurre nada más",
+        "React vuelve a renderizar el componente con el nuevo valor"
+      ],
+      "explanation": "Las actualizaciones de estado programan un nuevo renderizado para que la pantalla refleje los datos nuevos."
+    },
+    {
+      "id": "q5",
+      "prompt": "¿Qué es mejor para un valor que se puede calcular a partir del estado existente?",
+      "options": [
+        "Guardarlo en otra variable de estado",
+        "Calcularlo durante el renderizado",
+        "Guardarlo en un efecto"
+      ],
+      "explanation": "Los valores derivados deben calcularse durante el renderizado para que no se desincronicen."
+    },
+    {
+      "id": "q6",
+      "prompt": "¿Cuándo es más útil el contexto?",
+      "options": [
+        "Para compartir datos como un tema con muchos componentes anidados",
+        "Para que los componentes se rendericen más rápido",
+        "Para obtener datos de un servidor"
+      ],
+      "explanation": "El contexto evita pasar la misma prop por muchas capas."
+    },
+    {
+      "id": "q7",
+      "prompt": "¿Qué debe hacer un efecto cuando inicia una suscripción?",
+      "options": [
+        "Nada",
+        "Devolver una función de limpieza que la detenga",
+        "Recargar la página"
+      ],
+      "explanation": "La limpieza evita fugas y trabajo duplicado cuando el componente se vuelve a renderizar o se desmonta."
+    },
+    {
+      "id": "q8",
+      "prompt": "¿Dónde debes gestionar el clic de un botón que guarda datos?",
+      "options": [
+        "En un manejador de eventos",
+        "En un efecto que observa el clic",
+        "En el cuerpo del componente"
+      ],
+      "explanation": "Las acciones del usuario van en manejadores de eventos. Los efectos sirven para sincronizar con sistemas externos."
+    },
+    {
+      "id": "q9",
+      "prompt": "¿Cuándo conviene usar memo o useMemo?",
+      "options": [
+        "Siempre, en todos los componentes",
+        "Después de medir una lentitud real",
+        "Nunca, están prohibidos"
+      ],
+      "explanation": "Optimizar sin medir añade complejidad y a menudo no cambia nada."
+    },
+    {
+      "id": "q10",
+      "prompt": "¿Con qué debe empezar el nombre de un hook personalizado?",
+      "options": [
+        "get",
+        "hook",
+        "use"
+      ],
+      "explanation": "El prefijo use permite que React y los linters comprueben las reglas de los hooks."
+    }
+  ]
+}

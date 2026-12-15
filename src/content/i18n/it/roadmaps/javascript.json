@@ -1,0 +1,122 @@
+{
+  "title": "JavaScript",
+  "description": "Impara il linguaggio del web, da variabili e funzioni fino al codice asincrono e ai moduli.",
+  "sections": [
+    {
+      "title": "Il linguaggio",
+      "topics": [
+        {
+          "id": "syntax-types",
+          "title": "Sintassi e tipi"
+        },
+        {
+          "id": "variables-scope",
+          "title": "Variabili e scope"
+        },
+        {
+          "id": "functions",
+          "title": "Funzioni"
+        },
+        {
+          "id": "closures",
+          "title": "Closure"
+        },
+        {
+          "id": "this-keyword",
+          "title": "La parola chiave this"
+        },
+        {
+          "id": "objects",
+          "title": "Oggetti e prototipi"
+        },
+        {
+          "id": "classes",
+          "title": "Classi"
+        }
+      ]
+    },
+    {
+      "title": "Lavorare con i dati",
+      "topics": [
+        {
+          "id": "arrays",
+          "title": "Metodi degli array"
+        },
+        {
+          "id": "destructuring",
+          "title": "Destructuring e spread"
+        },
+        {
+          "id": "strings-regex",
+          "title": "Stringhe ed espressioni regolari"
+        },
+        {
+          "id": "maps-sets",
+          "title": "Map e Set"
+        },
+        {
+          "id": "json",
+          "title": "JSON"
+        },
+        {
+          "id": "dates",
+          "title": "Date e ore"
+        },
+        {
+          "id": "iterators",
+          "title": "Iteratori e generatori"
+        }
+      ]
+    },
+    {
+      "title": "JavaScript asincrono",
+      "topics": [
+        {
+          "id": "event-loop",
+          "title": "L'event loop"
+        },
+        {
+          "id": "promises",
+          "title": "Promise"
+        },
+        {
+          "id": "async-await",
+          "title": "Async e await"
+        },
+        {
+          "id": "error-handling",
+          "title": "Gestione degli errori"
+        },
+        {
+          "id": "fetch",
+          "title": "Fetch"
+        }
+      ]
+    },
+    {
+      "title": "Ecosistema",
+      "topics": [
+        {
+          "id": "modules",
+          "title": "Moduli"
+        },
+        {
+          "id": "npm",
+          "title": "npm e strumenti"
+        },
+        {
+          "id": "testing",
+          "title": "Test"
+        },
+        {
+          "id": "typescript",
+          "title": "TypeScript"
+        },
+        {
+          "id": "memory-performance",
+          "title": "Memoria e prestazioni"
+        }
+      ]
+    }
+  ]
+}

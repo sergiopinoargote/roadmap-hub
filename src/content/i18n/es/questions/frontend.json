@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "¿Qué recibe un navegador de un servidor cuando carga una página web normal?",
+      "options": [
+        "HTML que describe la página",
+        "Un programa de escritorio compilado",
+        "Solo una imagen de la página"
+      ],
+      "explanation": "El servidor responde con HTML. Después el navegador pide el CSS, el JavaScript y las imágenes a los que apunta ese HTML."
+    },
+    {
+      "id": "q2",
+      "prompt": "¿Qué elemento es la mejor opción para el encabezado principal de una página?",
+      "options": [
+        "Un div con una clase grande",
+        "Un elemento h1",
+        "Un elemento en negrita"
+      ],
+      "explanation": "Un h1 le dice a los navegadores, a los buscadores y a los lectores de pantalla que ese es el encabezado principal. Un div con estilo no dice nada sobre el significado."
+    },
+    {
+      "id": "q3",
+      "prompt": "¿Por qué debe un campo de formulario tener una etiqueta?",
+      "options": [
+        "Hace que la página cargue más rápido",
+        "Es obligatorio para que la página se muestre",
+        "Indica a los usuarios y a la tecnología de apoyo para qué sirve el campo"
+      ],
+      "explanation": "Las etiquetas nombran el campo para los lectores de pantalla y agrandan el área donde se hace clic. Un placeholder no la sustituye porque desaparece al escribir."
+    },
+    {
+      "id": "q4",
+      "prompt": "En el modelo de caja de CSS, ¿qué capas rodean el contenido de un elemento, de dentro hacia fuera?",
+      "options": [
+        "Padding, borde, margen",
+        "Margen, borde, padding",
+        "Borde, padding, margen"
+      ],
+      "explanation": "El padding está justo alrededor del contenido, luego el borde y luego el margen, que separa el elemento de sus vecinos."
+    },
+    {
+      "id": "q5",
+      "prompt": "¿Qué característica de CSS está pensada para colocar elementos en filas y columnas a la vez?",
+      "options": [
+        "Float",
+        "Grid",
+        "Position fixed"
+      ],
+      "explanation": "CSS Grid es un sistema de maquetación bidimensional. Flexbox maneja una dirección a la vez."
+    },
+    {
+      "id": "q6",
+      "prompt": "Necesitas una fila de botones con espacio uniforme y centrados verticalmente. ¿Qué encaja mejor?",
+      "options": [
+        "Flexbox",
+        "Tablas",
+        "Posicionamiento absoluto"
+      ],
+      "explanation": "Flexbox alinea y reparte los elementos a lo largo de un eje con propiedades como justify-content y align-items."
+    },
+    {
+      "id": "q7",
+      "prompt": "¿Qué te permite hacer una media query?",
+      "options": [
+        "Comprimir imágenes automáticamente",
+        "Aplicar estilos solo cuando se cumplen condiciones como el ancho de pantalla",
+        "Cargar JavaScript más rápido"
+      ],
+      "explanation": "Las media queries permiten que una sola hoja de estilos se adapte, por ejemplo cambiando la maquetación por debajo de cierto ancho."
+    },
+    {
+      "id": "q8",
+      "prompt": "¿Qué hace await dentro de una función async?",
+      "options": [
+        "Pausa esa función hasta que una promesa se resuelve sin bloquear la página",
+        "Detiene todo el JavaScript de la página",
+        "Ejecuta el código en un hilo nuevo"
+      ],
+      "explanation": "Await espera a la promesa dentro de esa función mientras el resto de la página sigue funcionando."
+    },
+    {
+      "id": "q9",
+      "prompt": "¿Qué cambio mejora más la accesibilidad con teclado?",
+      "options": [
+        "Quitar el contorno de foco",
+        "Usar botones y enlaces nativos para los elementos interactivos",
+        "Añadir más animaciones"
+      ],
+      "explanation": "Los botones y enlaces nativos reciben el foco y responden a Enter o Espacio sin código extra. Quitar el contorno oculta dónde está el foco."
+    },
+    {
+      "id": "q10",
+      "prompt": "¿Qué es el cross-site scripting?",
+      "options": [
+        "Una forma de comprimir scripts",
+        "Un ataque que ejecuta el script de un atacante en la página de otro sitio",
+        "Una técnica de CSS para maquetar"
+      ],
+      "explanation": "Si se inserta entrada no confiable en una página como HTML, el navegador ejecuta cualquier script que contenga. Escapa la salida y evita innerHTML con datos no confiables."
+    }
+  ]
+}

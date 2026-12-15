@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A cosa viene valutato 3 === \"3\"?",
+      "options": [
+        "true",
+        "false",
+        "Genera un errore"
+      ],
+      "explanation": "L'uguaglianza stretta confronta tipo e valore, e un numero non è una stringa."
+    },
+    {
+      "id": "q2",
+      "prompt": "Quale parola chiave dovresti usare per una variabile che non viene mai riassegnata?",
+      "options": [
+        "var",
+        "let",
+        "const"
+      ],
+      "explanation": "const indica che il binding non cambierà, il che rende il codice più facile da leggere."
+    },
+    {
+      "id": "q3",
+      "prompt": "Cos'è una closure?",
+      "options": [
+        "Una funzione che ricorda le variabili del punto in cui è stata creata",
+        "Una funzione che non può essere chiamata",
+        "Un modo per chiudere la scheda del browser"
+      ],
+      "explanation": "Le closure mantengono l'accesso al loro scope esterno anche dopo che quello scope ha finito di essere eseguito."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cosa decide il valore di this in una funzione normale?",
+      "options": [
+        "Dove è scritta la funzione",
+        "Come viene chiamata la funzione",
+        "Il nome del file"
+      ],
+      "explanation": "Il punto di chiamata determina this. Le arrow function sono diverse perché lo ereditano."
+    },
+    {
+      "id": "q5",
+      "prompt": "Cosa usano gli oggetti per condividere comportamento tramite ereditarietà?",
+      "options": [
+        "La catena dei prototipi",
+        "L'albero del DOM",
+        "Lo stack delle chiamate"
+      ],
+      "explanation": "Se una proprietà non viene trovata su un oggetto, JavaScript la cerca lungo la sua catena dei prototipi."
+    },
+    {
+      "id": "q6",
+      "prompt": "Quale metodo crea un nuovo array trasformando ogni elemento?",
+      "options": [
+        "forEach",
+        "map",
+        "splice"
+      ],
+      "explanation": "map restituisce un nuovo array con il risultato della funzione applicata a ogni elemento. forEach non restituisce nulla."
+    },
+    {
+      "id": "q7",
+      "prompt": "In quale ordine vengono eseguiti un setTimeout con 0 ms e poi la callback di una promise risolta?",
+      "options": [
+        "Prima la callback della promise, poi il timeout",
+        "Prima il timeout, poi la callback della promise",
+        "Vengono eseguiti contemporaneamente"
+      ],
+      "explanation": "Le callback delle promise vengono accodate come microtask, che girano prima del successivo task del timer."
+    },
+    {
+      "id": "q8",
+      "prompt": "Come dovresti gestire una promise rifiutata quando usi await?",
+      "options": [
+        "Ignorarla",
+        "Ricaricare la pagina",
+        "Racchiudere l'await in try e catch"
+      ],
+      "explanation": "Una promise rifiutata genera un errore all'await, quindi try e catch lo gestiscono."
+    },
+    {
+      "id": "q9",
+      "prompt": "Fetch rifiuta la sua promise quando il server restituisce 404?",
+      "options": [
+        "Sì, sempre",
+        "No, devi controllare response.ok",
+        "Solo di venerdì"
+      ],
+      "explanation": "fetch rifiuta solo in caso di errore di rete. Gli errori HTTP vengono comunque risolti, quindi controlla response.ok."
+    },
+    {
+      "id": "q10",
+      "prompt": "Quale parola chiave porta in questo file il codice di un altro modulo?",
+      "options": [
+        "solo require",
+        "include",
+        "import"
+      ],
+      "explanation": "I moduli ES usano import ed export. require appartiene al sistema più vecchio, CommonJS."
+    }
+  ]
+}

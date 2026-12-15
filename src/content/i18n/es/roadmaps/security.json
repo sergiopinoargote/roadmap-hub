@@ -1,0 +1,119 @@
+{
+  "title": "Seguridad",
+  "description": "Aprende a construir y operar software que resista los ataques más comunes.",
+  "sections": [
+    {
+      "title": "Mentalidad",
+      "topics": [
+        {
+          "id": "security-mindset",
+          "title": "La mentalidad de seguridad"
+        },
+        {
+          "id": "owasp-top-ten",
+          "title": "OWASP Top Ten"
+        },
+        {
+          "id": "threat-modeling",
+          "title": "Modelado de amenazas"
+        }
+      ]
+    },
+    {
+      "title": "Ataques a aplicaciones web",
+      "topics": [
+        {
+          "id": "injection",
+          "title": "Inyección"
+        },
+        {
+          "id": "xss",
+          "title": "Cross-site scripting"
+        },
+        {
+          "id": "csrf",
+          "title": "Cross-site request forgery"
+        },
+        {
+          "id": "access-control",
+          "title": "Control de acceso roto"
+        }
+      ]
+    },
+    {
+      "title": "Identidad y criptografía",
+      "topics": [
+        {
+          "id": "authentication",
+          "title": "Autenticación"
+        },
+        {
+          "id": "password-hashing",
+          "title": "Hash de contraseñas"
+        },
+        {
+          "id": "sessions-tokens",
+          "title": "Sesiones y tokens"
+        },
+        {
+          "id": "cryptography",
+          "title": "Fundamentos de criptografía"
+        },
+        {
+          "id": "tls",
+          "title": "HTTPS y TLS"
+        },
+        {
+          "id": "secrets",
+          "title": "Gestión de secretos"
+        }
+      ]
+    },
+    {
+      "title": "Desarrollo seguro",
+      "topics": [
+        {
+          "id": "security-headers",
+          "title": "Cabeceras de seguridad"
+        },
+        {
+          "id": "dependency-security",
+          "title": "Seguridad de las dependencias"
+        },
+        {
+          "id": "secure-sdlc",
+          "title": "Ciclo de vida de desarrollo seguro"
+        },
+        {
+          "id": "security-testing",
+          "title": "Pruebas de seguridad"
+        }
+      ]
+    },
+    {
+      "title": "Operaciones",
+      "topics": [
+        {
+          "id": "network-security",
+          "title": "Seguridad de red"
+        },
+        {
+          "id": "logging-detection",
+          "title": "Registro y detección"
+        },
+        {
+          "id": "incident-response",
+          "title": "Respuesta a incidentes"
+        },
+        {
+          "id": "cloud-security",
+          "title": "Seguridad en la nube"
+        },
+        {
+          "id": "privacy-compliance",
+          "title": "Privacidad y cumplimiento normativo"
+        }
+      ]
+    }
+  ]
+}

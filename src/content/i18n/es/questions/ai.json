@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "¿Cuál es la idea principal del aprendizaje automático?",
+      "options": [
+        "Escribir a mano reglas para cada caso",
+        "Encontrar patrones en los datos para hacer predicciones",
+        "Guardar datos en tablas"
+      ],
+      "explanation": "Los modelos aprenden patrones a partir de ejemplos en lugar de seguir reglas explícitas escritas a mano."
+    },
+    {
+      "id": "q2",
+      "prompt": "¿Qué usa el aprendizaje supervisado para entrenar un modelo?",
+      "options": [
+        "Ejemplos etiquetados",
+        "Ruido aleatorio",
+        "Solo texto sin etiquetar"
+      ],
+      "explanation": "Cada ejemplo de entrenamiento incluye la respuesta correcta que el modelo debe aprender a predecir."
+    },
+    {
+      "id": "q3",
+      "prompt": "¿Por qué evaluar un modelo con datos que no ha visto?",
+      "options": [
+        "Para entrenar más rápido",
+        "Para comprobar que funciona más allá de los datos de entrenamiento",
+        "Para reducir el tamaño del archivo"
+      ],
+      "explanation": "El rendimiento con los datos de entrenamiento puede ser engañosamente bueno, así que un conjunto reservado muestra la calidad real."
+    },
+    {
+      "id": "q4",
+      "prompt": "¿Qué es el sobreajuste?",
+      "options": [
+        "Un modelo que memoriza los datos de entrenamiento y falla con datos nuevos",
+        "Un modelo que se entrena demasiado rápido",
+        "Un modelo con muy pocos parámetros"
+      ],
+      "explanation": "Los modelos sobreajustados capturan ruido en lugar de patrones generales."
+    },
+    {
+      "id": "q5",
+      "prompt": "¿Qué representan los embeddings?",
+      "options": [
+        "Texto o imágenes como números donde los elementos parecidos quedan cerca",
+        "Contraseñas cifradas",
+        "Vídeo comprimido"
+      ],
+      "explanation": "La cercanía en el espacio de embeddings refleja similitud de significado."
+    },
+    {
+      "id": "q6",
+      "prompt": "¿Qué mecanismo permite a los transformers relacionar partes de una entrada entre sí?",
+      "options": [
+        "La convolución",
+        "La atención",
+        "La ordenación"
+      ],
+      "explanation": "La atención pondera cuánto importa cada parte de la entrada para todas las demás."
+    },
+    {
+      "id": "q7",
+      "prompt": "¿Qué cambio en un prompt suele mejorar más los resultados?",
+      "options": [
+        "Hacerlo lo más corto posible",
+        "Añadir instrucciones claras y ejemplos",
+        "Escribirlo todo en mayúsculas"
+      ],
+      "explanation": "El contexto claro, las restricciones y los ejemplos ayudan al modelo a entender la tarea."
+    },
+    {
+      "id": "q8",
+      "prompt": "¿Qué hace la generación aumentada por recuperación?",
+      "options": [
+        "Entrena un modelo nuevo desde cero",
+        "Busca documentos relevantes y se los proporciona al modelo",
+        "Borra datos antiguos"
+      ],
+      "explanation": "RAG fundamenta las respuestas en tus propios datos sin reentrenar el modelo."
+    },
+    {
+      "id": "q9",
+      "prompt": "¿Qué debes probar antes de hacer un ajuste fino de un modelo?",
+      "options": [
+        "Prompts y recuperación",
+        "Comprar más GPUs",
+        "Nada, ajusta primero"
+      ],
+      "explanation": "Son más baratos y a menudo suficientes, así que pruébalos primero."
+    },
+    {
+      "id": "q10",
+      "prompt": "¿Por qué añadir revisión humana en decisiones de IA de alto riesgo?",
+      "options": [
+        "Los modelos pueden equivocarse o tener sesgos",
+        "Los modelos siempre aciertan",
+        "Hace las respuestas más cortas"
+      ],
+      "explanation": "Las personas deben revisar los resultados cuando los errores pueden causar un daño real."
+    }
+  ]
+}

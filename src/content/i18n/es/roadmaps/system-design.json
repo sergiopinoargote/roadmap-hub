@@ -1,0 +1,114 @@
+{
+  "title": "Diseño de sistemas",
+  "description": "Aprende a diseñar sistemas que sigan siendo rápidos, disponibles y mantenibles a medida que crecen.",
+  "sections": [
+    {
+      "title": "Empezar un diseño",
+      "topics": [
+        {
+          "id": "requirements",
+          "title": "Aclarar los requisitos"
+        },
+        {
+          "id": "estimation",
+          "title": "Estimaciones rápidas"
+        },
+        {
+          "id": "client-server",
+          "title": "Arquitectura cliente-servidor"
+        },
+        {
+          "id": "monolith-microservices",
+          "title": "Monolito o microservicios"
+        }
+      ]
+    },
+    {
+      "title": "Escalado",
+      "topics": [
+        {
+          "id": "load-balancing",
+          "title": "Balanceo de carga"
+        },
+        {
+          "id": "caching",
+          "title": "Caché"
+        },
+        {
+          "id": "cdn",
+          "title": "CDN"
+        },
+        {
+          "id": "replication",
+          "title": "Replicación"
+        },
+        {
+          "id": "sharding",
+          "title": "Sharding y particionado"
+        },
+        {
+          "id": "horizontal-vertical",
+          "title": "Escalado horizontal y vertical"
+        }
+      ]
+    },
+    {
+      "title": "Datos y comunicación",
+      "topics": [
+        {
+          "id": "choosing-databases",
+          "title": "Elegir una base de datos"
+        },
+        {
+          "id": "cap-consistency",
+          "title": "CAP y consistencia"
+        },
+        {
+          "id": "message-queues",
+          "title": "Colas y flujos de eventos"
+        },
+        {
+          "id": "api-design",
+          "title": "Diseño de APIs"
+        },
+        {
+          "id": "idempotency",
+          "title": "Idempotencia y reintentos"
+        },
+        {
+          "id": "search",
+          "title": "Sistemas de búsqueda"
+        }
+      ]
+    },
+    {
+      "title": "Fiabilidad",
+      "topics": [
+        {
+          "id": "availability",
+          "title": "Disponibilidad y redundancia"
+        },
+        {
+          "id": "rate-limiting",
+          "title": "Límite de peticiones"
+        },
+        {
+          "id": "circuit-breakers",
+          "title": "Circuit breakers"
+        },
+        {
+          "id": "observability",
+          "title": "Observabilidad"
+        },
+        {
+          "id": "security",
+          "title": "Seguridad en el diseño"
+        },
+        {
+          "id": "tradeoffs",
+          "title": "Explicar los compromisos"
+        }
+      ]
+    }
+  ]
+}

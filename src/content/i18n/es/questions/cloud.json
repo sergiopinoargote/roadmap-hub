@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "¿Qué modelo te da máquinas virtuales en bruto para gestionar tú mismo?",
+      "options": [
+        "SaaS",
+        "PaaS",
+        "IaaS"
+      ],
+      "explanation": "IaaS proporciona infraestructura como servidores y redes, y tú gestionas todo lo que va encima."
+    },
+    {
+      "id": "q2",
+      "prompt": "¿Por qué repartir una aplicación entre varias zonas de disponibilidad?",
+      "options": [
+        "Reduce el precio",
+        "Protege frente al fallo de un solo centro de datos",
+        "Acelera la compilación"
+      ],
+      "explanation": "Las zonas están aisladas, así que el fallo de una no tumba toda la aplicación."
+    },
+    {
+      "id": "q3",
+      "prompt": "En el modelo de responsabilidad compartida, ¿quién protege tus datos y tu configuración?",
+      "options": [
+        "Tú",
+        "Siempre el proveedor",
+        "El proveedor de servicios de internet"
+      ],
+      "explanation": "El proveedor protege la nube subyacente y tú proteges lo que construyes sobre ella."
+    },
+    {
+      "id": "q4",
+      "prompt": "¿Qué es el principio de mínimo privilegio?",
+      "options": [
+        "Dar acceso de administrador a todos",
+        "Dar solo los permisos necesarios para el trabajo",
+        "Compartir una sola cuenta"
+      ],
+      "explanation": "Los permisos acotados limitan el daño de los errores o de las credenciales robadas."
+    },
+    {
+      "id": "q5",
+      "prompt": "¿Cuál es un beneficio típico de las funciones serverless?",
+      "options": [
+        "Gestionas el sistema operativo",
+        "Siempre son más rápidas",
+        "No hay servidores que gestionar y pagas por uso"
+      ],
+      "explanation": "El proveedor ejecuta y escala tu código bajo demanda."
+    },
+    {
+      "id": "q6",
+      "prompt": "¿Para qué es más adecuado el almacenamiento de objetos?",
+      "options": [
+        "Ejecutar transacciones relacionales",
+        "Guardar archivos como imágenes y copias de seguridad a gran escala",
+        "Alojar un servidor de juegos"
+      ],
+      "explanation": "Los almacenes de objetos como S3 son baratos, duraderos y escalan a enormes cantidades de archivos."
+    },
+    {
+      "id": "q7",
+      "prompt": "¿Qué te quitan de encima las bases de datos gestionadas?",
+      "options": [
+        "Escribir consultas",
+        "Diseñar el esquema",
+        "Las copias de seguridad, los parches y la conmutación por error"
+      ],
+      "explanation": "El proveedor se encarga de las operaciones para que te centres en tus datos y consultas."
+    },
+    {
+      "id": "q8",
+      "prompt": "¿Por qué definir la infraestructura como código?",
+      "options": [
+        "Los entornos se vuelven repetibles y revisables",
+        "Elimina la necesidad de una cuenta en la nube",
+        "Hace que los servidores sean gratis"
+      ],
+      "explanation": "El código se puede versionar, revisar y aplicar siempre de la misma manera."
+    },
+    {
+      "id": "q9",
+      "prompt": "¿Qué hábito ayuda a controlar los costes de la nube?",
+      "options": [
+        "Dejar encendidos los servidores de prueba",
+        "Fijar presupuestos y alertas y etiquetar los recursos",
+        "Ignorar las facturas hasta final de año"
+      ],
+      "explanation": "La visibilidad y las alertas detectan el desperdicio pronto."
+    },
+    {
+      "id": "q10",
+      "prompt": "¿Qué debes hacer para confiar en tus copias de seguridad?",
+      "options": [
+        "No abrirlas nunca",
+        "Hacerlas más grandes",
+        "Probar a restaurarlas con regularidad"
+      ],
+      "explanation": "Una copia de seguridad solo sirve si has demostrado que se restaura correctamente."
+    }
+  ]
+}

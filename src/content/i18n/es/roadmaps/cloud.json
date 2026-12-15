@@ -1,0 +1,110 @@
+{
+  "title": "Computación en la nube",
+  "description": "Aprende a ejecutar aplicaciones en plataformas de nube de forma segura, fiable y a un coste razonable.",
+  "sections": [
+    {
+      "title": "Fundamentos de la nube",
+      "topics": [
+        {
+          "id": "cloud-concepts",
+          "title": "Conceptos de la nube"
+        },
+        {
+          "id": "service-models",
+          "title": "IaaS, PaaS y SaaS"
+        },
+        {
+          "id": "regions-zones",
+          "title": "Regiones y zonas de disponibilidad"
+        },
+        {
+          "id": "shared-responsibility",
+          "title": "Responsabilidad compartida"
+        }
+      ]
+    },
+    {
+      "title": "Servicios básicos",
+      "topics": [
+        {
+          "id": "iam",
+          "title": "Gestión de identidades y accesos"
+        },
+        {
+          "id": "virtual-machines",
+          "title": "Máquinas virtuales"
+        },
+        {
+          "id": "serverless",
+          "title": "Funciones serverless"
+        },
+        {
+          "id": "containers-cloud",
+          "title": "Contenedores en la nube"
+        },
+        {
+          "id": "object-storage",
+          "title": "Almacenamiento de objetos"
+        },
+        {
+          "id": "managed-databases",
+          "title": "Bases de datos gestionadas"
+        },
+        {
+          "id": "messaging",
+          "title": "Colas y mensajería"
+        }
+      ]
+    },
+    {
+      "title": "Redes",
+      "topics": [
+        {
+          "id": "vpc",
+          "title": "Redes virtuales"
+        },
+        {
+          "id": "dns-cdn",
+          "title": "DNS y CDN"
+        },
+        {
+          "id": "load-balancers",
+          "title": "Balanceadores de carga"
+        }
+      ]
+    },
+    {
+      "title": "Operar en la nube",
+      "topics": [
+        {
+          "id": "iac",
+          "title": "Infraestructura como código"
+        },
+        {
+          "id": "monitoring",
+          "title": "Monitorización y registros"
+        },
+        {
+          "id": "cost-management",
+          "title": "Gestión de costes"
+        },
+        {
+          "id": "high-availability",
+          "title": "Alta disponibilidad"
+        },
+        {
+          "id": "disaster-recovery",
+          "title": "Copias de seguridad y recuperación ante desastres"
+        },
+        {
+          "id": "well-architected",
+          "title": "Diseño bien arquitecturado"
+        },
+        {
+          "id": "cloud-native",
+          "title": "Cloud-native y multicloud"
+        }
+      ]
+    }
+  ]
+}

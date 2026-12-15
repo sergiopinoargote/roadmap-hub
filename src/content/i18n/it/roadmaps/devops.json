@@ -1,0 +1,110 @@
+{
+  "title": "DevOps",
+  "description": "Rilascia software in modo affidabile automatizzando build, infrastruttura, deployment e monitoraggio.",
+  "sections": [
+    {
+      "title": "Fondamenti",
+      "topics": [
+        {
+          "id": "what-is-devops",
+          "title": "Cos'è DevOps"
+        },
+        {
+          "id": "linux-basics",
+          "title": "Nozioni di base su Linux"
+        },
+        {
+          "id": "shell-scripting",
+          "title": "Shell scripting"
+        },
+        {
+          "id": "networking",
+          "title": "Nozioni di base sulle reti"
+        },
+        {
+          "id": "git",
+          "title": "Git"
+        }
+      ]
+    },
+    {
+      "title": "Build e consegna",
+      "topics": [
+        {
+          "id": "ci-cd",
+          "title": "Pipeline CI/CD"
+        },
+        {
+          "id": "docker",
+          "title": "Container e Docker"
+        },
+        {
+          "id": "registries",
+          "title": "Registry di container"
+        },
+        {
+          "id": "deployment-strategies",
+          "title": "Strategie di deployment"
+        }
+      ]
+    },
+    {
+      "title": "Infrastruttura",
+      "topics": [
+        {
+          "id": "kubernetes",
+          "title": "Kubernetes"
+        },
+        {
+          "id": "terraform",
+          "title": "Infrastruttura come codice"
+        },
+        {
+          "id": "config-management",
+          "title": "Gestione della configurazione"
+        },
+        {
+          "id": "cloud-providers",
+          "title": "Provider cloud"
+        },
+        {
+          "id": "gitops",
+          "title": "GitOps"
+        }
+      ]
+    },
+    {
+      "title": "Operare",
+      "topics": [
+        {
+          "id": "monitoring",
+          "title": "Monitoraggio e metriche"
+        },
+        {
+          "id": "logging",
+          "title": "Logging"
+        },
+        {
+          "id": "alerting",
+          "title": "Allarmi e reperibilità"
+        },
+        {
+          "id": "secrets",
+          "title": "Gestione dei segreti"
+        },
+        {
+          "id": "security-scanning",
+          "title": "Scansione di sicurezza"
+        },
+        {
+          "id": "incident-response",
+          "title": "Risposta agli incidenti"
+        },
+        {
+          "id": "sre-practices",
+          "title": "Pratiche SRE"
+        }
+      ]
+    }
+  ]
+}

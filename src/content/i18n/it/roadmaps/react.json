@@ -1,0 +1,122 @@
+{
+  "title": "React",
+  "description": "Costruisci interfacce interattive con componenti, stato e hook usando la libreria per la UI più popolare.",
+  "sections": [
+    {
+      "title": "Idee di base",
+      "topics": [
+        {
+          "id": "components",
+          "title": "Componenti"
+        },
+        {
+          "id": "jsx",
+          "title": "JSX"
+        },
+        {
+          "id": "props",
+          "title": "Props"
+        },
+        {
+          "id": "conditional-rendering",
+          "title": "Rendering condizionale"
+        },
+        {
+          "id": "lists-keys",
+          "title": "Liste e key"
+        },
+        {
+          "id": "events",
+          "title": "Gestione degli eventi"
+        }
+      ]
+    },
+    {
+      "title": "Stato e dati",
+      "topics": [
+        {
+          "id": "state",
+          "title": "Stato"
+        },
+        {
+          "id": "state-structure",
+          "title": "Strutturare lo stato"
+        },
+        {
+          "id": "lifting-state",
+          "title": "Condividere lo stato"
+        },
+        {
+          "id": "context",
+          "title": "Context"
+        },
+        {
+          "id": "reducers",
+          "title": "Reducer"
+        },
+        {
+          "id": "forms",
+          "title": "Moduli"
+        },
+        {
+          "id": "data-fetching",
+          "title": "Recupero dei dati"
+        }
+      ]
+    },
+    {
+      "title": "Hook ed effetti",
+      "topics": [
+        {
+          "id": "effects",
+          "title": "Effetti"
+        },
+        {
+          "id": "no-effect",
+          "title": "Forse non ti serve un effetto"
+        },
+        {
+          "id": "refs",
+          "title": "Ref"
+        },
+        {
+          "id": "custom-hooks",
+          "title": "Hook personalizzati"
+        },
+        {
+          "id": "performance",
+          "title": "Prestazioni"
+        }
+      ]
+    },
+    {
+      "title": "Ecosistema",
+      "topics": [
+        {
+          "id": "routing",
+          "title": "Routing"
+        },
+        {
+          "id": "frameworks",
+          "title": "Framework per React"
+        },
+        {
+          "id": "typescript",
+          "title": "TypeScript con React"
+        },
+        {
+          "id": "testing",
+          "title": "Test dei componenti"
+        },
+        {
+          "id": "error-boundaries",
+          "title": "Error boundary"
+        },
+        {
+          "id": "accessibility",
+          "title": "Accessibilità in React"
+        }
+      ]
+    }
+  ]
+}

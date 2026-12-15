@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Quale tipo di Python memorizza elementi unici senza duplicati?",
+      "options": [
+        "list",
+        "set",
+        "tuple"
+      ],
+      "explanation": "Un set rimuove automaticamente i duplicati ed è veloce per i controlli di appartenenza."
+    },
+    {
+      "id": "q2",
+      "prompt": "Quale di questi è immutabile?",
+      "options": [
+        "list",
+        "dict",
+        "tuple"
+      ],
+      "explanation": "Le tuple non possono essere modificate dopo la creazione. Liste e dizionari sì."
+    },
+    {
+      "id": "q3",
+      "prompt": "Cosa produce range(3)?",
+      "options": [
+        "1, 2, 3",
+        "0, 1, 2",
+        "0, 1, 2, 3"
+      ],
+      "explanation": "range parte da 0 per impostazione predefinita e si ferma prima del valore finale."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cosa restituisce una funzione se non ha l'istruzione return?",
+      "options": [
+        "0",
+        "Una stringa vuota",
+        "None"
+      ],
+      "explanation": "Senza return una funzione Python restituisce None."
+    },
+    {
+      "id": "q5",
+      "prompt": "Perché intercettare eccezioni specifiche invece di un except generico?",
+      "options": [
+        "Un except generico è più veloce",
+        "Un except generico nasconde bug non correlati",
+        "Le eccezioni specifiche usano meno memoria"
+      ],
+      "explanation": "Intercettare tutto può nascondere errori come refusi e interruzioni da tastiera."
+    },
+    {
+      "id": "q6",
+      "prompt": "Perché usare un ambiente virtuale?",
+      "options": [
+        "Tiene separati i pacchetti di ogni progetto",
+        "Fa girare Python più velocemente",
+        "È obbligatorio per eseguire qualsiasi script"
+      ],
+      "explanation": "Ambienti separati impediscono alle dipendenze di un progetto di rompere un altro."
+    },
+    {
+      "id": "q7",
+      "prompt": "Perché aprire i file dentro un blocco with?",
+      "options": [
+        "Il file si chiude automaticamente anche se si verifica un errore",
+        "Il file si carica più velocemente",
+        "È obbligatorio solo per i file di testo"
+      ],
+      "explanation": "with garantisce la pulizia, quindi i file non restano aperti."
+    },
+    {
+      "id": "q8",
+      "prompt": "Cosa fa yield in una funzione?",
+      "options": [
+        "Termina il programma",
+        "Produce un valore e si mette in pausa finché non viene richiesto il successivo",
+        "Importa un modulo"
+      ],
+      "explanation": "I generatori producono valori in modo pigro, il che fa risparmiare memoria con grandi quantità di dati."
+    },
+    {
+      "id": "q9",
+      "prompt": "Cosa usa pytest per controllare i risultati?",
+      "options": [
+        "Semplici istruzioni assert",
+        "File XML speciali",
+        "Solo l'output di print"
+      ],
+      "explanation": "pytest riscrive gli assert per fornire messaggi di errore dettagliati."
+    },
+    {
+      "id": "q10",
+      "prompt": "Quale framework Python è progettato per API tipizzate e compatibili con async?",
+      "options": [
+        "FastAPI",
+        "NumPy",
+        "pytest"
+      ],
+      "explanation": "FastAPI usa i type hint per validare l'input e generare la documentazione."
+    }
+  ]
+}

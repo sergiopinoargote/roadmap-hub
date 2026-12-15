@@ -1,0 +1,131 @@
+{
+  "title": "Backend",
+  "description": "Costruisci i server, le API e i database che fanno funzionare le applicazioni dietro le quinte.",
+  "sections": [
+    {
+      "title": "Fondamenti",
+      "topics": [
+        {
+          "id": "http-basics",
+          "title": "Nozioni di base su HTTP"
+        },
+        {
+          "id": "status-codes",
+          "title": "Codici di stato"
+        },
+        {
+          "id": "pick-a-language",
+          "title": "Scegli un linguaggio"
+        },
+        {
+          "id": "json",
+          "title": "JSON"
+        },
+        {
+          "id": "git",
+          "title": "Git e controllo di versione"
+        }
+      ]
+    },
+    {
+      "title": "API",
+      "topics": [
+        {
+          "id": "rest-apis",
+          "title": "API REST"
+        },
+        {
+          "id": "api-validation",
+          "title": "Validazione dell'input"
+        },
+        {
+          "id": "api-versioning",
+          "title": "Versionamento delle API"
+        },
+        {
+          "id": "rate-limiting",
+          "title": "Limitazione delle richieste"
+        }
+      ]
+    },
+    {
+      "title": "Autenticazione e sicurezza",
+      "topics": [
+        {
+          "id": "authentication",
+          "title": "Autenticazione"
+        },
+        {
+          "id": "authorization",
+          "title": "Autorizzazione"
+        },
+        {
+          "id": "sessions-cookies",
+          "title": "Sessioni e cookie"
+        },
+        {
+          "id": "password-storage",
+          "title": "Salvataggio delle password"
+        }
+      ]
+    },
+    {
+      "title": "Dati",
+      "topics": [
+        {
+          "id": "relational-databases",
+          "title": "Database relazionali"
+        },
+        {
+          "id": "sql",
+          "title": "SQL"
+        },
+        {
+          "id": "nosql",
+          "title": "Database NoSQL"
+        },
+        {
+          "id": "orm",
+          "title": "ORM e query builder"
+        },
+        {
+          "id": "migrations",
+          "title": "Migrazioni dello schema"
+        },
+        {
+          "id": "caching",
+          "title": "Caching"
+        }
+      ]
+    },
+    {
+      "title": "In produzione",
+      "topics": [
+        {
+          "id": "message-queues",
+          "title": "Code di messaggi"
+        },
+        {
+          "id": "testing",
+          "title": "Test"
+        },
+        {
+          "id": "containers",
+          "title": "Docker e container"
+        },
+        {
+          "id": "ci-cd",
+          "title": "CI/CD"
+        },
+        {
+          "id": "observability",
+          "title": "Log e monitoraggio"
+        },
+        {
+          "id": "scalability",
+          "title": "Scalabilità"
+        }
+      ]
+    }
+  ]
+}

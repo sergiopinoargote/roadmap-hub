@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Come organizzano i dati i database relazionali?",
+      "options": [
+        "In tabelle di righe e colonne",
+        "In un unico grande file di testo",
+        "In cartelle di immagini"
+      ],
+      "explanation": "Tabelle con colonne definite e relazioni tra di esse sono l'idea centrale."
+    },
+    {
+      "id": "q2",
+      "prompt": "Cosa restituisce un inner join?",
+      "options": [
+        "Tutte le righe di entrambe le tabelle",
+        "Solo le righe con corrispondenza in entrambe le tabelle",
+        "Solo le righe senza corrispondenza"
+      ],
+      "explanation": "Gli inner join mantengono le righe la cui condizione di join corrisponde in entrambe le tabelle."
+    },
+    {
+      "id": "q3",
+      "prompt": "Qual è l'obiettivo della normalizzazione?",
+      "options": [
+        "Rendere le tabelle il più larghe possibile",
+        "Memorizzare ogni fatto in un solo posto",
+        "Rimuovere tutti gli indici"
+      ],
+      "explanation": "Memorizzare ogni fatto una sola volta previene copie contraddittorie."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cosa impone una chiave esterna?",
+      "options": [
+        "Che un valore esista in un'altra tabella",
+        "Che una colonna sia cifrata",
+        "Che una tabella sia ordinata"
+      ],
+      "explanation": "Impedisce alle righe di puntare a record che non esistono."
+    },
+    {
+      "id": "q5",
+      "prompt": "Qual è il principale compromesso dell'aggiunta di un indice?",
+      "options": [
+        "Le letture diventano più lente",
+        "Le scritture diventano più lente e lo spazio cresce",
+        "Non cambia nulla"
+      ],
+      "explanation": "Ogni indice va aggiornato a ogni scrittura e occupa spazio."
+    },
+    {
+      "id": "q6",
+      "prompt": "Quale comando mostra come PostgreSQL eseguirà una query?",
+      "options": [
+        "PREVIEW",
+        "SHOW QUERY",
+        "EXPLAIN"
+      ],
+      "explanation": "EXPLAIN stampa il piano, comprese scansioni, join e costi stimati."
+    },
+    {
+      "id": "q7",
+      "prompt": "Cosa garantisce l'atomicità?",
+      "options": [
+        "Che una transazione si completi per intero oppure non abbia alcun effetto",
+        "Che le query girino più velocemente",
+        "Che i dati siano cifrati"
+      ],
+      "explanation": "Le modifiche parziali vengono annullate, quindi non vedi mai mezza transazione."
+    },
+    {
+      "id": "q8",
+      "prompt": "Quando un backup è affidabile?",
+      "options": [
+        "Quando è stato testato con un ripristino",
+        "Quando è grande",
+        "Quando è salvato sullo stesso disco"
+      ],
+      "explanation": "Solo un ripristino riuscito dimostra che un backup funziona."
+    },
+    {
+      "id": "q9",
+      "prompt": "Cosa si adatta meglio a un database documentale?",
+      "options": [
+        "Record di forma variabile letti per intero",
+        "Registri finanziari rigorosi",
+        "Tabelle puramente analitiche"
+      ],
+      "explanation": "I documenti mantengono insieme i dati correlati e permettono campi flessibili."
+    },
+    {
+      "id": "q10",
+      "prompt": "Come si previene la SQL injection?",
+      "options": [
+        "Usando query parametrizzate",
+        "Nascondendo i nomi delle tabelle",
+        "Usando solo password più lunghe"
+      ],
+      "explanation": "I parametri tengono l'input dell'utente separato dal comando SQL."
+    }
+  ]
+}

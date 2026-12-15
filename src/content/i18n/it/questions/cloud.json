@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Quale modello ti dà macchine virtuali grezze da gestire in autonomia?",
+      "options": [
+        "SaaS",
+        "PaaS",
+        "IaaS"
+      ],
+      "explanation": "IaaS fornisce infrastruttura come server e reti, e tu gestisci tutto ciò che sta sopra."
+    },
+    {
+      "id": "q2",
+      "prompt": "Perché distribuire un'app su più zone di disponibilità?",
+      "options": [
+        "Abbassa il prezzo",
+        "Protegge dal guasto di un singolo data center",
+        "Velocizza la compilazione"
+      ],
+      "explanation": "Le zone sono isolate, quindi il guasto di una non manda giù l'intera app."
+    },
+    {
+      "id": "q3",
+      "prompt": "Nel modello di responsabilità condivisa, chi protegge i tuoi dati e la tua configurazione?",
+      "options": [
+        "Tu",
+        "Sempre il provider",
+        "Il provider di servizi internet"
+      ],
+      "explanation": "Il provider protegge il cloud sottostante e tu proteggi ciò che costruisci sopra di esso."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cos'è il principio del privilegio minimo?",
+      "options": [
+        "Dare a tutti l'accesso da amministratore",
+        "Dare solo i permessi necessari per il lavoro",
+        "Condividere un solo account"
+      ],
+      "explanation": "Permessi ristretti limitano i danni di errori o credenziali rubate."
+    },
+    {
+      "id": "q5",
+      "prompt": "Qual è un vantaggio tipico delle funzioni serverless?",
+      "options": [
+        "Gestisci tu il sistema operativo",
+        "Sono sempre più veloci",
+        "Non ci sono server da gestire e paghi a consumo"
+      ],
+      "explanation": "Il provider esegue e scala il tuo codice on demand."
+    },
+    {
+      "id": "q6",
+      "prompt": "Per cosa è più adatta l'archiviazione a oggetti?",
+      "options": [
+        "Eseguire transazioni relazionali",
+        "Memorizzare file come immagini e backup su larga scala",
+        "Ospitare un server di gioco"
+      ],
+      "explanation": "Gli archivi a oggetti come S3 sono economici, durevoli e scalano a enormi quantità di file."
+    },
+    {
+      "id": "q7",
+      "prompt": "Cosa tolgono dalle tue mani i database gestiti?",
+      "options": [
+        "Scrivere le query",
+        "Progettare lo schema",
+        "Backup, patch e failover"
+      ],
+      "explanation": "Il provider gestisce le operazioni così puoi concentrarti sui tuoi dati e sulle query."
+    },
+    {
+      "id": "q8",
+      "prompt": "Perché definire l'infrastruttura come codice?",
+      "options": [
+        "Gli ambienti diventano ripetibili e verificabili",
+        "Elimina il bisogno di un account cloud",
+        "Rende i server gratuiti"
+      ],
+      "explanation": "Il codice può essere versionato, verificato e applicato sempre allo stesso modo."
+    },
+    {
+      "id": "q9",
+      "prompt": "Quale abitudine aiuta a controllare i costi del cloud?",
+      "options": [
+        "Lasciare accesi i server di test",
+        "Impostare budget e avvisi ed etichettare le risorse",
+        "Ignorare le fatture fino alla fine dell'anno"
+      ],
+      "explanation": "Visibilità e avvisi individuano presto gli sprechi."
+    },
+    {
+      "id": "q10",
+      "prompt": "Cosa dovresti fare per fidarti dei tuoi backup?",
+      "options": [
+        "Non aprirli mai",
+        "Renderli più grandi",
+        "Testare regolarmente il ripristino"
+      ],
+      "explanation": "Un backup è utile solo se hai dimostrato che si ripristina correttamente."
+    }
+  ]
+}

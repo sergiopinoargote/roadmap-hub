@@ -1,0 +1,109 @@
+{
+  "title": "Python",
+  "description": "Impara Python dalle basi ai test, al packaging e alle librerie usate nel web e nei dati.",
+  "sections": [
+    {
+      "title": "Nozioni di base del linguaggio",
+      "topics": [
+        {
+          "id": "syntax-variables",
+          "title": "Sintassi e variabili"
+        },
+        {
+          "id": "data-types",
+          "title": "Tipi di dati"
+        },
+        {
+          "id": "control-flow",
+          "title": "Controllo del flusso"
+        },
+        {
+          "id": "functions",
+          "title": "Funzioni"
+        },
+        {
+          "id": "data-structures",
+          "title": "Liste, dizionari e set"
+        },
+        {
+          "id": "comprehensions",
+          "title": "Comprehension"
+        },
+        {
+          "id": "exceptions",
+          "title": "Eccezioni"
+        }
+      ]
+    },
+    {
+      "title": "Organizzare il codice",
+      "topics": [
+        {
+          "id": "modules",
+          "title": "Moduli e pacchetti"
+        },
+        {
+          "id": "venv",
+          "title": "Ambienti virtuali"
+        },
+        {
+          "id": "file-io",
+          "title": "File e I/O"
+        },
+        {
+          "id": "oop",
+          "title": "Classi e oggetti"
+        },
+        {
+          "id": "generators",
+          "title": "Iteratori e generatori"
+        },
+        {
+          "id": "typing",
+          "title": "Type hint"
+        }
+      ]
+    },
+    {
+      "title": "Strumenti ed ecosistema",
+      "topics": [
+        {
+          "id": "stdlib",
+          "title": "La libreria standard"
+        },
+        {
+          "id": "pip",
+          "title": "pip e pacchetti"
+        },
+        {
+          "id": "testing",
+          "title": "Test con pytest"
+        },
+        {
+          "id": "debugging",
+          "title": "Debug"
+        },
+        {
+          "id": "asyncio",
+          "title": "Async con asyncio"
+        },
+        {
+          "id": "web-frameworks",
+          "title": "Framework web"
+        },
+        {
+          "id": "django",
+          "title": "Django"
+        },
+        {
+          "id": "data-libraries",
+          "title": "Librerie per i dati"
+        },
+        {
+          "id": "packaging",
+          "title": "Packaging e pubblicazione"
+        }
+      ]
+    }
+  ]
+}

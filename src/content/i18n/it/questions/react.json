@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Cosa restituisce un componente React?",
+      "options": [
+        "Una query al database",
+        "Una descrizione di una parte dell'interfaccia",
+        "Un file CSS"
+      ],
+      "explanation": "Un componente è una funzione che restituisce markup che descrive cosa deve apparire sullo schermo."
+    },
+    {
+      "id": "q2",
+      "prompt": "Come dovrebbe trattare un componente figlio le props che riceve?",
+      "options": [
+        "Come valori di sola lettura",
+        "Come variabili da cambiare liberamente",
+        "Come stato globale"
+      ],
+      "explanation": "Le props scorrono verso il basso dal genitore. Se qualcosa deve cambiare, appartiene allo stato."
+    },
+    {
+      "id": "q3",
+      "prompt": "Perché ogni elemento di una lista renderizzata ha bisogno di una key?",
+      "options": [
+        "Per dare uno stile all'elemento",
+        "Per permettere a React di tracciare gli elementi quando la lista cambia",
+        "Per rendere la lista ordinabile"
+      ],
+      "explanation": "Le key stabili permettono a React di abbinare gli elementi vecchi e nuovi così aggiorna quelli giusti."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cosa succede quando aggiorni lo stato con il suo setter?",
+      "options": [
+        "La pagina si ricarica",
+        "La variabile cambia subito e non succede altro",
+        "React renderizza di nuovo il componente con il nuovo valore"
+      ],
+      "explanation": "Gli aggiornamenti di stato pianificano un nuovo rendering così lo schermo riflette i dati nuovi."
+    },
+    {
+      "id": "q5",
+      "prompt": "Cosa è meglio per un valore che si può calcolare dallo stato esistente?",
+      "options": [
+        "Memorizzarlo in un'altra variabile di stato",
+        "Calcolarlo durante il rendering",
+        "Memorizzarlo in un effetto"
+      ],
+      "explanation": "I valori derivati vanno calcolati durante il rendering così non possono andare fuori sincronia."
+    },
+    {
+      "id": "q6",
+      "prompt": "Quando è più utile il context?",
+      "options": [
+        "Condividere dati come un tema con molti componenti annidati",
+        "Far renderizzare i componenti più velocemente",
+        "Recuperare dati da un server"
+      ],
+      "explanation": "Il context evita di passare la stessa prop attraverso molti livelli."
+    },
+    {
+      "id": "q7",
+      "prompt": "Cosa dovrebbe fare un effetto quando avvia una sottoscrizione?",
+      "options": [
+        "Niente",
+        "Restituire una funzione di pulizia che la interrompa",
+        "Ricaricare la pagina"
+      ],
+      "explanation": "La pulizia previene i leak e il lavoro duplicato quando il componente viene renderizzato di nuovo o smontato."
+    },
+    {
+      "id": "q8",
+      "prompt": "Dove dovresti gestire il clic di un pulsante che salva dei dati?",
+      "options": [
+        "In un gestore di eventi",
+        "In un effetto che osserva il clic",
+        "Nel corpo del componente"
+      ],
+      "explanation": "Le azioni dell'utente vanno nei gestori di eventi. Gli effetti servono a sincronizzarsi con sistemi esterni."
+    },
+    {
+      "id": "q9",
+      "prompt": "Quando dovresti ricorrere a memo o useMemo?",
+      "options": [
+        "Sempre, su ogni componente",
+        "Dopo aver misurato un rallentamento reale",
+        "Mai, sono vietati"
+      ],
+      "explanation": "Ottimizzare senza misurare aggiunge complessità e spesso non cambia nulla."
+    },
+    {
+      "id": "q10",
+      "prompt": "Con cosa deve iniziare il nome di un hook personalizzato?",
+      "options": [
+        "get",
+        "hook",
+        "use"
+      ],
+      "explanation": "Il prefisso use permette a React e ai linter di controllare le regole degli hook."
+    }
+  ]
+}

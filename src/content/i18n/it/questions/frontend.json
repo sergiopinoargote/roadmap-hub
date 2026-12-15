@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Cosa riceve un browser da un server quando carica una normale pagina web?",
+      "options": [
+        "HTML che descrive la pagina",
+        "Un programma desktop compilato",
+        "Solo un'immagine della pagina"
+      ],
+      "explanation": "Il server risponde con HTML. Poi il browser richiede i CSS, il JavaScript e le immagini a cui l'HTML rimanda."
+    },
+    {
+      "id": "q2",
+      "prompt": "Quale elemento è la scelta migliore per il titolo principale di una pagina?",
+      "options": [
+        "Un div con una classe grande",
+        "Un elemento h1",
+        "Un elemento in grassetto"
+      ],
+      "explanation": "Un h1 dice a browser, motori di ricerca e screen reader che quello è il titolo principale. Un div con uno stile non dice nulla sul significato."
+    },
+    {
+      "id": "q3",
+      "prompt": "Perché un campo di un modulo dovrebbe avere un'etichetta?",
+      "options": [
+        "Fa caricare la pagina più velocemente",
+        "È obbligatoria perché la pagina venga mostrata",
+        "Dice agli utenti e alle tecnologie assistive a cosa serve il campo"
+      ],
+      "explanation": "Le etichette danno un nome al campo per gli screen reader e ingrandiscono l'area cliccabile. Un placeholder non la sostituisce perché sparisce mentre scrivi."
+    },
+    {
+      "id": "q4",
+      "prompt": "Nel box model del CSS, quali livelli circondano il contenuto di un elemento, dall'interno verso l'esterno?",
+      "options": [
+        "Padding, bordo, margine",
+        "Margine, bordo, padding",
+        "Bordo, padding, margine"
+      ],
+      "explanation": "Il padding sta subito attorno al contenuto, poi il bordo e poi il margine, che separa l'elemento dai vicini."
+    },
+    {
+      "id": "q5",
+      "prompt": "Quale funzione del CSS è pensata per disporre gli elementi in righe e colonne contemporaneamente?",
+      "options": [
+        "Float",
+        "Grid",
+        "Position fixed"
+      ],
+      "explanation": "CSS Grid è un sistema di layout bidimensionale. Flexbox gestisce una direzione alla volta."
+    },
+    {
+      "id": "q6",
+      "prompt": "Ti serve una riga di pulsanti distribuiti in modo uniforme e centrati verticalmente. Cosa è più adatto?",
+      "options": [
+        "Flexbox",
+        "Tabelle",
+        "Posizionamento assoluto"
+      ],
+      "explanation": "Flexbox allinea e distribuisce gli elementi lungo un asse con proprietà come justify-content e align-items."
+    },
+    {
+      "id": "q7",
+      "prompt": "Cosa ti permette di fare una media query?",
+      "options": [
+        "Comprimere automaticamente le immagini",
+        "Applicare stili solo quando sono soddisfatte condizioni come la larghezza dello schermo",
+        "Caricare JavaScript più velocemente"
+      ],
+      "explanation": "Le media query permettono a un solo foglio di stile di adattarsi, per esempio cambiando il layout sotto una certa larghezza."
+    },
+    {
+      "id": "q8",
+      "prompt": "Cosa fa await dentro una funzione async?",
+      "options": [
+        "Mette in pausa quella funzione finché una promise non si risolve, senza bloccare la pagina",
+        "Ferma tutto il JavaScript della pagina",
+        "Esegue il codice in un nuovo thread"
+      ],
+      "explanation": "Await aspetta la promise dentro quella funzione mentre il resto della pagina continua a funzionare."
+    },
+    {
+      "id": "q9",
+      "prompt": "Quale modifica migliora di più l'accessibilità da tastiera?",
+      "options": [
+        "Rimuovere il contorno del focus",
+        "Usare pulsanti e link nativi per gli elementi interattivi",
+        "Aggiungere più animazioni"
+      ],
+      "explanation": "Pulsanti e link nativi ricevono il focus e rispondono a Invio o Spazio senza codice extra. Rimuovere il contorno nasconde dove si trova il focus."
+    },
+    {
+      "id": "q10",
+      "prompt": "Cos'è il cross-site scripting?",
+      "options": [
+        "Un modo per comprimere gli script",
+        "Un attacco che esegue lo script di un aggressore nella pagina di un altro sito",
+        "Una tecnica CSS per i layout"
+      ],
+      "explanation": "Se input non attendibile viene inserito in una pagina come HTML, il browser esegue qualsiasi script contenuto. Fai l'escape dell'output ed evita innerHTML con dati non attendibili."
+    }
+  ]
+}

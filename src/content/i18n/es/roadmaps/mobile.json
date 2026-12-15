@@ -1,0 +1,124 @@
+{
+  "title": "Desarrollo móvil",
+  "description": "Crea apps para móviles y tabletas, de forma nativa o con herramientas multiplataforma.",
+  "sections": [
+    {
+      "title": "Primeros pasos",
+      "topics": [
+        {
+          "id": "mobile-landscape",
+          "title": "El panorama móvil"
+        },
+        {
+          "id": "native-vs-cross",
+          "title": "Nativo o multiplataforma"
+        },
+        {
+          "id": "design-guidelines",
+          "title": "Guías de diseño de cada plataforma"
+        }
+      ]
+    },
+    {
+      "title": "Android nativo",
+      "topics": [
+        {
+          "id": "kotlin",
+          "title": "Kotlin"
+        },
+        {
+          "id": "jetpack-compose",
+          "title": "Jetpack Compose"
+        },
+        {
+          "id": "android-architecture",
+          "title": "Arquitectura de Android"
+        }
+      ]
+    },
+    {
+      "title": "iOS nativo",
+      "topics": [
+        {
+          "id": "swift",
+          "title": "Swift"
+        },
+        {
+          "id": "swiftui",
+          "title": "SwiftUI"
+        }
+      ]
+    },
+    {
+      "title": "Multiplataforma",
+      "topics": [
+        {
+          "id": "react-native",
+          "title": "React Native"
+        },
+        {
+          "id": "flutter",
+          "title": "Flutter"
+        }
+      ]
+    },
+    {
+      "title": "Construir funciones",
+      "topics": [
+        {
+          "id": "navigation",
+          "title": "Navegación"
+        },
+        {
+          "id": "networking",
+          "title": "Redes y APIs"
+        },
+        {
+          "id": "local-storage",
+          "title": "Almacenamiento local"
+        },
+        {
+          "id": "offline-first",
+          "title": "Diseño offline-first"
+        },
+        {
+          "id": "permissions",
+          "title": "Permisos"
+        },
+        {
+          "id": "push-notifications",
+          "title": "Notificaciones push"
+        }
+      ]
+    },
+    {
+      "title": "Calidad y publicación",
+      "topics": [
+        {
+          "id": "mobile-performance",
+          "title": "Rendimiento"
+        },
+        {
+          "id": "mobile-testing",
+          "title": "Pruebas"
+        },
+        {
+          "id": "mobile-accessibility",
+          "title": "Accesibilidad"
+        },
+        {
+          "id": "mobile-security",
+          "title": "Seguridad móvil"
+        },
+        {
+          "id": "release",
+          "title": "Publicar en las tiendas"
+        },
+        {
+          "id": "crash-reporting",
+          "title": "Informes de fallos y analítica"
+        }
+      ]
+    }
+  ]
+}

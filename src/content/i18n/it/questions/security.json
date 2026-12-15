@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Quali tre obiettivi compongono la triade CIA?",
+      "options": [
+        "Riservatezza, integrità, disponibilità",
+        "Costo, impatto, accesso",
+        "Cache, indice, archivio"
+      ],
+      "explanation": "La triade riguarda mantenere i dati privati, corretti e accessibili."
+    },
+    {
+      "id": "q2",
+      "prompt": "Cos'è l'OWASP Top Ten?",
+      "options": [
+        "Un elenco dei linguaggi di programmazione più veloci",
+        "Un elenco dei rischi più critici delle applicazioni web",
+        "Una classifica dei provider cloud"
+      ],
+      "explanation": "Evidenzia i rischi che causano più danni così i team possono dare loro priorità."
+    },
+    {
+      "id": "q3",
+      "prompt": "Quale difesa ferma meglio la SQL injection?",
+      "options": [
+        "Query parametrizzate",
+        "Solo nascondere i messaggi di errore",
+        "Usare URL più lunghi"
+      ],
+      "explanation": "I parametri mantengono l'input come dati, quindi non può cambiare la query."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cosa permette di fare a un attaccante il cross-site scripting?",
+      "options": [
+        "Eseguire script nel browser di un altro utente",
+        "Leggere il disco del tuo server",
+        "Modificare i record DNS"
+      ],
+      "explanation": "Se input non attendibile viene mostrato come HTML, il browser esegue lo script dell'attaccante."
+    },
+    {
+      "id": "q5",
+      "prompt": "Quale attributo del cookie aiuta a difendersi dal CSRF?",
+      "options": [
+        "SameSite",
+        "Path",
+        "Expires"
+      ],
+      "explanation": "SameSite limita quando il browser invia il cookie nelle richieste cross-site."
+    },
+    {
+      "id": "q6",
+      "prompt": "Dove devono avvenire i controlli di autorizzazione?",
+      "options": [
+        "Solo nel browser",
+        "Sul server a ogni richiesta",
+        "Solo nella pagina di login"
+      ],
+      "explanation": "I controlli lato client possono essere aggirati, quindi il server deve far rispettare i permessi."
+    },
+    {
+      "id": "q7",
+      "prompt": "Quale è una buona scelta per l'hashing delle password?",
+      "options": [
+        "MD5",
+        "Argon2",
+        "Base64"
+      ],
+      "explanation": "Argon2 è lento e con salt per progetto, il che rende costoso violarlo. Base64 non è un hash."
+    },
+    {
+      "id": "q8",
+      "prompt": "Cosa offre HTTPS?",
+      "options": [
+        "Traffico cifrato e identità del server",
+        "Server più veloci",
+        "Hosting gratuito"
+      ],
+      "explanation": "TLS protegge i dati in transito e aiuta a confermare che stai parlando con il sito vero."
+    },
+    {
+      "id": "q9",
+      "prompt": "Cosa dovresti fare se un segreto viene committato su Git?",
+      "options": [
+        "Niente, eliminare il commit",
+        "Trattarlo come trapelato e ruotarlo",
+        "Rendere privato il repository e continuare a usarlo"
+      ],
+      "explanation": "Cronologia e cloni possono ancora contenerlo, quindi ruotalo."
+    },
+    {
+      "id": "q10",
+      "prompt": "Qual è una buona pratica dopo un incidente?",
+      "options": [
+        "Cercare qualcuno a cui dare la colpa",
+        "Nascondere i dettagli",
+        "Scrivere una revisione senza colpe e correggere le cause"
+      ],
+      "explanation": "Imparare dagli incidenti evita che si ripetano."
+    }
+  ]
+}

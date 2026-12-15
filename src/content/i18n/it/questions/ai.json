@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Qual è l'idea principale del machine learning?",
+      "options": [
+        "Scrivere a mano regole per ogni caso",
+        "Trovare schemi nei dati per fare previsioni",
+        "Memorizzare dati in tabelle"
+      ],
+      "explanation": "I modelli imparano schemi dagli esempi invece di seguire regole esplicite scritte a mano."
+    },
+    {
+      "id": "q2",
+      "prompt": "Cosa usa l'apprendimento supervisionato per addestrare un modello?",
+      "options": [
+        "Esempi etichettati",
+        "Rumore casuale",
+        "Solo testo non etichettato"
+      ],
+      "explanation": "Ogni esempio di addestramento include la risposta corretta che il modello deve imparare a prevedere."
+    },
+    {
+      "id": "q3",
+      "prompt": "Perché valutare un modello su dati che non ha mai visto?",
+      "options": [
+        "Per rendere l'addestramento più veloce",
+        "Per verificare che funzioni anche oltre i dati di addestramento",
+        "Per ridurre la dimensione del file"
+      ],
+      "explanation": "Le prestazioni sui dati di addestramento possono essere ingannevolmente buone, quindi un set separato mostra la qualità reale."
+    },
+    {
+      "id": "q4",
+      "prompt": "Cos'è l'overfitting?",
+      "options": [
+        "Un modello che memorizza i dati di addestramento e fallisce sui dati nuovi",
+        "Un modello che si addestra troppo in fretta",
+        "Un modello con troppo pochi parametri"
+      ],
+      "explanation": "I modelli in overfitting catturano il rumore invece degli schemi generali."
+    },
+    {
+      "id": "q5",
+      "prompt": "Cosa rappresentano gli embedding?",
+      "options": [
+        "Testo o immagini come numeri in cui gli elementi simili stanno vicini",
+        "Password cifrate",
+        "Video compresso"
+      ],
+      "explanation": "La vicinanza nello spazio degli embedding riflette la somiglianza di significato."
+    },
+    {
+      "id": "q6",
+      "prompt": "Quale meccanismo permette ai transformer di mettere in relazione le parti di un input tra loro?",
+      "options": [
+        "La convoluzione",
+        "L'attenzione",
+        "L'ordinamento"
+      ],
+      "explanation": "L'attenzione pesa quanto ogni parte dell'input conta per tutte le altre."
+    },
+    {
+      "id": "q7",
+      "prompt": "Quale modifica a un prompt di solito migliora di più i risultati?",
+      "options": [
+        "Renderlo il più breve possibile",
+        "Aggiungere istruzioni chiare ed esempi",
+        "Scrivere tutto in maiuscolo"
+      ],
+      "explanation": "Contesto chiaro, vincoli ed esempi aiutano il modello a capire il compito."
+    },
+    {
+      "id": "q8",
+      "prompt": "Cosa fa la retrieval-augmented generation?",
+      "options": [
+        "Addestra un nuovo modello da zero",
+        "Recupera i documenti rilevanti e li fornisce al modello",
+        "Elimina i vecchi dati"
+      ],
+      "explanation": "RAG basa le risposte sui tuoi dati senza riaddestrare il modello."
+    },
+    {
+      "id": "q9",
+      "prompt": "Cosa dovresti provare prima di fare il fine-tuning di un modello?",
+      "options": [
+        "Prompt e recupero",
+        "Comprare più GPU",
+        "Niente, prima fai il fine-tuning"
+      ],
+      "explanation": "Costano meno e spesso bastano, quindi provali per primi."
+    },
+    {
+      "id": "q10",
+      "prompt": "Perché aggiungere la revisione umana per le decisioni di IA ad alto rischio?",
+      "options": [
+        "I modelli possono sbagliare o essere distorti",
+        "I modelli hanno sempre ragione",
+        "Rende le risposte più brevi"
+      ],
+      "explanation": "Le persone devono controllare gli output quando gli errori possono causare danni reali."
+    }
+  ]
+}

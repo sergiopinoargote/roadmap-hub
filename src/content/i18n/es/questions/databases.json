@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "¿Cómo organizan los datos las bases de datos relacionales?",
+      "options": [
+        "En tablas de filas y columnas",
+        "En un único archivo de texto grande",
+        "En carpetas de imágenes"
+      ],
+      "explanation": "Las tablas con columnas definidas y relaciones entre ellas son la idea central."
+    },
+    {
+      "id": "q2",
+      "prompt": "¿Qué devuelve un inner join?",
+      "options": [
+        "Todas las filas de ambas tablas",
+        "Solo las filas con coincidencia en ambas tablas",
+        "Solo las filas sin coincidencia"
+      ],
+      "explanation": "Los inner joins conservan las filas cuya condición de unión coincide en ambas tablas."
+    },
+    {
+      "id": "q3",
+      "prompt": "¿Cuál es el objetivo de la normalización?",
+      "options": [
+        "Hacer las tablas lo más anchas posible",
+        "Guardar cada dato en un solo lugar",
+        "Eliminar todos los índices"
+      ],
+      "explanation": "Guardar cada dato una sola vez evita copias contradictorias."
+    },
+    {
+      "id": "q4",
+      "prompt": "¿Qué hace cumplir una clave foránea?",
+      "options": [
+        "Que un valor exista en otra tabla",
+        "Que una columna esté cifrada",
+        "Que una tabla esté ordenada"
+      ],
+      "explanation": "Evita que las filas apunten a registros que no existen."
+    },
+    {
+      "id": "q5",
+      "prompt": "¿Cuál es el principal compromiso de añadir un índice?",
+      "options": [
+        "Las lecturas se vuelven más lentas",
+        "Las escrituras se vuelven más lentas y el almacenamiento crece",
+        "No cambia nada"
+      ],
+      "explanation": "Cada índice debe actualizarse en las escrituras y ocupa espacio."
+    },
+    {
+      "id": "q6",
+      "prompt": "¿Qué comando muestra cómo ejecutará PostgreSQL una consulta?",
+      "options": [
+        "PREVIEW",
+        "SHOW QUERY",
+        "EXPLAIN"
+      ],
+      "explanation": "EXPLAIN imprime el plan, con escaneos, joins y costes estimados."
+    },
+    {
+      "id": "q7",
+      "prompt": "¿Qué garantiza la atomicidad?",
+      "options": [
+        "Que una transacción se completa por entero o no tiene efecto",
+        "Que las consultas se ejecutan más rápido",
+        "Que los datos están cifrados"
+      ],
+      "explanation": "Los cambios parciales se deshacen, así que nunca ves media transacción."
+    },
+    {
+      "id": "q8",
+      "prompt": "¿Cuándo es fiable una copia de seguridad?",
+      "options": [
+        "Cuando se ha probado con una restauración",
+        "Cuando es grande",
+        "Cuando está guardada en el mismo disco"
+      ],
+      "explanation": "Solo una restauración correcta demuestra que una copia funciona."
+    },
+    {
+      "id": "q9",
+      "prompt": "¿Qué encaja mejor con una base de datos de documentos?",
+      "options": [
+        "Registros de forma variable que se leen completos",
+        "Libros contables estrictos",
+        "Tablas puramente analíticas"
+      ],
+      "explanation": "Los documentos mantienen juntos los datos relacionados y permiten campos flexibles."
+    },
+    {
+      "id": "q10",
+      "prompt": "¿Cómo se previene la inyección SQL?",
+      "options": [
+        "Usando consultas parametrizadas",
+        "Ocultando los nombres de las tablas",
+        "Usando solo contraseñas más largas"
+      ],
+      "explanation": "Los parámetros mantienen la entrada del usuario separada del comando SQL."
+    }
+  ]
+}

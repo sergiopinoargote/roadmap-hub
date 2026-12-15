@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "¿Qué debes hacer primero cuando te piden diseñar un sistema?",
+      "options": [
+        "Elegir una base de datos",
+        "Dibujar los servidores",
+        "Aclarar los requisitos y la escala"
+      ],
+      "explanation": "Los requisitos y la escala determinan casi todas las decisiones posteriores."
+    },
+    {
+      "id": "q2",
+      "prompt": "¿Cuál es una razón habitual para empezar con un monolito?",
+      "options": [
+        "Es más simple de construir y operar",
+        "No se permiten los microservicios",
+        "Siempre escala mejor"
+      ],
+      "explanation": "Un monolito tiene menos piezas móviles, así que puedes dividirlo más adelante cuando aparezca una necesidad real."
+    },
+    {
+      "id": "q3",
+      "prompt": "¿Qué hace un balanceador de carga?",
+      "options": [
+        "Guarda los datos de los usuarios",
+        "Reparte las peticiones entre servidores y salta los que no funcionan",
+        "Comprime imágenes"
+      ],
+      "explanation": "Evita que un solo servidor se sobrecargue y mejora la disponibilidad."
+    },
+    {
+      "id": "q4",
+      "prompt": "¿Qué problema es la parte más difícil de la caché?",
+      "options": [
+        "Escribir los datos",
+        "Ponerle nombre a la caché",
+        "Decidir cuándo los datos en caché están obsoletos"
+      ],
+      "explanation": "Los datos obsoletos causan errores, así que necesitas un plan claro de caducidad o invalidación."
+    },
+    {
+      "id": "q5",
+      "prompt": "¿Para qué se usa principalmente una CDN?",
+      "options": [
+        "Servir archivos estáticos desde ubicaciones cercanas a los usuarios",
+        "Ejecutar bases de datos",
+        "Enviar correo"
+      ],
+      "explanation": "Las CDN reducen la latencia al cachear el contenido cerca del visitante."
+    },
+    {
+      "id": "q6",
+      "prompt": "¿Qué es el sharding?",
+      "options": [
+        "Dividir los datos entre varios servidores",
+        "Copiar los datos en una copia de seguridad",
+        "Comprimir la base de datos"
+      ],
+      "explanation": "Cada shard guarda una parte de los datos, lo que permite que el almacenamiento y el tráfico crezcan más allá de una máquina."
+    },
+    {
+      "id": "q7",
+      "prompt": "Durante una partición de red, ¿entre qué debe elegir un sistema distribuido?",
+      "options": [
+        "Velocidad y coste",
+        "Consistencia y disponibilidad",
+        "Seguridad y usabilidad"
+      ],
+      "explanation": "El teorema CAP dice que no puedes tener a la vez consistencia total y disponibilidad mientras la red está dividida."
+    },
+    {
+      "id": "q8",
+      "prompt": "¿Por qué hacer las operaciones idempotentes?",
+      "options": [
+        "Para que los reintentos no repitan el efecto",
+        "Para que se ejecuten más rápido",
+        "Para que usen menos memoria"
+      ],
+      "explanation": "Si una petición se repite tras un tiempo de espera agotado, una operación idempotente da el mismo resultado."
+    },
+    {
+      "id": "q9",
+      "prompt": "¿Qué hace un circuit breaker?",
+      "options": [
+        "Cifra el tráfico",
+        "Deja de llamar durante un tiempo a un servicio que falla",
+        "Añade más servidores"
+      ],
+      "explanation": "Evita que una dependencia que falla arrastre todo lo demás."
+    },
+    {
+      "id": "q10",
+      "prompt": "¿Cómo se elimina un punto único de fallo?",
+      "options": [
+        "Comprando un servidor más grande",
+        "Ejecutando copias redundantes en zonas separadas",
+        "Apagando la monitorización"
+      ],
+      "explanation": "La redundancia significa que un fallo no tumba todo el sistema."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "title": "Backend",
+  "description": "Construye los servidores, las APIs y las bases de datos que hacen funcionar las aplicaciones entre bastidores.",
+  "sections": [
+    {
+      "title": "Fundamentos",
+      "topics": [
+        {
+          "id": "http-basics",
+          "title": "Conceptos básicos de HTTP"
+        },
+        {
+          "id": "status-codes",
+          "title": "Códigos de estado"
+        },
+        {
+          "id": "pick-a-language",
+          "title": "Elige un lenguaje"
+        },
+        {
+          "id": "json",
+          "title": "JSON"
+        },
+        {
+          "id": "git",
+          "title": "Git y control de versiones"
+        }
+      ]
+    },
+    {
+      "title": "APIs",
+      "topics": [
+        {
+          "id": "rest-apis",
+          "title": "APIs REST"
+        },
+        {
+          "id": "api-validation",
+          "title": "Validación de entradas"
+        },
+        {
+          "id": "api-versioning",
+          "title": "Versionado de APIs"
+        },
+        {
+          "id": "rate-limiting",
+          "title": "Límite de peticiones"
+        }
+      ]
+    },
+    {
+      "title": "Autenticación y seguridad",
+      "topics": [
+        {
+          "id": "authentication",
+          "title": "Autenticación"
+        },
+        {
+          "id": "authorization",
+          "title": "Autorización"
+        },
+        {
+          "id": "sessions-cookies",
+          "title": "Sesiones y cookies"
+        },
+        {
+          "id": "password-storage",
+          "title": "Almacenamiento de contraseñas"
+        }
+      ]
+    },
+    {
+      "title": "Datos",
+      "topics": [
+        {
+          "id": "relational-databases",
+          "title": "Bases de datos relacionales"
+        },
+        {
+          "id": "sql",
+          "title": "SQL"
+        },
+        {
+          "id": "nosql",
+          "title": "Bases de datos NoSQL"
+        },
+        {
+          "id": "orm",
+          "title": "ORMs y constructores de consultas"
+        },
+        {
+          "id": "migrations",
+          "title": "Migraciones de esquema"
+        },
+        {
+          "id": "caching",
+          "title": "Caché"
+        }
+      ]
+    },
+    {
+      "title": "En producción",
+      "topics": [
+        {
+          "id": "message-queues",
+          "title": "Colas de mensajes"
+        },
+        {
+          "id": "testing",
+          "title": "Pruebas"
+        },
+        {
+          "id": "containers",
+          "title": "Docker y contenedores"
+        },
+        {
+          "id": "ci-cd",
+          "title": "CI/CD"
+        },
+        {
+          "id": "observability",
+          "title": "Registros y monitorización"
+        },
+        {
+          "id": "scalability",
+          "title": "Escalabilidad"
+        }
+      ]
+    }
+  ]
+}

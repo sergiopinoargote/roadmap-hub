@@ -1,0 +1,119 @@
+{
+  "title": "Bases de datos",
+  "description": "Modela, almacena, consulta y protege datos con bases de datos relacionales y NoSQL.",
+  "sections": [
+    {
+      "title": "Fundamentos",
+      "topics": [
+        {
+          "id": "data-models",
+          "title": "Modelos de datos"
+        },
+        {
+          "id": "relational-databases",
+          "title": "Bases de datos relacionales"
+        },
+        {
+          "id": "sql-basics",
+          "title": "Fundamentos de SQL"
+        },
+        {
+          "id": "joins",
+          "title": "Joins"
+        },
+        {
+          "id": "aggregation",
+          "title": "Agrupación y agregación"
+        }
+      ]
+    },
+    {
+      "title": "Diseño e integridad",
+      "topics": [
+        {
+          "id": "normalization",
+          "title": "Normalización"
+        },
+        {
+          "id": "keys-constraints",
+          "title": "Claves y restricciones"
+        },
+        {
+          "id": "data-types",
+          "title": "Elegir tipos de datos"
+        },
+        {
+          "id": "views",
+          "title": "Vistas y lógica almacenada"
+        },
+        {
+          "id": "migrations",
+          "title": "Migraciones de esquema"
+        }
+      ]
+    },
+    {
+      "title": "Rendimiento",
+      "topics": [
+        {
+          "id": "indexes",
+          "title": "Índices"
+        },
+        {
+          "id": "query-plans",
+          "title": "Planes de consulta"
+        },
+        {
+          "id": "caching-db",
+          "title": "Caché de resultados de consultas"
+        }
+      ]
+    },
+    {
+      "title": "Transacciones y fiabilidad",
+      "topics": [
+        {
+          "id": "transactions",
+          "title": "Transacciones y ACID"
+        },
+        {
+          "id": "isolation",
+          "title": "Niveles de aislamiento"
+        },
+        {
+          "id": "locking",
+          "title": "Concurrencia y bloqueos"
+        },
+        {
+          "id": "backups",
+          "title": "Copias de seguridad y recuperación"
+        },
+        {
+          "id": "replication",
+          "title": "Replicación y escalado"
+        }
+      ]
+    },
+    {
+      "title": "Más allá de lo relacional",
+      "topics": [
+        {
+          "id": "document-databases",
+          "title": "Bases de datos de documentos"
+        },
+        {
+          "id": "key-value",
+          "title": "Almacenes clave-valor"
+        },
+        {
+          "id": "graph-time-series",
+          "title": "Bases de datos de grafos y series temporales"
+        },
+        {
+          "id": "security",
+          "title": "Seguridad de bases de datos"
+        }
+      ]
+    }
+  ]
+}
