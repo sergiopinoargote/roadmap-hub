@@ -1,0 +1,67 @@
+---
+import { localePath, type Locale } from '../lib/i18n';
+import type { Roadmap } from '../lib/schemas';
+import { t } from '../lib/ui';
+
+interface Props {
+  slug: string;
+  title: string;
+  sections: Roadmap['sections'];
+  current: string;
+  locale: Locale;
+}
+const { slug, title, sections, current, locale } = Astro.props;
+const total = sections.reduce((n, s) => n + s.topics.length, 0);
+let n = 0;
+---
+
+<details class="ls" open data-total={total}>
+  <summary>{t(locale, 'lessons.title')}</summary>
+  <a class="ls-back" href={localePath(locale, `/roadmaps/${slug}`)}>← {t(locale, 'topic.backTo', { title })}</a>
+  <p class="ls-title">{title}</p>
+  <progress id="ls-bar" value="0" max={total} aria-labelledby="ls-label"></progress>
+  <p id="ls-label" class="muted" aria-live="polite">{t(locale, 'roadmap.progressStart', { total })}</p>
+  {
+    sections.map((section) => (
+      <div class="ls-section">
+        <h2>{section.title}</h2>
+        <ol>
+          {section.topics.map((tp) => {
+            n += 1;
+            return (
+              <li>
+                <a class="ls-link" data-topic={tp.id} href={localePath(locale, `/roadmaps/${slug}/${tp.id}`)} aria-current={tp.id === current ? 'page' : undefined}>
+                  <span class="ls-num" aria-hidden="true">{n}</span>
+                  <span>{tp.title}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))
+  }
+</details>
+
+<style is:global>
+  .ls { font-size: 0.92rem; }
+  .ls summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; }
+  .ls-back { display: inline-block; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+  .ls-back:hover { color: var(--fg); }
+  .ls-title { margin: 0 0 0.5rem; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+  .ls progress { appearance: none; -webkit-appearance: none; width: 100%; height: 0.4rem; border: 0; border-radius: 999px; overflow: hidden; background: var(--border); color: var(--done); }
+  .ls progress::-webkit-progress-bar { background: var(--border); }
+  .ls progress::-webkit-progress-value { background: var(--done); }
+  .ls progress::-moz-progress-bar { background: var(--done); }
+  .ls #ls-label { font-size: 0.82rem; margin: 0.35rem 0 0.9rem; }
+  .ls-section h2 { margin: 1rem 0 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .ls-section ol { list-style: none; margin: 0; padding: 0; }
+  .ls-link { display: flex; gap: 0.6rem; align-items: center; padding: 0.3rem 0.4rem; border-radius: var(--radius); color: var(--fg); text-decoration: none; line-height: 1.25; }
+  .ls-link:hover { background: var(--surface); }
+  .ls-link[aria-current='page'] { background: var(--surface); font-weight: 600; box-shadow: inset 3px 0 0 var(--line, var(--accent)); }
+  .ls-num { flex: none; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--border); font-size: 0.72rem; font-weight: 600; }
+  .ls-link.is-done .ls-num { background: var(--done); color: #14213d; }
+  .ls-link.is-done .ls-num::before { content: '✓'; }
+  .ls-link.is-done .ls-num { font-size: 0; }
+  .ls-link.is-done .ls-num::before { font-size: 0.75rem; }
+</style>

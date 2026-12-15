@@ -37,12 +37,31 @@ export const roadmapSchema = z.object({
     .min(1),
 });
 
+export const figureIcons = [
+  'file',
+  'gear',
+  'browser',
+  'server',
+  'terminal',
+  'database',
+  'lock',
+  'globe',
+  'cloud',
+  'code',
+  'user',
+  'box',
+  'check',
+  'warning',
+  'phone',
+] as const;
+
 const figureItem = z.object({
   label: z.string().min(1),
   note: z.string().min(1).optional(),
+  icon: z.enum(figureIcons).optional(),
 });
 
-/** A small explanatory figure, drawn by the site from words only, so it can be translated. */
+/** A small hand-drawn style figure, written as a ```figure block inside a lesson so it can be translated. */
 export const figureSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('flow'),
@@ -72,7 +91,6 @@ export const topicSchema = z.object({
   title: z.string().min(1),
   /** One or two sentences for the side panel. Without it the panel shows the whole text. */
   summary: z.string().min(1).optional(),
-  figure: figureSchema.optional(),
   resources: z.array(resourceSchema).min(1),
 });
 
@@ -126,7 +144,6 @@ export const roadmapTranslationSchema = z.object({
 export const topicTranslationSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1).optional(),
-  figure: figureSchema.optional(),
 });
 
 export const questionTranslationSchema = z.object({

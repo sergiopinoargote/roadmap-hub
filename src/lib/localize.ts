@@ -1,4 +1,3 @@
-import { localizeFigure } from './figure';
 import type {
   PracticeTranslation,
   Practice,
@@ -35,13 +34,7 @@ export function localizeRoadmap(
 }
 
 export function localizeTopic(base: Topic, tr?: TopicTranslation): Topic {
-  if (!tr) return base;
-  return {
-    ...base,
-    title: tr.title,
-    summary: tr.summary ?? base.summary,
-    figure: localizeFigure(base.figure, tr.figure),
-  };
+  return tr ? { ...base, title: tr.title, summary: tr.summary ?? base.summary } : base;
 }
 
 export function localizePractice(

@@ -314,3 +314,42 @@ pre code {
   padding: 0;
   font-size: inherit;
 }
+
+/* ---------- Lessons: hand-drawn style figures ---------- */
+.fig { margin: 1.75rem 0; padding: 1.1rem 1rem 0.9rem; background: var(--surface); border-radius: 10px; font-family: 'Caveat', var(--font-body); }
+.fig figcaption { margin-top: 1rem; text-align: center; color: var(--muted); font-size: 1.15rem; line-height: 1.25; }
+.fig ol, .fig ul { list-style: none; margin: 0; padding: 0; }
+.fig strong { font-weight: 600; font-size: 1.3rem; line-height: 1.15; }
+.fig-steps li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.3rem; padding: 0.8rem 0.8rem; border: 2.5px solid var(--fg); border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px; background: var(--bg); }
+.fig-steps span { color: var(--muted); font-size: 1.05rem; line-height: 1.2; }
+.fig-icon { width: 2.6rem; height: 2.6rem; fill: none; stroke: var(--fg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.fig-flow .fig-steps { display: grid; gap: 1.9rem; }
+.fig-flow .fig-steps li { position: relative; }
+.fig-flow .fig-steps li:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -1.95rem; transform: translateX(-50%); font-size: 1.8rem; line-height: 1; }
+@media (min-width: 46rem) {
+  .fig-flow .fig-steps { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2.4rem; }
+  .fig-flow .fig-steps li:not(:last-child)::after { content: '→'; left: auto; right: -2.15rem; bottom: auto; top: 50%; transform: translateY(-50%); }
+}
+
+.fig-layers .fig-steps { display: grid; gap: 0.5rem; }
+.fig-layers .fig-steps li { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; gap: 0.2rem 1rem; background: color-mix(in srgb, var(--line, var(--accent)) 12%, var(--bg)); }
+.fig-layers .fig-steps li:nth-child(2) { background: color-mix(in srgb, var(--line, var(--accent)) 22%, var(--bg)); }
+.fig-layers .fig-steps li:nth-child(3) { background: color-mix(in srgb, var(--line, var(--accent)) 32%, var(--bg)); }
+.fig-layers .fig-steps li:nth-child(n + 4) { background: color-mix(in srgb, var(--line, var(--accent)) 42%, var(--bg)); }
+.fig-layers .fig-icon { width: 2rem; height: 2rem; }
+
+.fig-cols { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .fig-cols { grid-template-columns: 1fr 1fr; } }
+.fig-col { padding: 0.8rem 1rem; border: 2.5px solid var(--fg); border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px; background: var(--bg); }
+.fig-col:nth-child(2) { border-style: dashed; }
+.fig-col h3 { margin: 0 0 0.4rem; font-family: inherit; font-size: 1.5rem; }
+.fig-col li { position: relative; padding: 0.1rem 0 0.1rem 1.2rem; font-size: 1.25rem; line-height: 1.2; }
+.fig-col li::before { content: '✎'; position: absolute; left: 0; color: var(--muted); }
+
+/* ---------- Lessons: code blocks with a name and a copy button ---------- */
+.code-block { margin: 1.1rem 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.5rem 0.3rem 0.85rem; border-bottom: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.code-copy { background: none; border: 1px solid transparent; border-radius: 6px; padding: 0.15rem 0.55rem; color: var(--muted); font: inherit; cursor: pointer; }
+.code-copy:hover { color: var(--fg); border-color: var(--border); }
+.code-block pre { margin: 0; border: 0; border-radius: 0; background: none; }

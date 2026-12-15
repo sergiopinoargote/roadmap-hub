@@ -6,7 +6,7 @@ import {
   localizeRoadmap,
 } from './localize';
 import { localizeTopic } from './localize';
-import type { Figure, Practice, QuestionSet, Roadmap, Topic } from './schemas';
+import type { Practice, QuestionSet, Roadmap, Topic } from './schemas';
 
 export type RoadmapItem = { id: string; data: Roadmap };
 
@@ -37,7 +37,6 @@ export type TopicItem = {
   id: string;
   title: string;
   summary?: string | undefined;
-  figure?: Figure | undefined;
   resources: Topic['resources'];
   Content: Awaited<ReturnType<typeof render>>['Content'];
 };
@@ -61,7 +60,6 @@ export async function getTopics(
         id: entry.id.split('/').pop() ?? entry.id,
         title: data.title,
         summary: data.summary,
-        figure: data.figure,
         resources: data.resources,
         Content,
       };

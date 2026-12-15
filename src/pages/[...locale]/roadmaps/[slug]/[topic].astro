@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import Figure from '../../../../components/Figure.astro';
+import LessonSidebar from '../../../../components/LessonSidebar.astro';
 import { categoryLabel } from '../../../../lib/categories';
 import { getRoadmaps, getTopics } from '../../../../lib/content';
 import { defaultLocale, locales, localePath } from '../../../../lib/i18n';
@@ -34,7 +34,11 @@ const roadmapHref = localePath(locale, `/roadmaps/${roadmap.id}`);
 ---
 
 <BaseLayout title={`${item.title} · ${roadmap.data.title}`} description={item.summary ?? roadmap.data.description} locale={locale}>
-  <article class="section container lesson" data-category={roadmap.data.category} data-slug={roadmap.id} data-topic={item.id}>
+  <div class="section container lesson-shell" data-category={roadmap.data.category}>
+  <aside class="lesson-side" aria-label={t(locale, 'lessons.title')}>
+    <LessonSidebar slug={roadmap.id} title={roadmap.data.title} sections={roadmap.data.sections} current={item.id} locale={locale} />
+  </aside>
+  <article class="lesson" data-slug={roadmap.id} data-topic={item.id}>
     <p class="muted">
       <a href={localePath(locale, '/roadmaps')}>{t(locale, 'roadmap.all')}</a> /
       <a href={roadmapHref}>{roadmap.data.title}</a> / {categoryLabel(locale, roadmap.data.category)}
@@ -42,7 +46,6 @@ const roadmapHref = localePath(locale, `/roadmaps/${roadmap.id}`);
     <p class="muted">{t(locale, 'topic.step', { n: index + 1, total: order.length })}</p>
     <h1>{item.title}</h1>
     {item.summary && <p class="lead">{item.summary}</p>}
-    {item.figure && <Figure figure={item.figure} />}
     <div class="prose lesson-body"><item.Content /></div>
 
     <section class="lesson-reinforce">
@@ -63,6 +66,7 @@ const roadmapHref = localePath(locale, `/roadmaps/${roadmap.id}`);
       {next ? <a href={localePath(locale, `/roadmaps/${roadmap.id}/${next.id}`)} rel="next">{t(locale, 'topic.next')}: {next.title} →</a> : <span></span>}
     </nav>
   </article>
+  </div>
 </BaseLayout>
 
 <script>
@@ -70,7 +74,13 @@ const roadmapHref = localePath(locale, `/roadmaps/${roadmap.id}`);
 </script>
 
 <style>
-  .lesson { max-width: 52rem; }
+  .lesson-shell { display: grid; gap: 1.5rem; align-items: start; }
+  @media (min-width: 60rem) {
+    .lesson-shell { grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem; }
+    .lesson-side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding-right: 0.5rem; }
+    .lesson-side :global(.ls summary) { display: none; }
+  }
+  .lesson { max-width: 46rem; width: 100%; justify-self: center; }
   .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
   .lesson-body :global(h2) { margin-top: 2rem; }
   .lesson-body :global(p), .lesson-body :global(li) { max-width: 68ch; }

@@ -1,56 +1,82 @@
 import { describe, expect, it } from 'vitest';
-import { figureShape, localizeFigure } from './figure';
-import type { Figure } from './schemas';
+import {
+  extractFigureBlocks,
+  figureHtml,
+  figureShape,
+  parseFigure,
+} from './figure';
+import { remarkFigure } from './remark-figure';
 
-const flow: Figure = {
-  type: 'flow',
-  caption: 'From A to C',
-  items: [{ label: 'A' }, { label: 'B', note: 'middle' }, { label: 'C' }],
-};
-const compare: Figure = {
-  type: 'compare',
-  caption: 'Two ways',
-  columns: [
-    { title: 'One', items: ['a', 'b'] },
-    { title: 'Two', items: ['c'] },
-  ],
-};
+const flowYaml = `type: flow
+caption: From A to C
+items:
+  - label: A
+    icon: file
+  - label: B <b>
+    note: middle & more
+  - label: C`;
 
-describe('figureShape', () => {
+describe('figures', () => {
+  it('finds figure blocks in order and ignores other code', () => {
+    const md =
+      'Text\n\n```figure\n' +
+      flowYaml +
+      '\n```\n\n```js\nlet x;\n```\n\n```figure\ntype: layers\ncaption: x\nitems:\n  - label: a\n  - label: b\n```\n';
+    const blocks = extractFigureBlocks(md);
+    expect(blocks).toHaveLength(2);
+    expect(parseFigure(blocks[1]!).type).toBe('layers');
+  });
+
   it('describes type and counts', () => {
-    expect(figureShape(flow)).toBe('flow:3');
-    expect(figureShape(compare)).toBe('compare:2,1');
-  });
-});
-
-describe('localizeFigure', () => {
-  it('returns the English figure when there is no translation', () => {
-    expect(localizeFigure(flow, undefined)).toBe(flow);
+    expect(figureShape(parseFigure(flowYaml))).toBe('flow:3');
+    const cmp = parseFigure(
+      'type: compare\ncaption: c\ncolumns:\n  - title: A\n    items: [a, b]\n  - title: B\n    items: [c]',
+    );
+    expect(figureShape(cmp)).toBe('compare:2,1');
   });
 
-  it('uses the translation when the shape matches', () => {
-    const tr: Figure = {
-      ...flow,
-      caption: 'De A a C',
-      items: [{ label: 'A' }, { label: 'B' }, { label: 'C' }],
+  it('rejects an unknown icon, too few items and a missing caption', () => {
+    expect(() =>
+      parseFigure(
+        'type: flow\ncaption: x\nitems:\n  - label: a\n    icon: nope\n  - label: b',
+      ),
+    ).toThrow();
+    expect(() =>
+      parseFigure('type: flow\ncaption: x\nitems:\n  - label: a'),
+    ).toThrow();
+    expect(() =>
+      parseFigure('type: flow\nitems:\n  - label: a\n  - label: b'),
+    ).toThrow();
+  });
+
+  it('draws an icon and escapes all text', () => {
+    const html = figureHtml(parseFigure(flowYaml));
+    expect(html).toContain('class="fig fig-flow"');
+    expect(html).toContain('<svg class="fig-icon"');
+    expect(html).toContain('B &lt;b&gt;');
+    expect(html).toContain('middle &amp; more');
+    expect(html).not.toContain('<b>');
+    expect(html).not.toContain('style=');
+  });
+
+  it('the remark plugin swaps a figure block for HTML and leaves other code alone', () => {
+    const tree = {
+      type: 'root',
+      children: [
+        { type: 'code', lang: 'figure', value: flowYaml },
+        { type: 'code', lang: 'js', value: 'let x;' },
+      ],
     };
-    expect(localizeFigure(flow, tr)).toBe(tr);
+    remarkFigure()(tree);
+    expect(tree.children[0]!.type).toBe('html');
+    expect(tree.children[1]!.type).toBe('code');
   });
 
-  it('ignores a translation with a different shape', () => {
-    const tr: Figure = {
-      type: 'flow',
-      caption: 'x',
-      items: [{ label: 'A' }, { label: 'B' }],
+  it('the remark plugin stops the build on an invalid figure', () => {
+    const tree = {
+      type: 'root',
+      children: [{ type: 'code', lang: 'figure', value: 'type: flow' }],
     };
-    expect(localizeFigure(flow, tr)).toBe(flow);
-  });
-
-  it('ignores a translation of another type', () => {
-    expect(localizeFigure(flow, compare)).toBe(flow);
-  });
-
-  it('returns nothing when English has no figure', () => {
-    expect(localizeFigure(undefined, flow)).toBeUndefined();
+    expect(() => remarkFigure()(tree)).toThrow(/Invalid figure block/);
   });
 });

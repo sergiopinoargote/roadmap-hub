@@ -3,7 +3,11 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import type { ZodType } from 'astro/zod';
-import { figureShape } from '../src/lib/figure';
+import {
+  extractFigureBlocks,
+  figureShape,
+  parseFigure,
+} from '../src/lib/figure';
 import { isLocale, defaultLocale } from '../src/lib/i18n';
 import {
   practiceSchema,
@@ -45,6 +49,16 @@ function body(file: string): string {
 function frontMatter(file: string): unknown {
   const match = /^---\n([\s\S]*?)\n---/.exec(readFileSync(file, 'utf8'));
   return match ? parseYaml(match[1] ?? '') : null;
+}
+
+function shapesOf(blocks: string[]): string[] {
+  return blocks.map((b) => {
+    try {
+      return figureShape(parseFigure(b));
+    } catch {
+      return 'invalid';
+    }
+  });
 }
 
 function readJson(file: string): unknown {
@@ -130,20 +144,16 @@ function validateTranslations(content: string, errors: string[]): void {
             label,
             errors,
           );
-          if (tr?.figure) {
-            const enTopic = parseWith(
-              topicSchema,
-              frontMatter(join(content, 'topics', slug, file)),
-              `topics/${slug}/${file}`,
-              [],
+          if (tr) {
+            const enFigures = extractFigureBlocks(
+              body(join(content, 'topics', slug, file)),
             );
-            if (!enTopic?.figure) {
+            const trFigures = extractFigureBlocks(body(path));
+            const enShapes = shapesOf(enFigures);
+            const trShapes = shapesOf(trFigures);
+            if (trShapes.join('|') !== enShapes.join('|')) {
               errors.push(
-                `${label}: figure, but the English topic has no figure`,
-              );
-            } else if (figureShape(enTopic.figure) !== figureShape(tr.figure)) {
-              errors.push(
-                `${label}: figure must have the same shape as the English one (${figureShape(enTopic.figure)})`,
+                `${label}: figures must have the same shapes as the English lesson, in the same order (English: ${enShapes.join(' ') || 'none'})`,
               );
             }
           }
@@ -249,6 +259,17 @@ export function validateContent(root: string): string[] {
           `topics/${slug}/${id}.md`,
           errors,
         );
+        extractFigureBlocks(body(file)).forEach((block, n) => {
+          try {
+            parseFigure(block);
+          } catch (error) {
+            const first =
+              error instanceof Error ? error.message.split('\n')[0] : 'invalid';
+            errors.push(
+              `topics/${slug}/${id}.md: figure ${n + 1} is invalid (${first})`,
+            );
+          }
+        });
         if (rawHtml.test(body(file))) {
           errors.push(
             `topics/${slug}/${id}.md: raw HTML (script, iframe, object, embed or style) is not allowed`,

@@ -165,6 +165,10 @@ const en = {
     'Click a topic to open its lesson. Scroll sideways on small screens.',
   'map.region': 'Map of {title}',
   'list.title': 'Step by step',
+  'lessons.title': 'Lessons',
+  'code.copy': 'Copy',
+  'code.copied': 'Copied',
+  'code.failed': 'Could not copy',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -335,6 +339,10 @@ const es: Record<UiKey, string> = {
     'Haz clic en un tema para abrir su lección. En pantallas pequeñas, desplázate hacia los lados.',
   'map.region': 'Mapa de {title}',
   'list.title': 'Paso a paso',
+  'lessons.title': 'Lecciones',
+  'code.copy': 'Copiar',
+  'code.copied': 'Copiado',
+  'code.failed': 'No se pudo copiar',
 };
 
 const it: Record<UiKey, string> = {
@@ -503,6 +511,10 @@ const it: Record<UiKey, string> = {
     'Clicca un argomento per aprire la sua lezione. Sugli schermi piccoli scorri di lato.',
   'map.region': 'Mappa di {title}',
   'list.title': 'Passo dopo passo',
+  'lessons.title': 'Lezioni',
+  'code.copy': 'Copia',
+  'code.copied': 'Copiato',
+  'code.failed': 'Copia non riuscita',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, es, it };

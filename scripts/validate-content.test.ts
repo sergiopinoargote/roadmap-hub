@@ -164,44 +164,53 @@ describe('validateContent', () => {
     });
 
     describe('figures', () => {
-      const englishFigure = (items: number): string =>
-        `---\ntitle: html\nfigure:\n  type: flow\n  caption: Steps\n  items:\n${Array.from(
-          { length: items },
-          (_, i) => `    - label: S${i}\n`,
-        ).join(
-          '',
-        )}resources:\n  - type: docs\n    title: Docs\n    url: https://example.com\n---\nText.\n`;
-      const trFigure = (items: number): string =>
-        `---\ntitle: HTML\nfigure:\n  type: flow\n  caption: Pasos\n  items:\n${Array.from(
-          { length: items },
-          (_, i) => `    - label: P${i}\n`,
-        ).join('')}---\nTexto.\n`;
+      const block = (items: number, caption: string): string =>
+        '```figure\ntype: flow\ncaption: ' +
+        caption +
+        '\nitems:\n' +
+        Array.from({ length: items }, (_, i) => `  - label: S${i}\n`).join('') +
+        '```\n';
+      const englishTopic = (blocks: string): string =>
+        `---\ntitle: html\nresources:\n  - type: docs\n    title: Docs\n    url: https://example.com\n---\nText.\n\n${blocks}`;
+      const trTopic = (blocks: string): string =>
+        `---\ntitle: HTML\n---\nTexto.\n\n${blocks}`;
 
-      function setup(englishItems: number | null, trItems: number): string {
+      function setup(english: string, translated: string): string {
         const root = withTranslations({
-          'es/topics/web/html.md': trFigure(trItems),
+          'es/topics/web/html.md': trTopic(translated),
         });
-        if (englishItems !== null) {
-          writeFileSync(
-            join(root, 'src', 'content', 'topics', 'web', 'html.md'),
-            englishFigure(englishItems),
-          );
-        }
+        writeFileSync(
+          join(root, 'src', 'content', 'topics', 'web', 'html.md'),
+          englishTopic(english),
+        );
         return root;
       }
 
-      it('accepts a translated figure with the same shape', () => {
-        expect(validateContent(setup(3, 3))).toEqual([]);
+      it('accepts translated figures with the same shapes', () => {
+        expect(
+          validateContent(setup(block(3, 'Steps'), block(3, 'Pasos'))),
+        ).toEqual([]);
       });
 
       it('reports a translated figure with a different shape', () => {
-        const errors = validateContent(setup(3, 2));
-        expect(errors.join('\n')).toMatch(/figure.*same shape/);
+        const errors = validateContent(
+          setup(block(3, 'Steps'), block(2, 'Pasos')),
+        );
+        expect(errors.join('\n')).toMatch(/figures must have the same shapes/);
       });
 
-      it('reports a translated figure when English has none', () => {
-        const errors = validateContent(setup(null, 3));
-        expect(errors.join('\n')).toMatch(/figure.*no figure/);
+      it('reports a lesson that lost or gained a figure', () => {
+        const errors = validateContent(setup(block(3, 'Steps'), ''));
+        expect(errors.join('\n')).toMatch(/figures must have the same shapes/);
+      });
+
+      it('reports an invalid figure in an English lesson', () => {
+        const root = makeRoot();
+        writeFileSync(
+          join(root, 'src', 'content', 'topics', 'web', 'html.md'),
+          englishTopic('```figure\ntype: flow\ncaption: x\n```\n'),
+        );
+        expect(validateContent(root).join('\n')).toMatch(/figure 1 is invalid/);
       });
     });
 
