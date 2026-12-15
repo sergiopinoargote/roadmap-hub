@@ -1,0 +1,112 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is a common benefit of cross-platform tools?",
+      "options": [
+        "Sharing code between Android and iOS",
+        "Always faster apps",
+        "No need to test"
+      ],
+      "answer": 0,
+      "explanation": "One codebase can target both platforms, though native can still be better for platform-specific needs.",
+      "topicId": "native-vs-cross"
+    },
+    {
+      "id": "q2",
+      "prompt": "Which language is preferred for new Android development?",
+      "options": ["Kotlin", "Objective-C", "PHP"],
+      "answer": 0,
+      "explanation": "Google recommends Kotlin for Android and builds new APIs with it first.",
+      "topicId": "kotlin"
+    },
+    {
+      "id": "q3",
+      "prompt": "How does Jetpack Compose describe the interface?",
+      "options": [
+        "With XML files only",
+        "With Kotlin functions",
+        "With SQL queries"
+      ],
+      "answer": 1,
+      "explanation": "Composable functions describe the UI and update when state changes.",
+      "topicId": "jetpack-compose"
+    },
+    {
+      "id": "q4",
+      "prompt": "What does SwiftUI do when state changes?",
+      "options": [
+        "Nothing until you restart",
+        "Updates the affected views",
+        "Deletes the view"
+      ],
+      "answer": 1,
+      "explanation": "SwiftUI is declarative, so the interface follows the data.",
+      "topicId": "swiftui"
+    },
+    {
+      "id": "q5",
+      "prompt": "What language do you use to write React Native apps?",
+      "options": ["Java only", "Dart", "JavaScript or TypeScript"],
+      "answer": 2,
+      "explanation": "React Native uses JavaScript and React to build native interface components.",
+      "topicId": "react-native"
+    },
+    {
+      "id": "q6",
+      "prompt": "What language does Flutter use?",
+      "options": ["Dart", "Swift", "Kotlin"],
+      "answer": 0,
+      "explanation": "Flutter apps are written in Dart and draw their own widgets.",
+      "topicId": "flutter"
+    },
+    {
+      "id": "q7",
+      "prompt": "What does an offline-first app do?",
+      "options": [
+        "Shows an error without a connection",
+        "Stores data locally and syncs later",
+        "Requires a constant connection"
+      ],
+      "answer": 1,
+      "explanation": "Local data keeps the app useful when the network drops.",
+      "topicId": "offline-first"
+    },
+    {
+      "id": "q8",
+      "prompt": "When should an app ask for camera access?",
+      "options": [
+        "At install for everything",
+        "Never",
+        "When the feature needs it, with a clear reason"
+      ],
+      "answer": 2,
+      "explanation": "Asking in context increases trust and approval.",
+      "topicId": "permissions"
+    },
+    {
+      "id": "q9",
+      "prompt": "Where should you test performance?",
+      "options": [
+        "Only in the simulator",
+        "On real, older devices",
+        "On the newest phone only"
+      ],
+      "answer": 1,
+      "explanation": "Real devices reveal slow starts, janky scrolling and battery use.",
+      "topicId": "mobile-performance"
+    },
+    {
+      "id": "q10",
+      "prompt": "Where should an app store a secret like an auth token?",
+      "options": [
+        "In plain text in preferences",
+        "In the app's source code",
+        "In the system keychain or keystore"
+      ],
+      "answer": 2,
+      "explanation": "Secure storage protects secrets from other apps and from casual extraction.",
+      "topicId": "mobile-security"
+    }
+  ]
+}

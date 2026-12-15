@@ -1,0 +1,120 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "How do relational databases organise data?",
+      "options": [
+        "In tables of rows and columns",
+        "In a single large text file",
+        "In folders of images"
+      ],
+      "answer": 0,
+      "explanation": "Tables with defined columns and relationships between them are the core idea.",
+      "topicId": "relational-databases"
+    },
+    {
+      "id": "q2",
+      "prompt": "What does an inner join return?",
+      "options": [
+        "All rows from both tables",
+        "Only rows with a match in both tables",
+        "Only rows with no match"
+      ],
+      "answer": 1,
+      "explanation": "Inner joins keep the rows whose join condition matches in both tables.",
+      "topicId": "joins"
+    },
+    {
+      "id": "q3",
+      "prompt": "What is the goal of normalisation?",
+      "options": [
+        "Making tables as wide as possible",
+        "Storing each fact in one place",
+        "Removing all indexes"
+      ],
+      "answer": 1,
+      "explanation": "Storing each fact once prevents contradictory copies.",
+      "topicId": "normalization"
+    },
+    {
+      "id": "q4",
+      "prompt": "What does a foreign key enforce?",
+      "options": [
+        "That a value exists in another table",
+        "That a column is encrypted",
+        "That a table is sorted"
+      ],
+      "answer": 0,
+      "explanation": "It stops rows from pointing at records that don't exist.",
+      "topicId": "keys-constraints"
+    },
+    {
+      "id": "q5",
+      "prompt": "What is the main trade-off of adding an index?",
+      "options": [
+        "Reads get slower",
+        "Writes get slower and storage grows",
+        "Nothing changes"
+      ],
+      "answer": 1,
+      "explanation": "Each index must be updated on writes and takes space.",
+      "topicId": "indexes"
+    },
+    {
+      "id": "q6",
+      "prompt": "Which command shows how PostgreSQL will run a query?",
+      "options": ["PREVIEW", "SHOW QUERY", "EXPLAIN"],
+      "answer": 2,
+      "explanation": "EXPLAIN prints the plan, including scans, joins and estimated costs.",
+      "topicId": "query-plans"
+    },
+    {
+      "id": "q7",
+      "prompt": "What does atomicity guarantee?",
+      "options": [
+        "A transaction either fully completes or has no effect",
+        "Queries run faster",
+        "Data is encrypted"
+      ],
+      "answer": 0,
+      "explanation": "Partial changes are rolled back, so you never see half a transaction.",
+      "topicId": "transactions"
+    },
+    {
+      "id": "q8",
+      "prompt": "When is a backup trustworthy?",
+      "options": [
+        "When it has been tested with a restore",
+        "When it is large",
+        "When it is stored on the same disk"
+      ],
+      "answer": 0,
+      "explanation": "Only a successful restore proves a backup works.",
+      "topicId": "backups"
+    },
+    {
+      "id": "q9",
+      "prompt": "What suits a document database best?",
+      "options": [
+        "Records that vary in shape and are read as a whole",
+        "Strict financial ledgers",
+        "Pure analytics tables"
+      ],
+      "answer": 0,
+      "explanation": "Documents keep related data together and allow flexible fields.",
+      "topicId": "document-databases"
+    },
+    {
+      "id": "q10",
+      "prompt": "How do you prevent SQL injection?",
+      "options": [
+        "Use parameterised queries",
+        "Hide the table names",
+        "Use longer passwords only"
+      ],
+      "answer": 0,
+      "explanation": "Parameters keep user input separate from the SQL command.",
+      "topicId": "security"
+    }
+  ]
+}

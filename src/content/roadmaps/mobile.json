@@ -1,0 +1,126 @@
+{
+  "title": "Mobile development",
+  "description": "Build apps for phones and tablets, natively or with cross-platform tools.",
+  "category": "mobile",
+  "order": 11,
+  "sections": [
+    {
+      "title": "Getting started",
+      "topics": [
+        {
+          "id": "mobile-landscape",
+          "title": "The mobile landscape"
+        },
+        {
+          "id": "native-vs-cross",
+          "title": "Native or cross-platform"
+        },
+        {
+          "id": "design-guidelines",
+          "title": "Platform design guidelines"
+        }
+      ]
+    },
+    {
+      "title": "Native Android",
+      "topics": [
+        {
+          "id": "kotlin",
+          "title": "Kotlin"
+        },
+        {
+          "id": "jetpack-compose",
+          "title": "Jetpack Compose"
+        },
+        {
+          "id": "android-architecture",
+          "title": "Android architecture"
+        }
+      ]
+    },
+    {
+      "title": "Native iOS",
+      "topics": [
+        {
+          "id": "swift",
+          "title": "Swift"
+        },
+        {
+          "id": "swiftui",
+          "title": "SwiftUI"
+        }
+      ]
+    },
+    {
+      "title": "Cross-platform",
+      "topics": [
+        {
+          "id": "react-native",
+          "title": "React Native"
+        },
+        {
+          "id": "flutter",
+          "title": "Flutter"
+        }
+      ]
+    },
+    {
+      "title": "Building features",
+      "topics": [
+        {
+          "id": "navigation",
+          "title": "Navigation"
+        },
+        {
+          "id": "networking",
+          "title": "Networking and APIs"
+        },
+        {
+          "id": "local-storage",
+          "title": "Local storage"
+        },
+        {
+          "id": "offline-first",
+          "title": "Offline-first design"
+        },
+        {
+          "id": "permissions",
+          "title": "Permissions"
+        },
+        {
+          "id": "push-notifications",
+          "title": "Push notifications"
+        }
+      ]
+    },
+    {
+      "title": "Quality and release",
+      "topics": [
+        {
+          "id": "mobile-performance",
+          "title": "Performance"
+        },
+        {
+          "id": "mobile-testing",
+          "title": "Testing"
+        },
+        {
+          "id": "mobile-accessibility",
+          "title": "Accessibility"
+        },
+        {
+          "id": "mobile-security",
+          "title": "Mobile security"
+        },
+        {
+          "id": "release",
+          "title": "Publishing to the stores"
+        },
+        {
+          "id": "crash-reporting",
+          "title": "Crash reporting and analytics"
+        }
+      ]
+    }
+  ]
+}

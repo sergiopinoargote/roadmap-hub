@@ -1,0 +1,120 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which model gives you raw virtual machines to manage yourself?",
+      "options": ["SaaS", "PaaS", "IaaS"],
+      "answer": 2,
+      "explanation": "IaaS provides infrastructure such as servers and networks, and you manage everything above it.",
+      "topicId": "service-models"
+    },
+    {
+      "id": "q2",
+      "prompt": "Why spread an app across several availability zones?",
+      "options": [
+        "It lowers the price",
+        "It protects against a single data centre failure",
+        "It speeds up compiling"
+      ],
+      "answer": 1,
+      "explanation": "Zones are isolated, so one failing doesn't take the whole app down.",
+      "topicId": "regions-zones"
+    },
+    {
+      "id": "q3",
+      "prompt": "In the shared responsibility model, who secures your data and configuration?",
+      "options": [
+        "You do",
+        "The provider always does",
+        "The internet service provider"
+      ],
+      "answer": 0,
+      "explanation": "The provider secures the underlying cloud, and you secure what you build on it.",
+      "topicId": "shared-responsibility"
+    },
+    {
+      "id": "q4",
+      "prompt": "What is the least privilege principle?",
+      "options": [
+        "Give everyone admin access",
+        "Give only the permissions needed for the job",
+        "Share one account"
+      ],
+      "answer": 1,
+      "explanation": "Narrow permissions limit the damage from mistakes or stolen credentials.",
+      "topicId": "iam"
+    },
+    {
+      "id": "q5",
+      "prompt": "What is a typical benefit of serverless functions?",
+      "options": [
+        "You manage the operating system",
+        "They always run faster",
+        "There are no servers to manage and you pay per use"
+      ],
+      "answer": 2,
+      "explanation": "The provider runs and scales your code on demand.",
+      "topicId": "serverless"
+    },
+    {
+      "id": "q6",
+      "prompt": "What is object storage best suited for?",
+      "options": [
+        "Running relational transactions",
+        "Storing files such as images and backups at large scale",
+        "Hosting a game server"
+      ],
+      "answer": 1,
+      "explanation": "Object stores like S3 are cheap, durable and scale to huge amounts of files.",
+      "topicId": "object-storage"
+    },
+    {
+      "id": "q7",
+      "prompt": "What do managed databases take off your hands?",
+      "options": [
+        "Writing queries",
+        "Designing the schema",
+        "Backups, patching and failover"
+      ],
+      "answer": 2,
+      "explanation": "The provider handles operations so you can focus on your data and queries.",
+      "topicId": "managed-databases"
+    },
+    {
+      "id": "q8",
+      "prompt": "Why define infrastructure as code?",
+      "options": [
+        "Environments become repeatable and reviewable",
+        "It removes the need for a cloud account",
+        "It makes servers free"
+      ],
+      "answer": 0,
+      "explanation": "Code can be versioned, reviewed and applied the same way every time.",
+      "topicId": "iac"
+    },
+    {
+      "id": "q9",
+      "prompt": "Which habit helps control cloud costs?",
+      "options": [
+        "Leaving test servers running",
+        "Setting budgets and alerts and tagging resources",
+        "Ignoring bills until the end of the year"
+      ],
+      "answer": 1,
+      "explanation": "Visibility and alerts catch waste early.",
+      "topicId": "cost-management"
+    },
+    {
+      "id": "q10",
+      "prompt": "What should you do to trust your backups?",
+      "options": [
+        "Never open them",
+        "Make them bigger",
+        "Test restoring them regularly"
+      ],
+      "answer": 2,
+      "explanation": "A backup is only useful if you've shown that it restores correctly.",
+      "topicId": "disaster-recovery"
+    }
+  ]
+}

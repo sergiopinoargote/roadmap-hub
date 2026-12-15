@@ -1,0 +1,121 @@
+{
+  "title": "Databases",
+  "description": "Model, store, query and protect data with relational and NoSQL databases.",
+  "category": "data-ai",
+  "order": 10,
+  "sections": [
+    {
+      "title": "Foundations",
+      "topics": [
+        {
+          "id": "data-models",
+          "title": "Data models"
+        },
+        {
+          "id": "relational-databases",
+          "title": "Relational databases"
+        },
+        {
+          "id": "sql-basics",
+          "title": "SQL basics"
+        },
+        {
+          "id": "joins",
+          "title": "Joins"
+        },
+        {
+          "id": "aggregation",
+          "title": "Grouping and aggregation"
+        }
+      ]
+    },
+    {
+      "title": "Design and integrity",
+      "topics": [
+        {
+          "id": "normalization",
+          "title": "Normalization"
+        },
+        {
+          "id": "keys-constraints",
+          "title": "Keys and constraints"
+        },
+        {
+          "id": "data-types",
+          "title": "Choosing data types"
+        },
+        {
+          "id": "views",
+          "title": "Views and stored logic"
+        },
+        {
+          "id": "migrations",
+          "title": "Schema migrations"
+        }
+      ]
+    },
+    {
+      "title": "Performance",
+      "topics": [
+        {
+          "id": "indexes",
+          "title": "Indexes"
+        },
+        {
+          "id": "query-plans",
+          "title": "Query plans"
+        },
+        {
+          "id": "caching-db",
+          "title": "Caching query results"
+        }
+      ]
+    },
+    {
+      "title": "Transactions and reliability",
+      "topics": [
+        {
+          "id": "transactions",
+          "title": "Transactions and ACID"
+        },
+        {
+          "id": "isolation",
+          "title": "Isolation levels"
+        },
+        {
+          "id": "locking",
+          "title": "Concurrency and locking"
+        },
+        {
+          "id": "backups",
+          "title": "Backups and recovery"
+        },
+        {
+          "id": "replication",
+          "title": "Replication and scaling"
+        }
+      ]
+    },
+    {
+      "title": "Beyond relational",
+      "topics": [
+        {
+          "id": "document-databases",
+          "title": "Document databases"
+        },
+        {
+          "id": "key-value",
+          "title": "Key-value stores"
+        },
+        {
+          "id": "graph-time-series",
+          "title": "Graph and time-series databases"
+        },
+        {
+          "id": "security",
+          "title": "Database security"
+        }
+      ]
+    }
+  ]
+}

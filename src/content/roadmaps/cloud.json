@@ -1,0 +1,112 @@
+{
+  "title": "Cloud computing",
+  "description": "Learn how to run applications on cloud platforms securely, reliably and at a sensible cost.",
+  "category": "infrastructure",
+  "order": 9,
+  "sections": [
+    {
+      "title": "Cloud fundamentals",
+      "topics": [
+        {
+          "id": "cloud-concepts",
+          "title": "Cloud concepts"
+        },
+        {
+          "id": "service-models",
+          "title": "IaaS, PaaS and SaaS"
+        },
+        {
+          "id": "regions-zones",
+          "title": "Regions and availability zones"
+        },
+        {
+          "id": "shared-responsibility",
+          "title": "Shared responsibility"
+        }
+      ]
+    },
+    {
+      "title": "Core services",
+      "topics": [
+        {
+          "id": "iam",
+          "title": "Identity and access management"
+        },
+        {
+          "id": "virtual-machines",
+          "title": "Virtual machines"
+        },
+        {
+          "id": "serverless",
+          "title": "Serverless functions"
+        },
+        {
+          "id": "containers-cloud",
+          "title": "Containers in the cloud"
+        },
+        {
+          "id": "object-storage",
+          "title": "Object storage"
+        },
+        {
+          "id": "managed-databases",
+          "title": "Managed databases"
+        },
+        {
+          "id": "messaging",
+          "title": "Queues and messaging"
+        }
+      ]
+    },
+    {
+      "title": "Networking",
+      "topics": [
+        {
+          "id": "vpc",
+          "title": "Virtual networks"
+        },
+        {
+          "id": "dns-cdn",
+          "title": "DNS and CDN"
+        },
+        {
+          "id": "load-balancers",
+          "title": "Load balancers"
+        }
+      ]
+    },
+    {
+      "title": "Operating in the cloud",
+      "topics": [
+        {
+          "id": "iac",
+          "title": "Infrastructure as code"
+        },
+        {
+          "id": "monitoring",
+          "title": "Monitoring and logging"
+        },
+        {
+          "id": "cost-management",
+          "title": "Cost management"
+        },
+        {
+          "id": "high-availability",
+          "title": "High availability"
+        },
+        {
+          "id": "disaster-recovery",
+          "title": "Backup and disaster recovery"
+        },
+        {
+          "id": "well-architected",
+          "title": "Well-architected design"
+        },
+        {
+          "id": "cloud-native",
+          "title": "Cloud-native and multi-cloud"
+        }
+      ]
+    }
+  ]
+}

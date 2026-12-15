@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which three goals make up the CIA triad?",
+      "options": [
+        "Confidentiality, integrity, availability",
+        "Cost, impact, access",
+        "Cache, index, archive"
+      ],
+      "answer": 0,
+      "explanation": "The triad covers keeping data private, correct and accessible.",
+      "topicId": "security-mindset"
+    },
+    {
+      "id": "q2",
+      "prompt": "What is the OWASP Top Ten?",
+      "options": [
+        "A list of fastest programming languages",
+        "A list of the most critical web application risks",
+        "A ranking of cloud providers"
+      ],
+      "answer": 1,
+      "explanation": "It highlights the risks that cause the most harm so teams can prioritise them.",
+      "topicId": "owasp-top-ten"
+    },
+    {
+      "id": "q3",
+      "prompt": "Which defence best stops SQL injection?",
+      "options": [
+        "Parameterised queries",
+        "Hiding error messages only",
+        "Using longer URLs"
+      ],
+      "answer": 0,
+      "explanation": "Parameters keep input as data, so it can't change the query.",
+      "topicId": "injection"
+    },
+    {
+      "id": "q4",
+      "prompt": "What does cross-site scripting let an attacker do?",
+      "options": [
+        "Run script in another user's browser",
+        "Read your server's disk",
+        "Change DNS records"
+      ],
+      "answer": 0,
+      "explanation": "If untrusted input is rendered as HTML, the browser executes the attacker's script.",
+      "topicId": "xss"
+    },
+    {
+      "id": "q5",
+      "prompt": "Which cookie attribute helps defend against CSRF?",
+      "options": ["SameSite", "Path", "Expires"],
+      "answer": 0,
+      "explanation": "SameSite limits when the browser sends the cookie on cross-site requests.",
+      "topicId": "csrf"
+    },
+    {
+      "id": "q6",
+      "prompt": "Where must authorization checks happen?",
+      "options": [
+        "Only in the browser",
+        "On the server for every request",
+        "Only on the login page"
+      ],
+      "answer": 1,
+      "explanation": "Client checks can be bypassed, so the server must enforce permissions.",
+      "topicId": "access-control"
+    },
+    {
+      "id": "q7",
+      "prompt": "Which is a good choice for hashing passwords?",
+      "options": ["MD5", "Argon2", "Base64"],
+      "answer": 1,
+      "explanation": "Argon2 is slow and salted by design, which makes cracking expensive. Base64 is not a hash.",
+      "topicId": "password-hashing"
+    },
+    {
+      "id": "q8",
+      "prompt": "What does HTTPS provide?",
+      "options": [
+        "Encrypted traffic and server identity",
+        "Faster servers",
+        "Free hosting"
+      ],
+      "answer": 0,
+      "explanation": "TLS protects data in transit and helps confirm you're talking to the real site.",
+      "topicId": "tls"
+    },
+    {
+      "id": "q9",
+      "prompt": "What should you do if a secret is committed to Git?",
+      "options": [
+        "Nothing, delete the commit",
+        "Treat it as leaked and rotate it",
+        "Make the repository private and keep using it"
+      ],
+      "answer": 1,
+      "explanation": "History and clones may still hold it, so rotate it.",
+      "topicId": "secrets"
+    },
+    {
+      "id": "q10",
+      "prompt": "What is a good practice after an incident?",
+      "options": [
+        "Find someone to blame",
+        "Hide the details",
+        "Write a blameless review and fix the causes"
+      ],
+      "answer": 2,
+      "explanation": "Learning from incidents prevents repeats.",
+      "topicId": "incident-response"
+    }
+  ]
+}
