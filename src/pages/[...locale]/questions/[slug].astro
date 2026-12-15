@@ -63,7 +63,13 @@ const name = roadmap?.data.title ?? set.id;
       const form = el('form');
       const fieldset = el('fieldset');
       fieldset.append(el('legend', q.prompt));
-      q.options.forEach((option, i) => {
+      const order = q.options.map((_, i) => i);
+      for (let k = order.length - 1; k > 0; k -= 1) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [order[k], order[j]] = [order[j] as number, order[k] as number];
+      }
+      order.forEach((i) => {
+        const option = q.options[i] ?? '';
         const label = el('label', undefined, 'option');
         const input = el('input');
         input.type = 'radio';

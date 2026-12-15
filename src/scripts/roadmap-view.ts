@@ -111,6 +111,15 @@ if (root && panel && backdrop && title && body && doneButton && closeButton) {
   });
 
   paint();
-  const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash && nodeFor(hash)) open(hash);
+  const openFromHash = (): void => {
+    let hash = location.hash.slice(1);
+    try {
+      hash = decodeURIComponent(hash);
+    } catch {
+      return;
+    }
+    if (hash && nodeFor(hash)) open(hash);
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 }
