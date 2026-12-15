@@ -18,7 +18,7 @@ resources:
 // Jetpack Compose
 Image(painter = painterResource(R.drawable.cart), contentDescription = "Shopping cart, 3 items")
 Icon(Icons.Default.Delete, contentDescription = "Delete message")       // never leave it null on actions
-// Purely decorative image: Image(..., contentDescription = null)   (contentDescription = null)
+// Purely decorative image: Image(..., contentDescription = null)
 IconButton(onClick = {}, modifier = Modifier.size(48.dp)) { ... }         // 48dp touch target
 Modifier.semantics { heading() }                                          // mark headings
 
