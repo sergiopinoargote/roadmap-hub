@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { safeJson } from '../../lib/json';
 
 export async function getStaticPaths() {
   const sets = await getCollection('questions');
@@ -21,7 +22,7 @@ const name = roadmap?.data.title ?? set.id;
     <p class="muted"><a href="/questions">All questions</a></p>
     <h1>{name} questions</h1>
     <div id="quiz" aria-live="polite"><noscript>This quiz needs JavaScript.</noscript></div>
-    <script type="application/json" id="quiz-data" set:html={JSON.stringify(payload)} />
+    <script type="application/json" id="quiz-data" set:html={safeJson(payload)} />
   </section>
 </BaseLayout>
 
@@ -45,7 +46,7 @@ const name = roadmap?.data.title ?? set.id;
       return node;
     };
 
-    function renderQuestion(): void {
+    function renderQuestion(focus = true): void {
       const q = questions[index];
       if (!q) return;
       const wrap = el('div');
@@ -94,7 +95,7 @@ const name = roadmap?.data.title ?? set.id;
       form.append(fieldset, feedback, button);
       wrap.append(form);
       root!.replaceChildren(wrap);
-      fieldset.querySelector('input')?.focus();
+      if (focus) fieldset.querySelector('input')?.focus();
     }
 
     function renderResults(): void {
@@ -129,7 +130,7 @@ const name = roadmap?.data.title ?? set.id;
       heading.focus();
     }
 
-    renderQuestion();
+    renderQuestion(false);
   }
 </script>
 

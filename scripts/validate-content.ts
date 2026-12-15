@@ -30,6 +30,12 @@ function parseWith<T>(
   return null;
 }
 
+const rawHtml = /<\s*\/?\s*(script|iframe|object|embed|style)\b/i;
+
+function body(file: string): string {
+  return readFileSync(file, 'utf8').replace(/^---\n[\s\S]*?\n---/, '');
+}
+
 function frontMatter(file: string): unknown {
   const match = /^---\n([\s\S]*?)\n---/.exec(readFileSync(file, 'utf8'));
   return match ? parseYaml(match[1] ?? '') : null;
@@ -69,13 +75,20 @@ export function validateContent(root: string): string[] {
         errors.push(
           `${slug}: orphan topic file "${id}.md" is not listed in the roadmap`,
         );
-      else
+      else {
+        const file = join(topicDir, `${id}.md`);
         parseWith(
           topicSchema,
-          frontMatter(join(topicDir, `${id}.md`)),
+          frontMatter(file),
           `topics/${slug}/${id}.md`,
           errors,
         );
+        if (rawHtml.test(body(file))) {
+          errors.push(
+            `topics/${slug}/${id}.md: raw HTML (script, iframe, object, embed or style) is not allowed`,
+          );
+        }
+      }
     }
 
     const qFile = join(content, 'questions', `${slug}.json`);
@@ -87,6 +100,13 @@ export function validateContent(root: string): string[] {
         errors,
       );
       for (const q of set?.questions ?? []) {
+        if (
+          /<\/script/i.test([q.prompt, q.explanation, ...q.options].join(' '))
+        ) {
+          errors.push(
+            `${slug}: question "${q.id}" contains "</script", which is not allowed`,
+          );
+        }
         if (q.topicId && !seen.has(q.topicId)) {
           errors.push(
             `${slug}: question "${q.id}" points to unknown topic "${q.topicId}"`,

@@ -70,12 +70,10 @@ const present = [...new Set(roadmaps.map((r) => r.data.category))] as Category[]
 </script>
 
 <style is:global>
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1.5rem 0.5rem; align-items: center; }
   .search input { font: inherit; padding: 0.55rem 0.8rem; min-width: min(100%, 18rem); border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--fg); }
   .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .chip { font: inherit; font-size: 0.95rem; padding: 0.35rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--border); background: transparent; color: var(--fg); cursor: pointer; }
   .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
   .empty { padding: 2rem 0; font-size: 1.1rem; }
-  [hidden] { display: none !important; }
 </style>

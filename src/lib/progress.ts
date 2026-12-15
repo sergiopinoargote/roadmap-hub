@@ -3,6 +3,9 @@ type WriteStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
 const key = (slug: string): string => `rh:progress:${slug}`;
 
+// Used only when a storage write fails (private mode, quota), so the button still works for this visit.
+const unsaved = new Map<string, Set<string>>();
+
 function defaultStorage(): WriteStorage | undefined {
   try {
     return globalThis.localStorage;
@@ -15,6 +18,8 @@ export function readProgress(
   slug: string,
   storage: ReadStorage | undefined = defaultStorage(),
 ): Set<string> {
+  const fallback = unsaved.get(slug);
+  if (fallback) return new Set(fallback);
   try {
     const raw = storage?.getItem(key(slug));
     const parsed: unknown = raw ? JSON.parse(raw) : [];
@@ -39,8 +44,9 @@ export function toggleTopic(
   else done.delete(id);
   try {
     storage?.setItem(key(slug), JSON.stringify([...done]));
+    unsaved.delete(slug);
   } catch {
-    // Storage is unavailable (private mode or quota): progress just won't persist.
+    unsaved.set(slug, done);
   }
   return nowDone;
 }

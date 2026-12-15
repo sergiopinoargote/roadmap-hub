@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "tsx scripts/validate-content.ts && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",

@@ -89,4 +89,38 @@ describe('validateContent', () => {
   it('returns [] for a valid fixture', () => {
     expect(validateContent(makeRoot())).toEqual([]);
   });
+
+  it('rejects raw script tags in a topic body', () => {
+    const root = makeRoot();
+    writeFileSync(
+      join(root, 'src', 'content', 'topics', 'web', 'html.md'),
+      '---\ntitle: html\nresources:\n  - type: docs\n    title: Docs\n    url: https://example.com\n---\nHello <script>alert(1)</script>\n',
+    );
+    const errors = validateContent(root);
+    expect(
+      errors.some((e) => e.includes('html') && e.includes('raw HTML')),
+    ).toBe(true);
+  });
+
+  it('rejects angle brackets that could close a script block in question text', () => {
+    const root = makeRoot();
+    writeFileSync(
+      join(root, 'src', 'content', 'questions', 'web.json'),
+      JSON.stringify({
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'x </script> y',
+            options: ['a', 'b'],
+            answer: 0,
+            explanation: 'ok',
+            topicId: 'html',
+          },
+        ],
+      }),
+    );
+    expect(validateContent(root).some((e) => e.includes('</script'))).toBe(
+      true,
+    );
+  });
 });

@@ -15,6 +15,7 @@ if (root && panel && backdrop && title && body && doneButton && closeButton) {
   const total = Number(root.dataset['total'] ?? 0);
   const nodes = [...root.querySelectorAll<HTMLButtonElement>('.rv-node')];
   let openId: string | null = null;
+  const sheet = matchMedia('(max-width: 899px)');
 
   const nodeFor = (id: string): HTMLButtonElement | undefined =>
     nodes.find((n) => n.dataset['topic'] === id);
@@ -49,6 +50,7 @@ if (root && panel && backdrop && title && body && doneButton && closeButton) {
     body.replaceChildren(template.content.cloneNode(true));
     panel.hidden = false;
     backdrop.hidden = false;
+    panel.setAttribute('aria-modal', String(sheet.matches));
     history.replaceState(null, '', `#${id}`);
     paint();
     panel.focus();
@@ -71,6 +73,23 @@ if (root && panel && backdrop && title && body && doneButton && closeButton) {
   backdrop.addEventListener('click', close);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && openId) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !openId || !sheet.matches || !panel) return;
+    const focusable = [
+      ...panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+    ];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || active === panel)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
   doneButton.addEventListener('click', () => {
     if (openId) {

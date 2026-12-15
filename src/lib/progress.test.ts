@@ -39,4 +39,17 @@ describe('progress', () => {
     expect(percentDone(0, 0)).toBe(0);
     expect(percentDone(3, 3)).toBe(100);
   });
+
+  it('keeps progress in memory when the storage write fails', () => {
+    const storage = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('quota exceeded');
+      },
+    };
+    expect(toggleTopic('private-mode', 'html', storage)).toBe(true);
+    expect(readProgress('private-mode', storage).has('html')).toBe(true);
+    expect(toggleTopic('private-mode', 'html', storage)).toBe(false);
+    expect(readProgress('private-mode', storage).has('html')).toBe(false);
+  });
 });

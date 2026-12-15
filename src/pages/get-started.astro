@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { safeJson } from '../lib/json';
 
 const roadmaps = await getCollection('roadmaps');
 const data = roadmaps.map((r) => ({ slug: r.id, title: r.data.title, description: r.data.description }));
@@ -75,7 +76,7 @@ const steps = [
       <p>This quiz needs JavaScript. You can <a href="/roadmaps">browse all roadmaps</a> instead.</p>
     </noscript>
 
-    <script type="application/json" id="wizard-data" set:html={JSON.stringify(data)} />
+    <script type="application/json" id="wizard-data" set:html={safeJson(data)} />
   </section>
 </BaseLayout>
 
@@ -99,13 +100,13 @@ const steps = [
     const chosen = (i: number): string | undefined =>
       steps[i]?.querySelector<HTMLInputElement>('input:checked')?.value;
 
-    function show(): void {
+    function show(focus = true): void {
       steps.forEach((s, i) => (s.hidden = i !== current));
       count!.textContent = `Question ${current + 1} of ${steps.length}`;
       back!.hidden = current === 0;
       next!.textContent = current === steps.length - 1 ? 'Show my path' : 'Next';
       next!.disabled = chosen(current) === undefined;
-      steps[current]?.querySelector<HTMLInputElement>('input')?.focus();
+      if (focus) steps[current]?.querySelector<HTMLInputElement>('input')?.focus();
     }
 
     function finish(): void {
@@ -160,7 +161,7 @@ const steps = [
       result.hidden = true;
       show();
     });
-    show();
+    show(false);
   }
 </script>
 
