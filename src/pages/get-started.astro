@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const roadmaps = await getCollection('roadmaps');
+const data = roadmaps.map((r) => ({ slug: r.id, title: r.data.title, description: r.data.description }));
+
+const steps = [
+  {
+    name: 'goal',
+    question: 'What do you want to do?',
+    options: [
+      ['web', 'Build websites and web apps'],
+      ['data-ai', 'Work with data and AI'],
+      ['infra', 'Deploy and run software'],
+      ['mobile', 'Build mobile apps'],
+      ['security', 'Keep systems secure'],
+    ],
+  },
+  {
+    name: 'level',
+    question: 'How much have you coded?',
+    options: [
+      ['new', 'Little or none'],
+      ['some', 'I have built a few small things'],
+      ['experienced', 'I work as a developer'],
+    ],
+  },
+  {
+    name: 'interest',
+    question: 'What do you enjoy most?',
+    options: [
+      ['ui', 'Visual and interactive things'],
+      ['apis', 'Logic, servers and APIs'],
+      ['automation', 'Automating and tooling'],
+      ['data', 'Working with data'],
+    ],
+  },
+] as const;
+---
+
+<BaseLayout title="Get started" description="Answer three questions and get a recommended order of roadmaps.">
+  <section class="section container wizard">
+    <h1>Find your path</h1>
+    <p class="muted">Three quick questions. You'll get up to four roadmaps in a sensible order.</p>
+
+    <form id="wizard" novalidate>
+      {
+        steps.map((step, i) => (
+          <fieldset data-step={i} hidden={i > 0}>
+            <legend>{step.question}</legend>
+            {step.options.map(([value, text]) => (
+              <label class="option">
+                <input type="radio" name={step.name} value={value} />
+                <span>{text}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))
+      }
+      <p class="step-count muted" id="wizard-count" aria-live="polite">Question 1 of 3</p>
+      <div class="actions">
+        <button type="button" class="btn" id="wizard-back" hidden>Back</button>
+        <button type="button" class="btn btn--primary" id="wizard-next" disabled>Next</button>
+      </div>
+    </form>
+
+    <div id="wizard-result" hidden>
+      <h2>Your path</h2>
+      <ol id="wizard-list" class="result-list"></ol>
+      <button type="button" class="btn" id="wizard-restart">Start over</button>
+    </div>
+
+    <noscript>
+      <p>This quiz needs JavaScript. You can <a href="/roadmaps">browse all roadmaps</a> instead.</p>
+    </noscript>
+
+    <script type="application/json" id="wizard-data" set:html={JSON.stringify(data)} />
+  </section>
+</BaseLayout>
+
+<script>
+  import { recommendPaths, type WizardAnswers } from '../lib/recommend';
+
+  const form = document.querySelector<HTMLFormElement>('#wizard');
+  const result = document.querySelector<HTMLElement>('#wizard-result');
+  const list = document.querySelector<HTMLOListElement>('#wizard-list');
+  const next = document.querySelector<HTMLButtonElement>('#wizard-next');
+  const back = document.querySelector<HTMLButtonElement>('#wizard-back');
+  const count = document.querySelector<HTMLElement>('#wizard-count');
+  const restart = document.querySelector<HTMLButtonElement>('#wizard-restart');
+  const raw = document.querySelector('#wizard-data')?.textContent ?? '[]';
+  const roadmaps = JSON.parse(raw) as { slug: string; title: string; description: string }[];
+
+  if (form && result && list && next && back && count && restart) {
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+    let current = 0;
+
+    const chosen = (i: number): string | undefined =>
+      steps[i]?.querySelector<HTMLInputElement>('input:checked')?.value;
+
+    function show(): void {
+      steps.forEach((s, i) => (s.hidden = i !== current));
+      count!.textContent = `Question ${current + 1} of ${steps.length}`;
+      back!.hidden = current === 0;
+      next!.textContent = current === steps.length - 1 ? 'Show my path' : 'Next';
+      next!.disabled = chosen(current) === undefined;
+      steps[current]?.querySelector<HTMLInputElement>('input')?.focus();
+    }
+
+    function finish(): void {
+      const answers = {
+        goal: chosen(0),
+        level: chosen(1),
+        interest: chosen(2),
+      } as WizardAnswers;
+      list!.replaceChildren();
+      for (const slug of recommendPaths(answers)) {
+        const roadmap = roadmaps.find((r) => r.slug === slug);
+        if (!roadmap) continue;
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/roadmaps/${slug}`;
+        a.textContent = roadmap.title;
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = roadmap.description;
+        li.append(a, p);
+        list!.append(li);
+      }
+      if (list!.children.length === 0) {
+        const li = document.createElement('li');
+        li.innerHTML = '<a href="/roadmaps">Browse all roadmaps</a>';
+        list!.append(li);
+      }
+      form!.hidden = true;
+      result!.hidden = false;
+      result!.querySelector('h2')?.setAttribute('tabindex', '-1');
+      result!.querySelector<HTMLElement>('h2')?.focus();
+    }
+
+    form.addEventListener('change', () => {
+      next.disabled = chosen(current) === undefined;
+    });
+    next.addEventListener('click', () => {
+      if (current === steps.length - 1) finish();
+      else {
+        current += 1;
+        show();
+      }
+    });
+    back.addEventListener('click', () => {
+      current -= 1;
+      show();
+    });
+    restart.addEventListener('click', () => {
+      form.reset();
+      current = 0;
+      form.hidden = false;
+      result.hidden = true;
+      show();
+    });
+    show();
+  }
+</script>
+
+<style is:global>
+  .wizard fieldset { border: 0; padding: 0; margin: 1.5rem 0; }
+  .wizard legend { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .option { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1.5px solid var(--border); border-radius: var(--radius); margin-bottom: 0.5rem; max-width: 28rem; cursor: pointer; background: var(--surface); }
+  .option:has(input:checked) { border-color: var(--accent); }
+  .option input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+  .wizard .actions { display: flex; gap: 0.75rem; }
+  .wizard .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .result-list { padding-left: 1.4rem; max-width: 40rem; }
+  .result-list li { margin-bottom: 1rem; }
+  .result-list a { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+  .result-list p { margin: 0; }
+</style>
