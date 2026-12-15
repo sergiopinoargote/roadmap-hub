@@ -1,0 +1,60 @@
+# Roadmap Hub
+
+A fast, community-friendly learning site for developers: interactive roadmaps, a get-started guide, best-practice pages and practice questions.
+
+All content is original. It was written from scratch and is not copied from roadmap.sh or any other site.
+
+## Run it
+
+Needs Node 22.23.4 or newer and pnpm.
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm test       # unit tests
+pnpm check      # type check
+pnpm validate   # content checks
+pnpm build      # static site in dist/
+```
+
+## Add or fix a topic
+
+Each roadmap step is one Markdown file.
+
+1. Create `src/content/topics/<roadmap>/<topic-id>.md` (lowercase letters, numbers and dashes).
+2. List the same id and a title in a section of `src/content/roadmaps/<roadmap>.json`.
+3. Run `pnpm validate`. It reports missing files, unlisted files, duplicate ids, unknown question topics and bad links.
+
+```md
+---
+title: Semantic HTML
+resources:
+  - type: docs
+    title: HTML elements reference
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+---
+
+Two to four sentences that explain what the topic is and why it matters.
+```
+
+Resource types: `article`, `video`, `docs`, `course`, `book`. Links must start with `https://`.
+
+## Add questions or a best-practice page
+
+- Questions: `src/content/questions/<roadmap>.json` (see an existing file for the shape). Each question can point to a `topicId` so wrong answers link back to the topic.
+- Best practices: `src/content/practices/<area>.md` with `title`, `summary` and `order` in the front matter.
+
+## Structure
+
+```text
+src/content/     roadmaps, topics, questions, practices
+src/lib/         schemas and pure logic (tested)
+src/pages/       routes
+src/scripts/     small browser scripts (roadmap panel, theme)
+scripts/         content validator
+```
+
+## Notes
+
+- Progress ("mark as done") and the theme are stored in the visitor's browser only.
+- External links were written from official documentation but not machine-checked. If you find a broken one, please fix it in the topic file.

@@ -69,7 +69,10 @@ const rendered = await Promise.all(
 
 <style is:global>
   .rv-progress { margin-block: 1rem 2rem; max-width: 28rem; }
-  .rv-progress progress { width: 100%; height: 0.6rem; accent-color: var(--done); }
+  .rv-progress progress { appearance: none; -webkit-appearance: none; width: 100%; height: 0.6rem; border: 0; border-radius: 999px; overflow: hidden; background: var(--border); color: var(--done); }
+  .rv-progress progress::-webkit-progress-bar { background: var(--border); }
+  .rv-progress progress::-webkit-progress-value { background: var(--done); border-radius: 999px; }
+  .rv-progress progress::-moz-progress-bar { background: var(--done); border-radius: 999px; }
   .rv-sections { list-style: none; margin: 0; padding: 0; }
   .rv-section { padding-bottom: 2rem; }
   .rv-section h2 { font-size: 1.35rem; }
