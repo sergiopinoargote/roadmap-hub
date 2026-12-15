@@ -1,4 +1,6 @@
+import { pageLocale } from '../lib/i18n';
 import { percentDone, readProgress, toggleTopic } from '../lib/progress';
+import { t } from '../lib/ui';
 
 const root = document.querySelector<HTMLElement>('#roadmap');
 const panel = document.querySelector<HTMLElement>('#rv-panel');
@@ -11,6 +13,7 @@ const bar = document.querySelector<HTMLProgressElement>('#rv-bar');
 const label = document.querySelector<HTMLElement>('#rv-progress-label');
 
 if (root && panel && backdrop && title && body && doneButton && closeButton) {
+  const locale = pageLocale();
   const slug = root.dataset['slug'] ?? '';
   const total = Number(root.dataset['total'] ?? 0);
   const nodes = [...root.querySelectorAll<HTMLButtonElement>('.rv-node')];
@@ -32,11 +35,17 @@ if (root && panel && backdrop && title && body && doneButton && closeButton) {
     }
     if (bar) bar.value = count;
     if (label)
-      label.textContent = `${count} of ${total} topics done (${percentDone(count, total)}%)`;
+      label.textContent = t(locale, 'roadmap.progress', {
+        done: count,
+        total,
+        percent: percentDone(count, total),
+      });
     if (openId && doneButton) {
       const isDone = done.has(openId);
       doneButton.setAttribute('aria-pressed', String(isDone));
-      doneButton.textContent = isDone ? 'Done. Click to undo' : 'Mark as done';
+      doneButton.textContent = isDone
+        ? t(locale, 'roadmap.undo')
+        : t(locale, 'roadmap.markDone');
     }
   }
 

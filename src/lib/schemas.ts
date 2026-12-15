@@ -70,3 +70,40 @@ export type Topic = z.infer<typeof topicSchema>;
 export type Question = z.infer<typeof questionSchema>;
 export type QuestionSet = z.infer<typeof questionSetSchema>;
 export type Practice = z.infer<typeof practiceSchema>;
+
+// Translation overlays: only the words. Links, ids, answer positions and order stay with the English files.
+export const roadmapTranslationSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1),
+  sections: z.array(
+    z.object({
+      title: z.string().min(1),
+      topics: z.array(
+        z.object({ id: z.string().regex(/^[a-z0-9-]+$/), title: z.string().min(1) }),
+      ),
+    }),
+  ),
+});
+
+export const topicTranslationSchema = z.object({ title: z.string().min(1) });
+
+export const questionTranslationSchema = z.object({
+  questions: z.array(
+    z.object({
+      id: z.string().min(1),
+      prompt: z.string().min(1),
+      options: z.array(z.string().min(1)).min(2),
+      explanation: z.string().min(1),
+    }),
+  ),
+});
+
+export const practiceTranslationSchema = z.object({
+  title: z.string().min(1),
+  summary: z.string().min(1),
+});
+
+export type RoadmapTranslation = z.infer<typeof roadmapTranslationSchema>;
+export type TopicTranslation = z.infer<typeof topicTranslationSchema>;
+export type QuestionTranslation = z.infer<typeof questionTranslationSchema>;
+export type PracticeTranslation = z.infer<typeof practiceTranslationSchema>;

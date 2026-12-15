@@ -1,24 +1,23 @@
 ---
-import { render } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../lib/i18n';
+import type { Roadmap } from '../lib/schemas';
+import type { TopicItem } from '../lib/content';
+import { t, type UiKey } from '../lib/ui';
 
 interface Props {
   slug: string;
-  sections: CollectionEntry<'roadmaps'>['data']['sections'];
-  topics: CollectionEntry<'topics'>[];
+  sections: Roadmap['sections'];
+  topics: TopicItem[];
+  locale: Locale;
 }
-const { slug, sections, topics } = Astro.props;
-const byId = new Map(topics.map((t) => [t.id.split('/').pop() ?? t.id, t]));
+const { slug, sections, topics, locale } = Astro.props;
 const total = sections.reduce((n, s) => n + s.topics.length, 0);
-const rendered = await Promise.all(
-  [...byId].map(async ([id, entry]) => ({ id, entry, Content: (await render(entry)).Content })),
-);
 ---
 
 <div id="roadmap" data-slug={slug} data-total={total}>
   <div class="rv-progress">
     <progress id="rv-bar" value="0" max={total} aria-labelledby="rv-progress-label"></progress>
-    <p id="rv-progress-label" class="muted" aria-live="polite">0 of {total} topics done</p>
+    <p id="rv-progress-label" class="muted" aria-live="polite">{t(locale, 'roadmap.progressStart', { total })}</p>
   </div>
 
   <ol class="rv-sections">
@@ -26,12 +25,12 @@ const rendered = await Promise.all(
       <li class="rv-section">
         <h2>{section.title}</h2>
         <ul class="rv-topics">
-          {section.topics.map((t) => (
+          {section.topics.map((tp) => (
             <li>
-              <button type="button" class="rv-node" data-topic={t.id}>
+              <button type="button" class="rv-node" data-topic={tp.id}>
                 <span class="rv-dot" aria-hidden="true"></span>
-                <span class="rv-title">{t.title}</span>
-                <span class="sr-only rv-done-label" hidden>(done)</span>
+                <span class="rv-title">{tp.title}</span>
+                <span class="sr-only rv-done-label" hidden>{t(locale, 'roadmap.doneLabel')}</span>
               </button>
             </li>
           ))}
@@ -40,13 +39,13 @@ const rendered = await Promise.all(
     ))}
   </ol>
 
-  {rendered.map(({ id, entry, Content }) => (
-    <template id={`topic-${id}`} data-title={entry.data.title}>
+  {topics.map(({ id, title, resources, Content }) => (
+    <template id={`topic-${id}`} data-title={title}>
       <div class="rv-body"><Content /></div>
-      <h3>Resources</h3>
+      <h3>{t(locale, 'roadmap.resources')}</h3>
       <ul class="rv-resources">
-        {entry.data.resources.map((r) => (
-          <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> <span class="muted">({r.type})</span></li>
+        {resources.map((r) => (
+          <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> <span class="muted">({t(locale, `type.${r.type}` as UiKey)})</span></li>
         ))}
       </ul>
     </template>
@@ -56,10 +55,10 @@ const rendered = await Promise.all(
   <aside id="rv-panel" class="rv-panel" role="dialog" aria-labelledby="rv-panel-title" tabindex="-1" hidden>
     <div class="rv-panel-head">
       <h2 id="rv-panel-title"></h2>
-      <button type="button" class="rv-close" id="rv-close" aria-label="Close topic">Close</button>
+      <button type="button" class="rv-close" id="rv-close" aria-label={t(locale, 'roadmap.closeLabel')}>{t(locale, 'roadmap.close')}</button>
     </div>
     <div id="rv-panel-body"></div>
-    <button type="button" class="btn btn--primary" id="rv-done" aria-pressed="false">Mark as done</button>
+    <button type="button" class="btn btn--primary" id="rv-done" aria-pressed="false">{t(locale, 'roadmap.markDone')}</button>
   </aside>
 </div>
 

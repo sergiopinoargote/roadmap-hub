@@ -1,24 +1,29 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPractices } from '../../../lib/content';
+import { localePath } from '../../../lib/i18n';
+import { localizedPaths } from '../../../lib/paths';
+import { t } from '../../../lib/ui';
 
 export async function getStaticPaths() {
-  const areas = await getCollection('practices');
-  return areas.map((entry) => ({ params: { area: entry.id }, props: { entry } }));
+  const areas = await getPractices('en');
+  return localizedPaths('area', areas.map((a) => ({ id: a.id, props: {} })));
 }
 
-const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
+const { locale } = Astro.props;
+const { area } = Astro.params;
+const entry = (await getPractices(locale)).find((a) => a.id === area)!;
+const { Content, headings } = await entry.render();
 const toc = headings.filter((h) => h.depth === 2);
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.summary}>
+<BaseLayout title={entry.data.title} description={entry.data.summary} locale={locale}>
   <article class="section container article">
-    <p class="muted"><a href="/best-practices">All best practices</a></p>
+    <p class="muted"><a href={localePath(locale, '/best-practices')}>{t(locale, 'practices.all')}</a></p>
     <h1>{entry.data.title}</h1>
     <p class="lead muted">{entry.data.summary}</p>
     {toc.length > 0 && (
-      <nav aria-label="On this page" class="toc">
+      <nav aria-label={t(locale, 'practices.toc')} class="toc">
         <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
       </nav>
     )}

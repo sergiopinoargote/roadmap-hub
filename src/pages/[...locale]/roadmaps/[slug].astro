@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RoadmapView from '../../../components/RoadmapView.astro';
+import { categoryLabel, topicCount } from '../../../lib/categories';
+import { getRoadmaps, getTopics } from '../../../lib/content';
+import { localePath } from '../../../lib/i18n';
+import { localizedPaths } from '../../../lib/paths';
+import { getEntry } from 'astro:content';
+import { t } from '../../../lib/ui';
+
+export async function getStaticPaths() {
+  const english = await getRoadmaps('en');
+  return localizedPaths('slug', english.map((r) => ({ id: r.id, props: {} })));
+}
+
+const { locale } = Astro.props;
+const { slug } = Astro.params;
+const roadmap = (await getRoadmaps(locale)).find((r) => r.id === slug)!;
+const topics = await getTopics(locale, roadmap.id);
+const hasQuestions = (await getEntry('questions', roadmap.id)) !== undefined;
+---
+
+<BaseLayout title={roadmap.data.title} description={roadmap.data.description} locale={locale}>
+  <section class="section container" data-category={roadmap.data.category}>
+    <p class="muted"><a href={localePath(locale, '/roadmaps')}>{t(locale, 'roadmap.all')}</a> / {categoryLabel(locale, roadmap.data.category)}</p>
+    <h1>{t(locale, 'roadmap.heading', { title: roadmap.data.title })}</h1>
+    <p>{roadmap.data.description}</p>
+    <p class="muted">{t(locale, 'roadmap.count', { n: topicCount(roadmap.data) })}</p>
+    {hasQuestions && <p><a class="btn" href={localePath(locale, `/questions/${roadmap.id}`)}>{t(locale, 'roadmap.test')}</a></p>}
+    <RoadmapView slug={roadmap.id} sections={roadmap.data.sections} topics={topics} locale={locale} />
+  </section>
+</BaseLayout>

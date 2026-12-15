@@ -123,4 +123,119 @@ describe('validateContent', () => {
       true,
     );
   });
+
+  describe('translations', () => {
+    function withTranslations(files: Record<string, string | object>): string {
+      const root = makeRoot();
+      for (const [rel, data] of Object.entries(files)) {
+        const file = join(root, 'src', 'content', 'i18n', rel);
+        mkdirSync(join(file, '..'), { recursive: true });
+        writeFileSync(
+          file,
+          typeof data === 'string' ? data : JSON.stringify(data),
+        );
+      }
+      return root;
+    }
+    const roadmapEs = {
+      title: 'Web',
+      description: 'Bases de la web',
+      sections: [{ title: 'Básicos', topics: [{ id: 'html', title: 'HTML' }] }],
+    };
+    const topicEs = '---\ntitle: HTML\n---\nTexto.\n';
+    const questionsEs = {
+      questions: [
+        {
+          id: 'q1',
+          prompt: '¿Qué?',
+          options: ['a', 'b'],
+          explanation: 'Porque.',
+        },
+      ],
+    };
+
+    it('accepts a complete, matching translation', () => {
+      const root = withTranslations({
+        'es/roadmaps/web.json': roadmapEs,
+        'es/topics/web/html.md': topicEs,
+        'es/questions/web.json': questionsEs,
+      });
+      expect(validateContent(root)).toEqual([]);
+    });
+
+    it('reports a translated topic that does not exist in English', () => {
+      const root = withTranslations({ 'es/topics/web/nope.md': topicEs });
+      expect(
+        validateContent(root).some(
+          (e) =>
+            e.includes('es') &&
+            e.includes('nope') &&
+            e.includes('unknown topic'),
+        ),
+      ).toBe(true);
+    });
+
+    it('reports a translated roadmap whose topics differ from English', () => {
+      const root = withTranslations({
+        'es/roadmaps/web.json': {
+          ...roadmapEs,
+          sections: [
+            { title: 'Básicos', topics: [{ id: 'css', title: 'CSS' }] },
+          ],
+        },
+      });
+      expect(
+        validateContent(root).some(
+          (e) => e.includes('es/roadmaps/web.json') && e.includes('topics'),
+        ),
+      ).toBe(true);
+    });
+
+    it('reports a translated question with a different number of options', () => {
+      const root = withTranslations({
+        'it/questions/web.json': {
+          questions: [
+            {
+              id: 'q1',
+              prompt: 'Cosa?',
+              options: ['a', 'b', 'c'],
+              explanation: 'Perché.',
+            },
+          ],
+        },
+      });
+      expect(
+        validateContent(root).some(
+          (e) => e.includes('it') && e.includes('q1') && e.includes('options'),
+        ),
+      ).toBe(true);
+    });
+
+    it('reports a translation for a roadmap that does not exist', () => {
+      const root = withTranslations({ 'es/roadmaps/ghost.json': roadmapEs });
+      expect(
+        validateContent(root).some(
+          (e) => e.includes('ghost') && e.includes('unknown roadmap'),
+        ),
+      ).toBe(true);
+    });
+
+    it('reports an unsupported language folder', () => {
+      const root = withTranslations({ 'fr/roadmaps/web.json': roadmapEs });
+      expect(
+        validateContent(root).some(
+          (e) => e.includes('fr') && e.includes('unsupported language'),
+        ),
+      ).toBe(true);
+    });
+
+    it('rejects raw script tags in a translated topic body', () => {
+      const root = withTranslations({
+        'es/topics/web/html.md': '---\ntitle: HTML\n---\n<script>x</script>\n',
+      });
+      expect(validateContent(root).some((e) => e.includes('raw HTML'))).toBe(
+        true,
+      );
+    });
+  });
 });

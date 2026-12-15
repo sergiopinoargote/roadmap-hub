@@ -1,3 +1,6 @@
+import { pageLocale } from '../lib/i18n';
+import { t } from '../lib/ui';
+
 const KEY = 'rh:theme';
 
 function effectiveTheme(): 'light' | 'dark' {
@@ -7,8 +10,9 @@ function effectiveTheme(): 'light' | 'dark' {
 }
 
 function label(button: HTMLElement): void {
+  const locale = pageLocale();
   button.textContent =
-    effectiveTheme() === 'dark' ? 'Light theme' : 'Dark theme';
+    effectiveTheme() === 'dark' ? t(locale, 'theme.light') : t(locale, 'theme.dark');
 }
 
 const button = document.querySelector<HTMLElement>('[data-theme-toggle]');

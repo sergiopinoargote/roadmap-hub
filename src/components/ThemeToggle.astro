@@ -1,7 +1,14 @@
 ---
+import type { Locale } from '../lib/i18n';
+import { t } from '../lib/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
 ---
 
-<button type="button" class="theme-toggle" data-theme-toggle>Dark theme</button>
+<button type="button" class="theme-toggle" data-theme-toggle>{t(locale, 'theme.dark')}</button>
 
 <script>
   import '../scripts/theme';

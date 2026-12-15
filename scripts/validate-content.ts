@@ -3,11 +3,16 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import type { ZodType } from 'astro/zod';
+import { isLocale, defaultLocale } from '../src/lib/i18n';
 import {
   practiceSchema,
+  practiceTranslationSchema,
   questionSetSchema,
+  questionTranslationSchema,
   roadmapSchema,
+  roadmapTranslationSchema,
   topicSchema,
+  topicTranslationSchema,
 } from '../src/lib/schemas';
 
 function list(dir: string, ext: string): string[] {
@@ -39,6 +44,144 @@ function body(file: string): string {
 function frontMatter(file: string): unknown {
   const match = /^---\n([\s\S]*?)\n---/.exec(readFileSync(file, 'utf8'));
   return match ? parseYaml(match[1] ?? '') : null;
+}
+
+function readJson(file: string): unknown {
+  return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+/** Translations are overlays: they may be partial, but whatever exists must line up with English. */
+function validateTranslations(content: string, errors: string[]): void {
+  const base = join(content, 'i18n');
+  if (!existsSync(base)) return;
+
+  const english = new Map<
+    string,
+    { topics: string[]; questions: Map<string, number> }
+  >();
+  for (const file of list(join(content, 'roadmaps'), '.json')) {
+    const slug = file.replace(/\.json$/, '');
+    const roadmap = roadmapSchema.safeParse(
+      readJson(join(content, 'roadmaps', file)),
+    );
+    if (!roadmap.success) continue;
+    const questions = new Map<string, number>();
+    const qFile = join(content, 'questions', file);
+    if (existsSync(qFile)) {
+      const set = questionSetSchema.safeParse(readJson(qFile));
+      if (set.success)
+        for (const q of set.data.questions)
+          questions.set(q.id, q.options.length);
+    }
+    english.set(slug, {
+      topics: roadmap.data.sections.flatMap((s) => s.topics.map((t) => t.id)),
+      questions,
+    });
+  }
+  const practices = new Set(
+    list(join(content, 'practices'), '.md').map((f) => f.replace(/\.md$/, '')),
+  );
+
+  for (const lang of readdirSync(base)) {
+    if (!isLocale(lang) || lang === defaultLocale) {
+      errors.push(`i18n/${lang}: unsupported language folder`);
+      continue;
+    }
+    const dir = join(base, lang);
+
+    for (const file of list(join(dir, 'roadmaps'), '.json')) {
+      const slug = file.replace(/\.json$/, '');
+      const label = `i18n/${lang}/roadmaps/${file}`;
+      const en = english.get(slug);
+      if (!en) {
+        errors.push(`${label}: unknown roadmap "${slug}"`);
+        continue;
+      }
+      const tr = parseWith(
+        roadmapTranslationSchema,
+        readJson(join(dir, 'roadmaps', file)),
+        label,
+        errors,
+      );
+      const ids = tr?.sections.flatMap((s) => s.topics.map((t) => t.id)) ?? [];
+      if (tr && ids.join() !== en.topics.join()) {
+        errors.push(
+          `${label}: topics must match the English roadmap (same ids, same order)`,
+        );
+      }
+    }
+
+    const topicsDir = join(dir, 'topics');
+    if (existsSync(topicsDir)) {
+      for (const slug of readdirSync(topicsDir)) {
+        const en = english.get(slug);
+        for (const file of list(join(topicsDir, slug), '.md')) {
+          const id = file.replace(/\.md$/, '');
+          const label = `i18n/${lang}/topics/${slug}/${file}`;
+          const path = join(topicsDir, slug, file);
+          if (!en?.topics.includes(id)) {
+            errors.push(`${label}: unknown topic "${id}" in roadmap "${slug}"`);
+            continue;
+          }
+          parseWith(topicTranslationSchema, frontMatter(path), label, errors);
+          if (rawHtml.test(body(path))) {
+            errors.push(
+              `${label}: raw HTML (script, iframe, object, embed or style) is not allowed`,
+            );
+          }
+        }
+      }
+    }
+
+    for (const file of list(join(dir, 'questions'), '.json')) {
+      const slug = file.replace(/\.json$/, '');
+      const label = `i18n/${lang}/questions/${file}`;
+      const en = english.get(slug);
+      if (!en) {
+        errors.push(`${label}: unknown roadmap "${slug}"`);
+        continue;
+      }
+      const tr = parseWith(
+        questionTranslationSchema,
+        readJson(join(dir, 'questions', file)),
+        label,
+        errors,
+      );
+      for (const q of tr?.questions ?? []) {
+        const count = en.questions.get(q.id);
+        if (count === undefined)
+          errors.push(`${label}: unknown question "${q.id}"`);
+        else if (count !== q.options.length) {
+          errors.push(
+            `${label}: question "${q.id}" must have ${count} options like the English one`,
+          );
+        }
+        if (
+          /<\/script/i.test([q.prompt, q.explanation, ...q.options].join(' '))
+        ) {
+          errors.push(
+            `${label}: question "${q.id}" contains "</script", which is not allowed`,
+          );
+        }
+      }
+    }
+
+    for (const file of list(join(dir, 'practices'), '.md')) {
+      const slug = file.replace(/\.md$/, '');
+      const label = `i18n/${lang}/practices/${file}`;
+      const path = join(dir, 'practices', file);
+      if (!practices.has(slug)) {
+        errors.push(`${label}: unknown practice "${slug}"`);
+        continue;
+      }
+      parseWith(practiceTranslationSchema, frontMatter(path), label, errors);
+      if (rawHtml.test(body(path))) {
+        errors.push(
+          `${label}: raw HTML (script, iframe, object, embed or style) is not allowed`,
+        );
+      }
+    }
+  }
 }
 
 export function validateContent(root: string): string[] {
@@ -124,6 +267,7 @@ export function validateContent(root: string): string[] {
       errors,
     );
   }
+  validateTranslations(content, errors);
   return errors;
 }
 

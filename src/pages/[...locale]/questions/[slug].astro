@@ -1,34 +1,43 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { safeJson } from '../../lib/json';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getQuestionSets, getRoadmaps } from '../../../lib/content';
+import { localePath } from '../../../lib/i18n';
+import { safeJson } from '../../../lib/json';
+import { localizedPaths } from '../../../lib/paths';
+import { t } from '../../../lib/ui';
 
 export async function getStaticPaths() {
-  const sets = await getCollection('questions');
-  return sets.map((set) => ({ params: { slug: set.id }, props: { set } }));
+  const sets = await getQuestionSets('en');
+  return localizedPaths('slug', sets.map((s) => ({ id: s.id, props: {} })));
 }
 
-const { set } = Astro.props;
-const roadmap = await getEntry('roadmaps', set.id);
+const { locale } = Astro.props;
+const { slug } = Astro.params;
+const set = (await getQuestionSets(locale)).find((s) => s.id === slug)!;
+const roadmap = (await getRoadmaps(locale)).find((r) => r.id === set.id);
 const topics = Object.fromEntries(
-  (roadmap?.data.sections ?? []).flatMap((s) => s.topics.map((t) => [t.id, t.title] as const)),
+  (roadmap?.data.sections ?? []).flatMap((s) => s.topics.map((tp) => [tp.id, tp.title] as const)),
 );
 const payload = { slug: set.id, questions: set.data.questions, topics };
 const name = roadmap?.data.title ?? set.id;
 ---
 
-<BaseLayout title={`${name} questions`} description={`Practice questions for the ${name} roadmap.`}>
+<BaseLayout title={t(locale, 'quiz.heading', { name })} description={t(locale, 'quiz.meta', { name })} locale={locale}>
   <section class="section container quiz">
-    <p class="muted"><a href="/questions">All questions</a></p>
-    <h1>{name} questions</h1>
-    <div id="quiz" aria-live="polite"><noscript>This quiz needs JavaScript.</noscript></div>
+    <p class="muted"><a href={localePath(locale, '/questions')}>{t(locale, 'quiz.all')}</a></p>
+    <h1>{t(locale, 'quiz.heading', { name })}</h1>
+    <div id="quiz" aria-live="polite"><noscript>{t(locale, 'quiz.noscript')}</noscript></div>
     <script type="application/json" id="quiz-data" set:html={safeJson(payload)} />
   </section>
 </BaseLayout>
 
 <script>
-  import { scoreQuiz } from '../../lib/quiz';
-  import type { Question } from '../../lib/schemas';
+  import { localePath, pageLocale } from '../../../lib/i18n';
+  import { scoreQuiz } from '../../../lib/quiz';
+  import type { Question } from '../../../lib/schemas';
+  import { t } from '../../../lib/ui';
+
+  const locale = pageLocale();
 
   type Payload = { slug: string; questions: Question[]; topics: Record<string, string> };
   const root = document.querySelector<HTMLElement>('#quiz');
@@ -50,7 +59,7 @@ const name = roadmap?.data.title ?? set.id;
       const q = questions[index];
       if (!q) return;
       const wrap = el('div');
-      wrap.append(el('p', `Question ${index + 1} of ${questions.length}`, 'muted'));
+      wrap.append(el('p', t(locale, 'quiz.question', { n: index + 1, total: questions.length }), 'muted'));
       const form = el('form');
       const fieldset = el('fieldset');
       fieldset.append(el('legend', q.prompt));
@@ -65,7 +74,7 @@ const name = roadmap?.data.title ?? set.id;
       });
       const feedback = el('p', undefined, 'feedback');
       feedback.setAttribute('role', 'status');
-      const button = el('button', 'Check answer', 'btn btn--primary');
+      const button = el('button', t(locale, 'quiz.check'), 'btn btn--primary');
       button.type = 'submit';
       let checked = false;
 
@@ -79,7 +88,7 @@ const name = roadmap?.data.title ?? set.id;
         }
         const picked = fieldset.querySelector<HTMLInputElement>('input:checked');
         if (!picked) {
-          feedback.textContent = 'Pick an answer first.';
+          feedback.textContent = t(locale, 'quiz.pick');
           return;
         }
         const value = Number(picked.value);
@@ -87,9 +96,12 @@ const name = roadmap?.data.title ?? set.id;
         checked = true;
         for (const input of fieldset.querySelectorAll('input')) input.disabled = true;
         const correct = value === q.answer;
-        feedback.textContent = `${correct ? 'Correct.' : `Not quite. The answer is "${q.options[q.answer] ?? ''}".`} ${q.explanation}`;
+        const verdict = correct
+          ? t(locale, 'quiz.correct')
+          : t(locale, 'quiz.miss', { answer: q.options[q.answer] ?? '' });
+        feedback.textContent = `${verdict} ${q.explanation}`;
         feedback.className = `feedback ${correct ? 'ok' : 'miss'}`;
-        button.textContent = index === questions.length - 1 ? 'See results' : 'Next question';
+        button.textContent = index === questions.length - 1 ? t(locale, 'quiz.results') : t(locale, 'quiz.next');
       });
 
       form.append(fieldset, feedback, button);
@@ -101,24 +113,24 @@ const name = roadmap?.data.title ?? set.id;
     function renderResults(): void {
       const result = scoreQuiz(questions, answers);
       const wrap = el('div');
-      const heading = el('h2', `You got ${result.correct} of ${result.total}.`);
+      const heading = el('h2', t(locale, 'quiz.score', { correct: result.correct, total: result.total }));
       heading.tabIndex = -1;
       wrap.append(heading);
       if (result.missedTopicIds.length > 0) {
-        wrap.append(el('p', 'Review these topics:'));
+        wrap.append(el('p', t(locale, 'quiz.review')));
         const ul = el('ul');
         for (const id of result.missedTopicIds) {
           const li = el('li');
           const a = el('a', topics[id] ?? id);
-          a.href = `/roadmaps/${slug}#${id}`;
+          a.href = localePath(locale, `/roadmaps/${slug}#${id}`);
           li.append(a);
           ul.append(li);
         }
         wrap.append(ul);
       } else {
-        wrap.append(el('p', 'No topics to review. Nice work.'));
+        wrap.append(el('p', t(locale, 'quiz.noReview')));
       }
-      const retry = el('button', 'Try again', 'btn');
+      const retry = el('button', t(locale, 'quiz.retry'), 'btn');
       retry.type = 'button';
       retry.addEventListener('click', () => {
         answers.fill(null);

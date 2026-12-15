@@ -1,15 +1,12 @@
+import type { Locale } from './i18n';
 import type { Roadmap } from './schemas';
+import { t, type UiKey } from './ui';
 
 export type Category = Roadmap['category'];
 
-export const categoryLabels: Record<Category, string> = {
-  web: 'Web',
-  infrastructure: 'Infrastructure',
-  'data-ai': 'Data and AI',
-  mobile: 'Mobile',
-  security: 'Security',
-  foundations: 'Foundations',
-};
+export function categoryLabel(locale: Locale, category: Category): string {
+  return t(locale, `cat.${category}` as UiKey);
+}
 
 export function topicCount(roadmap: Roadmap): number {
   return roadmap.sections.reduce(

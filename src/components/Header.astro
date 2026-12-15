@@ -1,25 +1,68 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import { localePath, locales, localeNames, switchLocale, type Locale } from '../lib/i18n';
+import { t } from '../lib/ui';
 
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
 const links = [
-  { href: '/roadmaps', label: 'Roadmaps' },
-  { href: '/get-started', label: 'Get started' },
-  { href: '/best-practices', label: 'Best practices' },
-  { href: '/questions', label: 'Questions' },
-  { href: '/contributing', label: 'Contribute' },
+  { href: '/roadmaps', label: t(locale, 'nav.roadmaps') },
+  { href: '/get-started', label: t(locale, 'nav.getStarted') },
+  { href: '/best-practices', label: t(locale, 'nav.bestPractices') },
+  { href: '/questions', label: t(locale, 'nav.questions') },
+  { href: '/contributing', label: t(locale, 'nav.contribute') },
 ];
 const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="/">
+    <a class="logo" href={localePath(locale, '/')}>
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 18 L11 4 L19 18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="3" cy="18" r="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="19" cy="18" r="3" fill="var(--accent)"/></svg>
       Roadmap Hub
     </a>
-    <nav class="nav" aria-label="Main">
-      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
-      <ThemeToggle />
+    <nav class="nav" aria-label={t(locale, 'nav.main')}>
+      {links.map((l) => {
+        const href = localePath(locale, l.href);
+        return <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{l.label}</a>;
+      })}
+      <ThemeToggle locale={locale} />
+      <span class="lang-switch" role="group" aria-label={t(locale, 'nav.language')}>
+        {locales.map((l) => (
+          <a
+            href={switchLocale(path, l)}
+            hreflang={l}
+            lang={l}
+            data-lang={l}
+            title={localeNames[l]}
+            aria-label={localeNames[l]}
+            aria-current={l === locale ? 'true' : undefined}
+          >{l.toUpperCase()}</a>
+        ))}
+      </span>
     </nav>
   </div>
 </header>
+
+<script>
+  import { LANG_KEY } from '../lib/i18n';
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lang]')) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem(LANG_KEY, link.dataset['lang'] ?? 'en');
+      } catch {
+        // The choice just won't be remembered.
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .lang-switch { display: inline-flex; gap: 0.15rem; margin-left: 0.5rem; }
+  .lang-switch a { padding: 0.2rem 0.45rem; border-radius: var(--radius); font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--muted); border: 1.5px solid transparent; }
+  .lang-switch a:hover { color: var(--fg); }
+  .lang-switch a[aria-current='true'] { color: var(--accent-fg); background: var(--accent); }
+</style>

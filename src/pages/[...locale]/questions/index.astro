@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getQuestionSets, getRoadmaps } from '../../../lib/content';
+import { localePath } from '../../../lib/i18n';
+import { localeStaticPaths } from '../../../lib/paths';
+import { t } from '../../../lib/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const sets = await getQuestionSets(locale);
+const roadmaps = (await getRoadmaps(locale)).filter((r) => sets.some((s) => s.id === r.id));
+---
+
+<BaseLayout title={t(locale, 'questions.title')} description={t(locale, 'questions.meta')} locale={locale}>
+  <section class="section container">
+    <h1>{t(locale, 'questions.heading')}</h1>
+    <p class="muted">{t(locale, 'questions.intro')}</p>
+    {roadmaps.length > 0 ? (
+      <ul class="roadmap-list">
+        {roadmaps.map((r) => {
+          const count = sets.find((s) => s.id === r.id)?.data.questions.length ?? 0;
+          return (
+            <li>
+              <a class="roadmap-item" href={localePath(locale, `/questions/${r.id}`)} data-category={r.data.category}>
+                <span class="dot" aria-hidden="true" />
+                <h3>{r.data.title}</h3>
+                <p>{r.data.description}</p>
+                <span class="count">{t(locale, 'questions.count', { n: count })}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <p>{t(locale, 'questions.none')} <a href={localePath(locale, '/contributing')}>{t(locale, 'questions.add')}</a>.</p>
+    )}
+  </section>
+</BaseLayout>

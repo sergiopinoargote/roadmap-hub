@@ -1,26 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import RoadmapCard from '../../components/RoadmapCard.astro';
-import { categoryLabels, topicCount, type Category } from '../../lib/categories';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RoadmapCard from '../../../components/RoadmapCard.astro';
+import { categoryLabel, topicCount, type Category } from '../../../lib/categories';
+import { getRoadmaps } from '../../../lib/content';
+import { localeStaticPaths } from '../../../lib/paths';
+import { t } from '../../../lib/ui';
 
-const roadmaps = (await getCollection('roadmaps')).sort((a, b) => a.data.order - b.data.order);
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const roadmaps = await getRoadmaps(locale);
 const present = [...new Set(roadmaps.map((r) => r.data.category))] as Category[];
 ---
 
-<BaseLayout title="Roadmaps" description="Browse every learning roadmap and filter by area.">
+<BaseLayout title={t(locale, 'roadmaps.title')} description={t(locale, 'roadmaps.meta')} locale={locale}>
   <section class="section container">
-    <h1>Roadmaps</h1>
-    <p class="muted">Pick an area, then click any step to read a short explanation and follow the best resources.</p>
+    <h1>{t(locale, 'roadmaps.title')}</h1>
+    <p class="muted">{t(locale, 'roadmaps.intro')}</p>
 
     <div class="filters">
       <label class="search">
-        <span class="sr-only">Search roadmaps</span>
-        <input type="search" id="roadmap-search" placeholder="Search roadmaps" autocomplete="off" />
+        <span class="sr-only">{t(locale, 'roadmaps.search')}</span>
+        <input type="search" id="roadmap-search" placeholder={t(locale, 'roadmaps.search')} autocomplete="off" />
       </label>
-      <div class="chips" role="group" aria-label="Filter by area">
-        <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
-        {present.map((c) => <button type="button" class="chip" data-category={c} aria-pressed="false">{categoryLabels[c]}</button>)}
+      <div class="chips" role="group" aria-label={t(locale, 'roadmaps.filter')}>
+        <button type="button" class="chip" data-category="all" aria-pressed="true">{t(locale, 'roadmaps.all')}</button>
+        {present.map((c) => <button type="button" class="chip" data-category={c} aria-pressed="false">{categoryLabel(locale, c)}</button>)}
       </div>
     </div>
 
@@ -28,16 +33,18 @@ const present = [...new Set(roadmaps.map((r) => r.data.category))] as Category[]
     <ul class="roadmap-list" id="roadmap-list">
       {roadmaps.map((r) => (
         <li data-item data-title={r.data.title} data-description={r.data.description} data-category={r.data.category}>
-          <RoadmapCard slug={r.id} title={r.data.title} description={r.data.description} topicCount={topicCount(r.data)} category={r.data.category} />
+          <RoadmapCard slug={r.id} title={r.data.title} description={r.data.description} topicCount={topicCount(r.data)} category={r.data.category} locale={locale} />
         </li>
       ))}
     </ul>
-    <p id="roadmap-empty" class="empty" hidden>No roadmaps match that search. Clear the search or pick another area.</p>
+    <p id="roadmap-empty" class="empty" hidden>{t(locale, 'roadmaps.empty')}</p>
   </section>
 </BaseLayout>
 
 <script>
-  import { filterRoadmaps } from '../../lib/search';
+  import { pageLocale } from '../../../lib/i18n';
+  import { filterRoadmaps } from '../../../lib/search';
+  import { t } from '../../../lib/ui';
 
   const search = document.querySelector<HTMLInputElement>('#roadmap-search');
   const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
@@ -49,13 +56,14 @@ const present = [...new Set(roadmaps.map((r) => r.data.category))] as Category[]
     description: el.dataset['description'] ?? '',
     category: el.dataset['category'] ?? '',
   }));
+  const locale = pageLocale();
   let category = 'all';
 
   function apply(): void {
     const visible = new Set(filterRoadmaps(items, search?.value ?? '', category));
     for (const item of items) item.el.hidden = !visible.has(item);
     if (empty) empty.hidden = visible.size > 0;
-    if (status) status.textContent = `${visible.size} of ${items.length} roadmaps`;
+    if (status) status.textContent = t(locale, 'roadmaps.status', { shown: visible.size, total: items.length });
   }
 
   search?.addEventListener('input', apply);

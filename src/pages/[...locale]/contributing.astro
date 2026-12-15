@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localeStaticPaths } from '../../lib/paths';
+import { t } from '../../lib/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+
+const copy = {
+  en: {
+    h1: 'Add a topic',
+    intro: "Every step on a roadmap is a Markdown file. You don't need to touch any code to improve one.",
+    editH: 'Edit an existing topic',
+    edit: 'Open the file in',
+    editEnd: ', fix the text or a link, and open a pull request.',
+    addH: 'Add a new topic',
+    add1: 'Create',
+    add1End: 'using lowercase letters, numbers and dashes for the id.',
+    add2: 'Add the same id and a title to a section in',
+    add3: 'Run',
+    add3End: 'It reports missing files, unlisted files, duplicate ids and bad links.',
+    formatH: 'Topic file format',
+    formatText: 'Two to four sentences that explain what the topic is and why it matters.',
+    guideH: 'Guidelines',
+    g1: "Write in your own words. Don't copy text from other sites.",
+    g2: 'Prefer official documentation and free resources. Links must start with https. Types are article, video, docs, course or book.',
+    g3: 'Keep explanations short. The links carry the depth.',
+    transH: 'Translate a topic',
+    trans: 'Put the translated title and text in',
+    transEnd: 'with the same file name. Only the title and the text are translated: links stay in the English file. Anything you leave out falls back to English.',
+  },
+  es: {
+    h1: 'Añadir un tema',
+    intro: 'Cada paso de un roadmap es un archivo Markdown. No necesitas tocar código para mejorar uno.',
+    editH: 'Editar un tema existente',
+    edit: 'Abre el archivo en',
+    editEnd: ', corrige el texto o un enlace y abre un pull request.',
+    addH: 'Añadir un tema nuevo',
+    add1: 'Crea',
+    add1End: 'usando letras minúsculas, números y guiones para el id.',
+    add2: 'Añade el mismo id y un título a una sección en',
+    add3: 'Ejecuta',
+    add3End: 'Avisa de archivos que faltan, archivos sin listar, ids duplicados y enlaces incorrectos.',
+    formatH: 'Formato del archivo de un tema',
+    formatText: 'Entre dos y cuatro frases que expliquen qué es el tema y por qué importa.',
+    guideH: 'Pautas',
+    g1: 'Escribe con tus propias palabras. No copies texto de otros sitios.',
+    g2: 'Prefiere la documentación oficial y los recursos gratuitos. Los enlaces deben empezar por https. Los tipos son article, video, docs, course o book.',
+    g3: 'Mantén las explicaciones cortas. Los enlaces aportan la profundidad.',
+    transH: 'Traducir un tema',
+    trans: 'Pon el título y el texto traducidos en',
+    transEnd: 'con el mismo nombre de archivo. Solo se traducen el título y el texto: los enlaces se quedan en el archivo en inglés. Lo que no traduzcas se muestra en inglés.',
+  },
+  it: {
+    h1: 'Aggiungi un argomento',
+    intro: 'Ogni passo di una roadmap è un file Markdown. Non serve toccare il codice per migliorarne uno.',
+    editH: 'Modifica un argomento esistente',
+    edit: 'Apri il file in',
+    editEnd: ', correggi il testo o un link e apri una pull request.',
+    addH: 'Aggiungi un nuovo argomento',
+    add1: 'Crea',
+    add1End: 'usando lettere minuscole, numeri e trattini per l’id.',
+    add2: 'Aggiungi lo stesso id e un titolo a una sezione in',
+    add3: 'Esegui',
+    add3End: 'Segnala file mancanti, file non elencati, id duplicati e link errati.',
+    formatH: 'Formato del file di un argomento',
+    formatText: 'Da due a quattro frasi che spiegano cos’è l’argomento e perché è importante.',
+    guideH: 'Linee guida',
+    g1: 'Scrivi con parole tue. Non copiare testo da altri siti.',
+    g2: 'Preferisci la documentazione ufficiale e le risorse gratuite. I link devono iniziare con https. I tipi sono article, video, docs, course o book.',
+    g3: 'Mantieni le spiegazioni brevi. I link danno la profondità.',
+    transH: 'Traduci un argomento',
+    trans: 'Metti il titolo e il testo tradotti in',
+    transEnd: 'con lo stesso nome di file. Si traducono solo il titolo e il testo: i link restano nel file inglese. Ciò che non traduci appare in inglese.',
+  },
+}[locale];
+---
+
+<BaseLayout title={t(locale, 'contrib.title')} description={t(locale, 'contrib.meta')} locale={locale}>
+  <article class="section container prose">
+    <h1>{copy.h1}</h1>
+    <p>{copy.intro}</p>
+
+    <h2>{copy.editH}</h2>
+    <p>{copy.edit} <code>src/content/topics/&lt;roadmap&gt;/&lt;topic-id&gt;.md</code>{copy.editEnd}</p>
+
+    <h2>{copy.addH}</h2>
+    <ol>
+      <li>{copy.add1} <code>src/content/topics/&lt;roadmap&gt;/&lt;topic-id&gt;.md</code> {copy.add1End}</li>
+      <li>{copy.add2} <code>src/content/roadmaps/&lt;roadmap&gt;.json</code>.</li>
+      <li>{copy.add3} <code>pnpm validate</code>. {copy.add3End}</li>
+    </ol>
+
+    <h2>{copy.formatH}</h2>
+    <pre><code>---
+title: Semantic HTML
+resources:
+  - type: docs
+    title: HTML elements reference
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+---
+{copy.formatText}</code></pre>
+
+    <h2>{copy.guideH}</h2>
+    <ul>
+      <li>{copy.g1}</li>
+      <li>{copy.g2}</li>
+      <li>{copy.g3}</li>
+    </ul>
+
+    <h2>{copy.transH}</h2>
+    <p>{copy.trans} <code>src/content/i18n/&lt;es|it&gt;/topics/&lt;roadmap&gt;/&lt;topic-id&gt;.md</code> {copy.transEnd}</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 46rem; }
+  .prose ol, .prose ul { padding-left: 1.25rem; }
+  .prose li { margin-bottom: 0.4rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--surface); padding: 0.1em 0.3em; border-radius: 4px; }
+  pre { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+</style>

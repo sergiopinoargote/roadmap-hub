@@ -1,10 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import RoadmapCard from '../components/RoadmapCard.astro';
-import { topicCount } from '../lib/categories';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoadmapCard from '../../components/RoadmapCard.astro';
+import { topicCount } from '../../lib/categories';
+import { getRoadmaps } from '../../lib/content';
+import { localePath } from '../../lib/i18n';
+import { localeStaticPaths } from '../../lib/paths';
+import { t } from '../../lib/ui';
 
-const roadmaps = (await getCollection('roadmaps')).sort((a, b) => a.data.order - b.data.order);
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const roadmaps = await getRoadmaps(locale);
 const featured = roadmaps.slice(0, 6);
 
 const stations = [
@@ -17,27 +23,27 @@ const stations = [
 ] as const;
 
 const paths = [
-  { href: '/roadmaps', title: 'Browse roadmaps', text: 'Pick a topic area and click any step to read a short explanation and good resources.' },
-  { href: '/get-started', title: 'Find your path', text: 'Answer three questions and get an ordered list of roadmaps to start with.' },
-  { href: '/best-practices', title: 'Learn best practices', text: 'Short guides on habits that make code easier to run, read and change.' },
-  { href: '/questions', title: 'Test yourself', text: 'Ten questions per roadmap, with an explanation for every answer.' },
+  { href: '/roadmaps', title: t(locale, 'home.path1.title'), text: t(locale, 'home.path1.text') },
+  { href: '/get-started', title: t(locale, 'home.path2.title'), text: t(locale, 'home.path2.text') },
+  { href: '/best-practices', title: t(locale, 'home.path3.title'), text: t(locale, 'home.path3.text') },
+  { href: '/questions', title: t(locale, 'home.path4.title'), text: t(locale, 'home.path4.text') },
 ];
 ---
 
-<BaseLayout title="Roadmap Hub">
+<BaseLayout title="Roadmap Hub" locale={locale}>
   <section class="hero container">
     <div class="hero-text">
-      <h1>Know what to learn next.</h1>
-      <p class="lead">Step-by-step roadmaps for frontend, backend, DevOps, AI and more. Click a step, read the short explanation, follow the best links, and mark what you've finished.</p>
+      <h1>{t(locale, 'home.title')}</h1>
+      <p class="lead">{t(locale, 'home.lead')}</p>
       <p class="actions">
-        <a class="btn btn--primary" href="/roadmaps">Browse roadmaps</a>
-        <a class="btn" href="/get-started">Find your path</a>
+        <a class="btn btn--primary" href={localePath(locale, '/roadmaps')}>{t(locale, 'home.browse')}</a>
+        <a class="btn" href={localePath(locale, '/get-started')}>{t(locale, 'home.findPath')}</a>
       </p>
     </div>
-    <svg class="route" viewBox="0 0 590 340" role="img" aria-label="A route through six roadmaps: Frontend, JavaScript, React, Backend, DevOps, Cloud">
+    <svg class="route" viewBox="0 0 590 340" role="img" aria-label={t(locale, 'home.routeLabel')}>
       <path class="route-line" pathLength="1" d="M60 60 H260 Q320 60 320 120 V210 Q320 280 390 280 H530" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
       {stations.map((s) => (
-        <a href={`/roadmaps/${s.slug}`} class="station">
+        <a href={localePath(locale, `/roadmaps/${s.slug}`)} class="station">
           <circle cx={s.x} cy={s.y} r="11" />
           <text
             x={s.side === 'right' ? s.x + 22 : s.x}
@@ -50,25 +56,25 @@ const paths = [
   </section>
 
   <section class="section container">
-    <h2>Popular roadmaps</h2>
+    <h2>{t(locale, 'home.popular')}</h2>
     {featured.length > 0 ? (
       <ul class="roadmap-list">
         {featured.map((r) => (
-          <li><RoadmapCard slug={r.id} title={r.data.title} description={r.data.description} topicCount={topicCount(r.data)} category={r.data.category} /></li>
+          <li><RoadmapCard slug={r.id} title={r.data.title} description={r.data.description} topicCount={topicCount(r.data)} category={r.data.category} locale={locale} /></li>
         ))}
       </ul>
     ) : (
-      <p class="muted">Roadmaps are on their way. Check back soon.</p>
+      <p class="muted">{t(locale, 'home.soon')}</p>
     )}
-    <p><a href="/roadmaps">See all roadmaps</a></p>
+    <p><a href={localePath(locale, '/roadmaps')}>{t(locale, 'home.seeAll')}</a></p>
   </section>
 
   <section class="section container">
-    <h2>Everything you need to keep moving</h2>
+    <h2>{t(locale, 'home.everything')}</h2>
     <dl class="paths">
       {paths.map((p) => (
         <div>
-          <dt><a href={p.href}>{p.title}</a></dt>
+          <dt><a href={localePath(locale, p.href)}>{p.title}</a></dt>
           <dd>{p.text}</dd>
         </div>
       ))}
@@ -76,9 +82,9 @@ const paths = [
   </section>
 
   <section class="section container contribute">
-    <h2>Built by the community</h2>
-    <p>Each topic is one Markdown file. Fix a link, sharpen an explanation or add a missing step with a small pull request.</p>
-    <p><a class="btn" href="/contributing">Add a topic</a></p>
+    <h2>{t(locale, 'home.community')}</h2>
+    <p>{t(locale, 'home.communityText')}</p>
+    <p><a class="btn" href={localePath(locale, '/contributing')}>{t(locale, 'home.addTopic')}</a></p>
   </section>
 </BaseLayout>
 

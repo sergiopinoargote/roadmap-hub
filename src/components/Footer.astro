@@ -1,9 +1,16 @@
 ---
+import { localePath, type Locale } from '../lib/i18n';
+import { t } from '../lib/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <p>Roadmap Hub is open to contributions. Every topic is a Markdown file.</p>
-    <p><a href="/contributing">How to add a topic</a></p>
+    <p>{t(locale, 'footer.line')}</p>
+    <p><a href={localePath(locale, '/contributing')}>{t(locale, 'footer.link')}</a></p>
   </div>
 </footer>

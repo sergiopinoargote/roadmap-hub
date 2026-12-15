@@ -1,5 +1,7 @@
 ---
 import type { Category } from '../lib/categories';
+import { localePath, type Locale } from '../lib/i18n';
+import { t } from '../lib/ui';
 
 interface Props {
   slug: string;
@@ -7,13 +9,14 @@ interface Props {
   description: string;
   topicCount: number;
   category: Category;
+  locale: Locale;
 }
-const { slug, title, description, topicCount, category } = Astro.props;
+const { slug, title, description, topicCount, category, locale } = Astro.props;
 ---
 
-<a class="roadmap-item" href={`/roadmaps/${slug}`} data-category={category}>
+<a class="roadmap-item" href={localePath(locale, `/roadmaps/${slug}`)} data-category={category}>
   <span class="dot" aria-hidden="true"></span>
   <h3>{title}</h3>
   <p>{description}</p>
-  <span class="count">{topicCount} topics</span>
+  <span class="count">{t(locale, 'card.topics', { n: topicCount })}</span>
 </a>

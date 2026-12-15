@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPractices } from '../../../lib/content';
+import { localePath } from '../../../lib/i18n';
+import { localeStaticPaths } from '../../../lib/paths';
+import { t } from '../../../lib/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const areas = await getPractices(locale);
+---
+
+<BaseLayout title={t(locale, 'practices.title')} description={t(locale, 'practices.meta')} locale={locale}>
+  <section class="section container">
+    <h1>{t(locale, 'practices.title')}</h1>
+    <p class="muted">{t(locale, 'practices.intro')}</p>
+    <ul class="roadmap-list">
+      {areas.map((a) => (
+        <li>
+          <a class="roadmap-item" href={localePath(locale, `/best-practices/${a.id}`)}>
+            <span class="dot" aria-hidden="true" />
+            <h3>{a.data.title}</h3>
+            <p>{a.data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

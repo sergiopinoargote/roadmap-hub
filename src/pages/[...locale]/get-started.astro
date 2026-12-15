@@ -1,49 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { safeJson } from '../lib/json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getRoadmaps } from '../../lib/content';
+import { safeJson } from '../../lib/json';
+import { localeStaticPaths } from '../../lib/paths';
+import { t, type UiKey } from '../../lib/ui';
 
-const roadmaps = await getCollection('roadmaps');
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const roadmaps = await getRoadmaps(locale);
 const data = roadmaps.map((r) => ({ slug: r.id, title: r.data.title, description: r.data.description }));
 
 const steps = [
-  {
-    name: 'goal',
-    question: 'What do you want to do?',
-    options: [
-      ['web', 'Build websites and web apps'],
-      ['data-ai', 'Work with data and AI'],
-      ['infra', 'Deploy and run software'],
-      ['mobile', 'Build mobile apps'],
-      ['security', 'Keep systems secure'],
-    ],
-  },
-  {
-    name: 'level',
-    question: 'How much have you coded?',
-    options: [
-      ['new', 'Little or none'],
-      ['some', 'I have built a few small things'],
-      ['experienced', 'I work as a developer'],
-    ],
-  },
-  {
-    name: 'interest',
-    question: 'What do you enjoy most?',
-    options: [
-      ['ui', 'Visual and interactive things'],
-      ['apis', 'Logic, servers and APIs'],
-      ['automation', 'Automating and tooling'],
-      ['data', 'Working with data'],
-    ],
-  },
-] as const;
+  { name: 'goal', values: ['web', 'data-ai', 'infra', 'mobile', 'security'] },
+  { name: 'level', values: ['new', 'some', 'experienced'] },
+  { name: 'interest', values: ['ui', 'apis', 'automation', 'data'] },
+].map((step) => ({
+  name: step.name,
+  question: t(locale, `start.${step.name}.q` as UiKey),
+  options: step.values.map((v) => [v, t(locale, `start.${step.name}.${v}` as UiKey)] as const),
+}));
 ---
 
-<BaseLayout title="Get started" description="Answer three questions and get a recommended order of roadmaps.">
+<BaseLayout title={t(locale, 'start.title')} description={t(locale, 'start.meta')} locale={locale}>
   <section class="section container wizard">
-    <h1>Find your path</h1>
-    <p class="muted">Three quick questions. You'll get up to four roadmaps in a sensible order.</p>
+    <h1>{t(locale, 'start.heading')}</h1>
+    <p class="muted">{t(locale, 'start.intro')}</p>
 
     <form id="wizard" novalidate>
       {
@@ -59,21 +41,21 @@ const steps = [
           </fieldset>
         ))
       }
-      <p class="step-count muted" id="wizard-count" aria-live="polite">Question 1 of 3</p>
+      <p class="step-count muted" id="wizard-count" aria-live="polite">{t(locale, 'start.count', { n: 1, total: steps.length })}</p>
       <div class="actions">
-        <button type="button" class="btn" id="wizard-back" hidden>Back</button>
-        <button type="button" class="btn btn--primary" id="wizard-next" disabled>Next</button>
+        <button type="button" class="btn" id="wizard-back" hidden>{t(locale, 'start.back')}</button>
+        <button type="button" class="btn btn--primary" id="wizard-next" disabled>{t(locale, 'start.next')}</button>
       </div>
     </form>
 
     <div id="wizard-result" hidden>
-      <h2>Your path</h2>
+      <h2>{t(locale, 'start.result')}</h2>
       <ol id="wizard-list" class="result-list"></ol>
-      <button type="button" class="btn" id="wizard-restart">Start over</button>
+      <button type="button" class="btn" id="wizard-restart">{t(locale, 'start.restart')}</button>
     </div>
 
     <noscript>
-      <p>This quiz needs JavaScript. You can <a href="/roadmaps">browse all roadmaps</a> instead.</p>
+      <p>{t(locale, 'start.noscript')} <a href={locale === 'en' ? '/roadmaps' : `/${locale}/roadmaps`}>{t(locale, 'start.browseAll')}</a></p>
     </noscript>
 
     <script type="application/json" id="wizard-data" set:html={safeJson(data)} />
@@ -81,8 +63,11 @@ const steps = [
 </BaseLayout>
 
 <script>
-  import { recommendPaths, type WizardAnswers } from '../lib/recommend';
+  import { localePath, pageLocale } from '../../lib/i18n';
+  import { recommendPaths, type WizardAnswers } from '../../lib/recommend';
+  import { t } from '../../lib/ui';
 
+  const locale = pageLocale();
   const form = document.querySelector<HTMLFormElement>('#wizard');
   const result = document.querySelector<HTMLElement>('#wizard-result');
   const list = document.querySelector<HTMLOListElement>('#wizard-list');
@@ -102,9 +87,9 @@ const steps = [
 
     function show(focus = true): void {
       steps.forEach((s, i) => (s.hidden = i !== current));
-      count!.textContent = `Question ${current + 1} of ${steps.length}`;
+      count!.textContent = t(locale, 'start.count', { n: current + 1, total: steps.length });
       back!.hidden = current === 0;
-      next!.textContent = current === steps.length - 1 ? 'Show my path' : 'Next';
+      next!.textContent = current === steps.length - 1 ? t(locale, 'start.show') : t(locale, 'start.next');
       next!.disabled = chosen(current) === undefined;
       if (focus) steps[current]?.querySelector<HTMLInputElement>('input')?.focus();
     }
@@ -121,7 +106,7 @@ const steps = [
         if (!roadmap) continue;
         const li = document.createElement('li');
         const a = document.createElement('a');
-        a.href = `/roadmaps/${slug}`;
+        a.href = localePath(locale, `/roadmaps/${slug}`);
         a.textContent = roadmap.title;
         const p = document.createElement('p');
         p.className = 'muted';
@@ -131,7 +116,10 @@ const steps = [
       }
       if (list!.children.length === 0) {
         const li = document.createElement('li');
-        li.innerHTML = '<a href="/roadmaps">Browse all roadmaps</a>';
+        const a = document.createElement('a');
+        a.href = localePath(locale, '/roadmaps');
+        a.textContent = t(locale, 'start.browseAll');
+        li.append(a);
         list!.append(li);
       }
       form!.hidden = true;
