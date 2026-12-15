@@ -1,0 +1,111 @@
+{
+  "title": "Python",
+  "description": "Learn Python from the basics to testing, packaging and the libraries used in web and data work.",
+  "category": "foundations",
+  "order": 6,
+  "sections": [
+    {
+      "title": "Language basics",
+      "topics": [
+        {
+          "id": "syntax-variables",
+          "title": "Syntax and variables"
+        },
+        {
+          "id": "data-types",
+          "title": "Data types"
+        },
+        {
+          "id": "control-flow",
+          "title": "Control flow"
+        },
+        {
+          "id": "functions",
+          "title": "Functions"
+        },
+        {
+          "id": "data-structures",
+          "title": "Lists, dicts and sets"
+        },
+        {
+          "id": "comprehensions",
+          "title": "Comprehensions"
+        },
+        {
+          "id": "exceptions",
+          "title": "Exceptions"
+        }
+      ]
+    },
+    {
+      "title": "Organising code",
+      "topics": [
+        {
+          "id": "modules",
+          "title": "Modules and packages"
+        },
+        {
+          "id": "venv",
+          "title": "Virtual environments"
+        },
+        {
+          "id": "file-io",
+          "title": "Files and I/O"
+        },
+        {
+          "id": "oop",
+          "title": "Classes and objects"
+        },
+        {
+          "id": "generators",
+          "title": "Iterators and generators"
+        },
+        {
+          "id": "typing",
+          "title": "Type hints"
+        }
+      ]
+    },
+    {
+      "title": "Tools and ecosystem",
+      "topics": [
+        {
+          "id": "stdlib",
+          "title": "The standard library"
+        },
+        {
+          "id": "pip",
+          "title": "pip and packages"
+        },
+        {
+          "id": "testing",
+          "title": "Testing with pytest"
+        },
+        {
+          "id": "debugging",
+          "title": "Debugging"
+        },
+        {
+          "id": "asyncio",
+          "title": "Async with asyncio"
+        },
+        {
+          "id": "web-frameworks",
+          "title": "Web frameworks"
+        },
+        {
+          "id": "django",
+          "title": "Django"
+        },
+        {
+          "id": "data-libraries",
+          "title": "Data libraries"
+        },
+        {
+          "id": "packaging",
+          "title": "Packaging and publishing"
+        }
+      ]
+    }
+  ]
+}

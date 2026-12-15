@@ -1,0 +1,124 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What should you do first when asked to design a system?",
+      "options": [
+        "Pick a database",
+        "Draw the servers",
+        "Clarify the requirements and scale"
+      ],
+      "answer": 2,
+      "explanation": "Requirements and scale decide almost every later choice.",
+      "topicId": "requirements"
+    },
+    {
+      "id": "q2",
+      "prompt": "What is a common reason to start with a monolith?",
+      "options": [
+        "It is simpler to build and run",
+        "Microservices are not allowed",
+        "It always scales better"
+      ],
+      "answer": 0,
+      "explanation": "A monolith has fewer moving parts, so you can split it later when a real need appears.",
+      "topicId": "monolith-microservices"
+    },
+    {
+      "id": "q3",
+      "prompt": "What does a load balancer do?",
+      "options": [
+        "Stores user data",
+        "Spreads requests across servers and skips unhealthy ones",
+        "Compresses images"
+      ],
+      "answer": 1,
+      "explanation": "It prevents any one server from being overloaded and improves availability.",
+      "topicId": "load-balancing"
+    },
+    {
+      "id": "q4",
+      "prompt": "Which problem is the hardest part of caching?",
+      "options": [
+        "Writing the data",
+        "Naming the cache",
+        "Deciding when cached data is stale"
+      ],
+      "answer": 2,
+      "explanation": "Stale data causes bugs, so you need a clear expiry or invalidation plan.",
+      "topicId": "caching"
+    },
+    {
+      "id": "q5",
+      "prompt": "What is a CDN mainly used for?",
+      "options": [
+        "Serving static files from locations near users",
+        "Running databases",
+        "Sending email"
+      ],
+      "answer": 0,
+      "explanation": "CDNs cut latency by caching content close to the visitor.",
+      "topicId": "cdn"
+    },
+    {
+      "id": "q6",
+      "prompt": "What is sharding?",
+      "options": [
+        "Splitting data across several servers",
+        "Copying data to a backup",
+        "Compressing the database"
+      ],
+      "answer": 0,
+      "explanation": "Each shard holds part of the data, which lets storage and traffic grow beyond one machine.",
+      "topicId": "sharding"
+    },
+    {
+      "id": "q7",
+      "prompt": "During a network partition, what must a distributed system choose between?",
+      "options": [
+        "Speed and cost",
+        "Consistency and availability",
+        "Security and usability"
+      ],
+      "answer": 1,
+      "explanation": "The CAP theorem says you can't have both full consistency and availability while the network is split.",
+      "topicId": "cap-consistency"
+    },
+    {
+      "id": "q8",
+      "prompt": "Why make operations idempotent?",
+      "options": [
+        "So retries don't repeat the effect",
+        "So they run faster",
+        "So they use less memory"
+      ],
+      "answer": 0,
+      "explanation": "If a request is repeated after a timeout, an idempotent operation gives the same result.",
+      "topicId": "idempotency"
+    },
+    {
+      "id": "q9",
+      "prompt": "What does a circuit breaker do?",
+      "options": [
+        "Encrypts traffic",
+        "Stops calls to a failing service for a while",
+        "Adds more servers"
+      ],
+      "answer": 1,
+      "explanation": "It prevents a failing dependency from dragging everything else down.",
+      "topicId": "circuit-breakers"
+    },
+    {
+      "id": "q10",
+      "prompt": "How do you remove a single point of failure?",
+      "options": [
+        "Buy a bigger server",
+        "Run redundant copies in separate zones",
+        "Turn off monitoring"
+      ],
+      "answer": 1,
+      "explanation": "Redundancy means one failure doesn't take the whole system down.",
+      "topicId": "availability"
+    }
+  ]
+}

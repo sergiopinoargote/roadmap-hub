@@ -1,0 +1,121 @@
+{
+  "title": "AI and machine learning",
+  "description": "Understand how machine learning works and how to build with modern language models.",
+  "category": "data-ai",
+  "order": 8,
+  "sections": [
+    {
+      "title": "Foundations",
+      "topics": [
+        {
+          "id": "python-for-ai",
+          "title": "Python for AI"
+        },
+        {
+          "id": "math-basics",
+          "title": "Math foundations"
+        },
+        {
+          "id": "data-prep",
+          "title": "Working with data"
+        },
+        {
+          "id": "ml-basics",
+          "title": "Machine learning basics"
+        }
+      ]
+    },
+    {
+      "title": "Classic machine learning",
+      "topics": [
+        {
+          "id": "supervised",
+          "title": "Supervised learning"
+        },
+        {
+          "id": "evaluation",
+          "title": "Evaluating models"
+        },
+        {
+          "id": "overfitting",
+          "title": "Overfitting"
+        },
+        {
+          "id": "feature-engineering",
+          "title": "Feature engineering"
+        }
+      ]
+    },
+    {
+      "title": "Deep learning",
+      "topics": [
+        {
+          "id": "neural-networks",
+          "title": "Neural networks"
+        },
+        {
+          "id": "pytorch",
+          "title": "PyTorch"
+        },
+        {
+          "id": "transformers",
+          "title": "Transformers"
+        },
+        {
+          "id": "embeddings",
+          "title": "Embeddings"
+        }
+      ]
+    },
+    {
+      "title": "Building with language models",
+      "topics": [
+        {
+          "id": "llms",
+          "title": "Large language models"
+        },
+        {
+          "id": "llm-apis",
+          "title": "Using LLM APIs"
+        },
+        {
+          "id": "prompt-engineering",
+          "title": "Prompt engineering"
+        },
+        {
+          "id": "rag",
+          "title": "Retrieval-augmented generation"
+        },
+        {
+          "id": "vector-databases",
+          "title": "Vector databases"
+        },
+        {
+          "id": "fine-tuning",
+          "title": "Fine-tuning"
+        },
+        {
+          "id": "agents",
+          "title": "Agents and tools"
+        },
+        {
+          "id": "llm-evaluation",
+          "title": "Evaluating LLM apps"
+        }
+      ]
+    },
+    {
+      "title": "Responsible use",
+      "topics": [
+        {
+          "id": "safety",
+          "title": "Safety and responsible AI"
+        },
+        {
+          "id": "mlops",
+          "title": "MLOps"
+        }
+      ]
+    }
+  ]
+}

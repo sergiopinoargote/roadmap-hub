@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is the main idea of machine learning?",
+      "options": [
+        "Writing rules for every case by hand",
+        "Finding patterns in data to make predictions",
+        "Storing data in tables"
+      ],
+      "answer": 1,
+      "explanation": "Models learn patterns from examples instead of following explicit hand-written rules.",
+      "topicId": "ml-basics"
+    },
+    {
+      "id": "q2",
+      "prompt": "What does supervised learning use to train a model?",
+      "options": ["Labelled examples", "Random noise", "Only unlabeled text"],
+      "answer": 0,
+      "explanation": "Each training example includes the correct answer the model should learn to predict.",
+      "topicId": "supervised"
+    },
+    {
+      "id": "q3",
+      "prompt": "Why evaluate a model on data it hasn't seen?",
+      "options": [
+        "To make training faster",
+        "To check it works beyond the training data",
+        "To reduce file size"
+      ],
+      "answer": 1,
+      "explanation": "Performance on training data can be misleadingly good, so a held-out set shows real quality.",
+      "topicId": "evaluation"
+    },
+    {
+      "id": "q4",
+      "prompt": "What is overfitting?",
+      "options": [
+        "A model memorising training data and failing on new data",
+        "A model that trains too quickly",
+        "A model with too few parameters"
+      ],
+      "answer": 0,
+      "explanation": "Overfit models capture noise instead of general patterns.",
+      "topicId": "overfitting"
+    },
+    {
+      "id": "q5",
+      "prompt": "What do embeddings represent?",
+      "options": [
+        "Text or images as numbers where similar items are close",
+        "Encrypted passwords",
+        "Compressed video"
+      ],
+      "answer": 0,
+      "explanation": "Closeness in embedding space reflects similarity in meaning.",
+      "topicId": "embeddings"
+    },
+    {
+      "id": "q6",
+      "prompt": "What mechanism lets transformers relate parts of an input to each other?",
+      "options": ["Convolution", "Attention", "Sorting"],
+      "answer": 1,
+      "explanation": "Attention weighs how much each part of the input matters to every other part.",
+      "topicId": "transformers"
+    },
+    {
+      "id": "q7",
+      "prompt": "Which prompt change usually improves results the most?",
+      "options": [
+        "Making it as short as possible",
+        "Adding clear instructions and examples",
+        "Writing everything in capitals"
+      ],
+      "answer": 1,
+      "explanation": "Clear context, constraints and examples help the model understand the task.",
+      "topicId": "prompt-engineering"
+    },
+    {
+      "id": "q8",
+      "prompt": "What does retrieval-augmented generation do?",
+      "options": [
+        "Trains a new model from scratch",
+        "Fetches relevant documents and supplies them to the model",
+        "Deletes old data"
+      ],
+      "answer": 1,
+      "explanation": "RAG grounds answers in your own data without retraining the model.",
+      "topicId": "rag"
+    },
+    {
+      "id": "q9",
+      "prompt": "What should you try before fine-tuning a model?",
+      "options": [
+        "Prompting and retrieval",
+        "Buying more GPUs",
+        "Nothing, tune first"
+      ],
+      "answer": 0,
+      "explanation": "They are cheaper and often enough, so try them first.",
+      "topicId": "fine-tuning"
+    },
+    {
+      "id": "q10",
+      "prompt": "Why add human review for high-stakes AI decisions?",
+      "options": [
+        "Models can be wrong or biased",
+        "Models are always right",
+        "It makes responses shorter"
+      ],
+      "answer": 0,
+      "explanation": "People should check outputs when mistakes could cause real harm.",
+      "topicId": "safety"
+    }
+  ]
+}

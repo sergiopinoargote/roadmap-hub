@@ -10,7 +10,7 @@ export const categories = [
 ] as const;
 
 export const resourceSchema = z.object({
-  type: z.enum(['article', 'video', 'docs', 'course']),
+  type: z.enum(['article', 'video', 'docs', 'course', 'book']),
   title: z.string().min(1),
   url: z.url({ protocol: /^https$/ }),
 });

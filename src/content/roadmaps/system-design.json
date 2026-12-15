@@ -1,0 +1,116 @@
+{
+  "title": "System design",
+  "description": "Learn to design systems that stay fast, available and maintainable as they grow.",
+  "category": "foundations",
+  "order": 7,
+  "sections": [
+    {
+      "title": "Starting a design",
+      "topics": [
+        {
+          "id": "requirements",
+          "title": "Clarify requirements"
+        },
+        {
+          "id": "estimation",
+          "title": "Back-of-the-envelope estimates"
+        },
+        {
+          "id": "client-server",
+          "title": "Client-server architecture"
+        },
+        {
+          "id": "monolith-microservices",
+          "title": "Monolith or microservices"
+        }
+      ]
+    },
+    {
+      "title": "Scaling",
+      "topics": [
+        {
+          "id": "load-balancing",
+          "title": "Load balancing"
+        },
+        {
+          "id": "caching",
+          "title": "Caching"
+        },
+        {
+          "id": "cdn",
+          "title": "CDNs"
+        },
+        {
+          "id": "replication",
+          "title": "Replication"
+        },
+        {
+          "id": "sharding",
+          "title": "Sharding and partitioning"
+        },
+        {
+          "id": "horizontal-vertical",
+          "title": "Horizontal and vertical scaling"
+        }
+      ]
+    },
+    {
+      "title": "Data and communication",
+      "topics": [
+        {
+          "id": "choosing-databases",
+          "title": "Choosing a database"
+        },
+        {
+          "id": "cap-consistency",
+          "title": "CAP and consistency"
+        },
+        {
+          "id": "message-queues",
+          "title": "Queues and event streams"
+        },
+        {
+          "id": "api-design",
+          "title": "API design"
+        },
+        {
+          "id": "idempotency",
+          "title": "Idempotency and retries"
+        },
+        {
+          "id": "search",
+          "title": "Search systems"
+        }
+      ]
+    },
+    {
+      "title": "Reliability",
+      "topics": [
+        {
+          "id": "availability",
+          "title": "Availability and redundancy"
+        },
+        {
+          "id": "rate-limiting",
+          "title": "Rate limiting"
+        },
+        {
+          "id": "circuit-breakers",
+          "title": "Circuit breakers"
+        },
+        {
+          "id": "observability",
+          "title": "Observability"
+        },
+        {
+          "id": "security",
+          "title": "Security in design"
+        },
+        {
+          "id": "tradeoffs",
+          "title": "Explaining trade-offs"
+        }
+      ]
+    }
+  ]
+}

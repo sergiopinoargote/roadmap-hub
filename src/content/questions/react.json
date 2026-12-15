@@ -1,0 +1,120 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What does a React component return?",
+      "options": [
+        "A database query",
+        "A description of part of the interface",
+        "A CSS file"
+      ],
+      "answer": 1,
+      "explanation": "A component is a function that returns markup describing what should appear on screen.",
+      "topicId": "components"
+    },
+    {
+      "id": "q2",
+      "prompt": "How should a child component treat the props it receives?",
+      "options": [
+        "As read-only values",
+        "As variables to change freely",
+        "As global state"
+      ],
+      "answer": 0,
+      "explanation": "Props flow down from the parent. If something must change, it belongs in state.",
+      "topicId": "props"
+    },
+    {
+      "id": "q3",
+      "prompt": "Why does each item in a rendered list need a key?",
+      "options": [
+        "To style the item",
+        "To let React track items when the list changes",
+        "To make the list sortable"
+      ],
+      "answer": 1,
+      "explanation": "Stable keys let React match old and new items so it updates the right ones.",
+      "topicId": "lists-keys"
+    },
+    {
+      "id": "q4",
+      "prompt": "What happens when you update state with its setter?",
+      "options": [
+        "The page reloads",
+        "The variable changes immediately and nothing else happens",
+        "React re-renders the component with the new value"
+      ],
+      "answer": 2,
+      "explanation": "State updates schedule a re-render so the screen reflects the new data.",
+      "topicId": "state"
+    },
+    {
+      "id": "q5",
+      "prompt": "Which is better for a value that can be calculated from existing state?",
+      "options": [
+        "Store it in another state variable",
+        "Calculate it while rendering",
+        "Store it in an effect"
+      ],
+      "answer": 1,
+      "explanation": "Derived values should be computed during render so they can't get out of sync.",
+      "topicId": "state-structure"
+    },
+    {
+      "id": "q6",
+      "prompt": "When is context most useful?",
+      "options": [
+        "Sharing data like a theme with many nested components",
+        "Making components render faster",
+        "Fetching data from a server"
+      ],
+      "answer": 0,
+      "explanation": "Context avoids passing the same prop through many layers.",
+      "topicId": "context"
+    },
+    {
+      "id": "q7",
+      "prompt": "What should an effect do when it starts a subscription?",
+      "options": [
+        "Nothing",
+        "Return a cleanup function that stops it",
+        "Reload the page"
+      ],
+      "answer": 1,
+      "explanation": "Cleanup prevents leaks and duplicated work when the component re-renders or unmounts.",
+      "topicId": "effects"
+    },
+    {
+      "id": "q8",
+      "prompt": "Where should you handle a button click that saves data?",
+      "options": [
+        "In an event handler",
+        "In an effect that watches the click",
+        "In the component body"
+      ],
+      "answer": 0,
+      "explanation": "User actions belong in event handlers. Effects are for syncing with outside systems.",
+      "topicId": "no-effect"
+    },
+    {
+      "id": "q9",
+      "prompt": "When should you reach for memo or useMemo?",
+      "options": [
+        "Always, on every component",
+        "After measuring a real slowdown",
+        "Never, they are banned"
+      ],
+      "answer": 1,
+      "explanation": "Optimising without measuring adds complexity and often changes nothing.",
+      "topicId": "performance"
+    },
+    {
+      "id": "q10",
+      "prompt": "What must the name of a custom hook start with?",
+      "options": ["get", "hook", "use"],
+      "answer": 2,
+      "explanation": "The use prefix lets React and linters check the rules of hooks.",
+      "topicId": "custom-hooks"
+    }
+  ]
+}

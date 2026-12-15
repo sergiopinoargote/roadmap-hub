@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which Python type stores unique items with no duplicates?",
+      "options": ["list", "set", "tuple"],
+      "answer": 1,
+      "explanation": "A set automatically removes duplicates and is fast for membership checks.",
+      "topicId": "data-structures"
+    },
+    {
+      "id": "q2",
+      "prompt": "Which of these is immutable?",
+      "options": ["list", "dict", "tuple"],
+      "answer": 2,
+      "explanation": "Tuples can't be changed after creation. Lists and dicts can.",
+      "topicId": "data-types"
+    },
+    {
+      "id": "q3",
+      "prompt": "What does range(3) produce?",
+      "options": ["1, 2, 3", "0, 1, 2", "0, 1, 2, 3"],
+      "answer": 1,
+      "explanation": "range starts at 0 by default and stops before the end value.",
+      "topicId": "control-flow"
+    },
+    {
+      "id": "q4",
+      "prompt": "What does a function return if it has no return statement?",
+      "options": ["0", "An empty string", "None"],
+      "answer": 2,
+      "explanation": "Without return a Python function returns None.",
+      "topicId": "functions"
+    },
+    {
+      "id": "q5",
+      "prompt": "Why catch specific exceptions instead of a bare except?",
+      "options": [
+        "Bare except is faster",
+        "A bare except hides unrelated bugs",
+        "Specific exceptions use less memory"
+      ],
+      "answer": 1,
+      "explanation": "Catching everything can swallow mistakes like typos and keyboard interrupts.",
+      "topicId": "exceptions"
+    },
+    {
+      "id": "q6",
+      "prompt": "Why use a virtual environment?",
+      "options": [
+        "It keeps each project's packages separate",
+        "It makes Python run faster",
+        "It is required to run any script"
+      ],
+      "answer": 0,
+      "explanation": "Separate environments stop one project's dependencies from breaking another.",
+      "topicId": "venv"
+    },
+    {
+      "id": "q7",
+      "prompt": "Why open files inside a with block?",
+      "options": [
+        "The file closes automatically even if an error happens",
+        "The file loads faster",
+        "It is required for text files only"
+      ],
+      "answer": 0,
+      "explanation": "with guarantees cleanup, so files are not left open.",
+      "topicId": "file-io"
+    },
+    {
+      "id": "q8",
+      "prompt": "What does yield do in a function?",
+      "options": [
+        "Ends the program",
+        "Produces a value and pauses until the next one is requested",
+        "Imports a module"
+      ],
+      "answer": 1,
+      "explanation": "Generators produce values lazily, which saves memory with large data.",
+      "topicId": "generators"
+    },
+    {
+      "id": "q9",
+      "prompt": "What does pytest use to check results?",
+      "options": [
+        "Plain assert statements",
+        "Special XML files",
+        "Only print output"
+      ],
+      "answer": 0,
+      "explanation": "pytest rewrites asserts to give detailed failure messages.",
+      "topicId": "testing"
+    },
+    {
+      "id": "q10",
+      "prompt": "Which Python framework is designed for typed, async-friendly APIs?",
+      "options": ["FastAPI", "NumPy", "pytest"],
+      "answer": 0,
+      "explanation": "FastAPI uses type hints to validate input and generate documentation.",
+      "topicId": "web-frameworks"
+    }
+  ]
+}
