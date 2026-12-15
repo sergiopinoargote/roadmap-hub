@@ -1,0 +1,19 @@
+---
+import type { Category } from '../lib/categories';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  topicCount: number;
+  category: Category;
+}
+const { slug, title, description, topicCount, category } = Astro.props;
+---
+
+<a class="roadmap-item" href={`/roadmaps/${slug}`} data-category={category}>
+  <span class="dot" aria-hidden="true"></span>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <span class="count">{topicCount} topics</span>
+</a>

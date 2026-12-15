@@ -1,3 +1,101 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RoadmapCard from '../components/RoadmapCard.astro';
+import { topicCount } from '../lib/categories';
+
+const roadmaps = (await getCollection('roadmaps')).sort((a, b) => a.data.order - b.data.order);
+const featured = roadmaps.slice(0, 6);
+
+const stations = [
+  { slug: 'frontend', label: 'Frontend', x: 60, y: 60, side: 'below' },
+  { slug: 'javascript', label: 'JavaScript', x: 190, y: 60, side: 'below' },
+  { slug: 'react', label: 'React', x: 320, y: 120, side: 'right' },
+  { slug: 'backend', label: 'Backend', x: 320, y: 210, side: 'right' },
+  { slug: 'devops', label: 'DevOps', x: 430, y: 280, side: 'above' },
+  { slug: 'cloud', label: 'Cloud', x: 530, y: 280, side: 'above' },
+] as const;
+
+const paths = [
+  { href: '/roadmaps', title: 'Browse roadmaps', text: 'Pick a topic area and click any step to read a short explanation and good resources.' },
+  { href: '/get-started', title: 'Find your path', text: 'Answer three questions and get an ordered list of roadmaps to start with.' },
+  { href: '/best-practices', title: 'Learn best practices', text: 'Short guides on habits that make code easier to run, read and change.' },
+  { href: '/questions', title: 'Test yourself', text: 'Ten questions per roadmap, with an explanation for every answer.' },
+];
 ---
-<h1>Roadmap Hub</h1>
+
+<BaseLayout title="Roadmap Hub">
+  <section class="hero container">
+    <div class="hero-text">
+      <h1>Know what to learn next.</h1>
+      <p class="lead">Step-by-step roadmaps for frontend, backend, DevOps, AI and more. Click a step, read the short explanation, follow the best links, and mark what you've finished.</p>
+      <p class="actions">
+        <a class="btn btn--primary" href="/roadmaps">Browse roadmaps</a>
+        <a class="btn" href="/get-started">Find your path</a>
+      </p>
+    </div>
+    <svg class="route" viewBox="0 0 590 340" role="img" aria-label="A route through six roadmaps: Frontend, JavaScript, React, Backend, DevOps, Cloud">
+      <path class="route-line" pathLength="1" d="M60 60 H260 Q320 60 320 120 V210 Q320 280 390 280 H530" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
+      {stations.map((s) => (
+        <a href={`/roadmaps/${s.slug}`} class="station">
+          <circle cx={s.x} cy={s.y} r="11" />
+          <text
+            x={s.side === 'right' ? s.x + 22 : s.x}
+            y={s.side === 'below' ? s.y + 36 : s.side === 'above' ? s.y - 22 : s.y + 5}
+            text-anchor={s.side === 'right' ? 'start' : 'middle'}
+          >{s.label}</text>
+        </a>
+      ))}
+    </svg>
+  </section>
+
+  <section class="section container">
+    <h2>Popular roadmaps</h2>
+    {featured.length > 0 ? (
+      <ul class="roadmap-list">
+        {featured.map((r) => (
+          <li><RoadmapCard slug={r.id} title={r.data.title} description={r.data.description} topicCount={topicCount(r.data)} category={r.data.category} /></li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted">Roadmaps are on their way. Check back soon.</p>
+    )}
+    <p><a href="/roadmaps">See all roadmaps</a></p>
+  </section>
+
+  <section class="section container">
+    <h2>Everything you need to keep moving</h2>
+    <dl class="paths">
+      {paths.map((p) => (
+        <div>
+          <dt><a href={p.href}>{p.title}</a></dt>
+          <dd>{p.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section container contribute">
+    <h2>Built by the community</h2>
+    <p>Each topic is one Markdown file. Fix a link, sharpen an explanation or add a missing step with a small pull request.</p>
+    <p><a class="btn" href="/contributing">Add a topic</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 5rem); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1fr 1.1fr; } }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 34rem; }
+  .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .route { width: 100%; height: auto; overflow: visible; }
+  .route-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 1.4s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .station circle { fill: var(--bg); stroke: var(--accent); stroke-width: 4; transition: r 0.15s; }
+  .station text { fill: var(--fg); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+  .station:hover circle, .station:focus-visible circle { r: 15; fill: var(--accent); }
+  .station:hover text { text-decoration: underline; }
+  .paths { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 0; }
+  .paths dt { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
+  .paths dd { margin: 0.25rem 0 0; color: var(--muted); }
+  .contribute { border-top: 1px solid var(--border); }
+</style>
