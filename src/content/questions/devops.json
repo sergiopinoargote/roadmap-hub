@@ -1,0 +1,120 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is the main goal of DevOps?",
+      "options": [
+        "To separate developers from operations",
+        "To deliver small changes quickly and reliably through shared ownership and automation",
+        "To replace testing with monitoring"
+      ],
+      "answer": 1,
+      "explanation": "DevOps connects building and running software so teams can release often with confidence.",
+      "topicId": "what-is-devops"
+    },
+    {
+      "id": "q2",
+      "prompt": "Which command shows the permissions of files in a directory?",
+      "options": ["ls -l", "cd -p", "rm -a"],
+      "answer": 0,
+      "explanation": "ls -l lists files with their owner, group and permission bits.",
+      "topicId": "linux-basics"
+    },
+    {
+      "id": "q3",
+      "prompt": "What does DNS do?",
+      "options": [
+        "Encrypts web traffic",
+        "Translates domain names into IP addresses",
+        "Balances server load"
+      ],
+      "answer": 1,
+      "explanation": "DNS lets people use names like example.com while computers connect using IP addresses.",
+      "topicId": "networking"
+    },
+    {
+      "id": "q4",
+      "prompt": "What does continuous integration do on every change?",
+      "options": [
+        "Builds and tests it automatically",
+        "Deletes old branches",
+        "Rewrites the commit history"
+      ],
+      "answer": 0,
+      "explanation": "CI catches broken changes early by running the build and tests each time.",
+      "topicId": "ci-cd"
+    },
+    {
+      "id": "q5",
+      "prompt": "Why use containers?",
+      "options": [
+        "They make the code run faster than native",
+        "They package an app with its dependencies so it runs the same everywhere",
+        "They remove the need for an operating system"
+      ],
+      "answer": 1,
+      "explanation": "The same image runs on a laptop, a test server and production.",
+      "topicId": "docker"
+    },
+    {
+      "id": "q6",
+      "prompt": "What is a canary release?",
+      "options": [
+        "Sending a small share of traffic to the new version first",
+        "Deploying only on Fridays",
+        "Deleting the old version before the new one starts"
+      ],
+      "answer": 0,
+      "explanation": "A canary limits the damage if the new version has a problem.",
+      "topicId": "deployment-strategies"
+    },
+    {
+      "id": "q7",
+      "prompt": "What does Kubernetes mainly do?",
+      "options": [
+        "Compiles source code",
+        "Runs and scales containers across machines",
+        "Stores relational data"
+      ],
+      "answer": 1,
+      "explanation": "It schedules containers, restarts failed ones and balances traffic between them.",
+      "topicId": "kubernetes"
+    },
+    {
+      "id": "q8",
+      "prompt": "What is the main benefit of infrastructure as code?",
+      "options": [
+        "Servers become free",
+        "Infrastructure becomes reviewable and repeatable",
+        "Nobody needs to learn the cloud"
+      ],
+      "answer": 1,
+      "explanation": "Changes go through version control, so you can review them and recreate the environment.",
+      "topicId": "terraform"
+    },
+    {
+      "id": "q9",
+      "prompt": "Where should an API key be stored?",
+      "options": [
+        "In the Git repository",
+        "In a comment in the Dockerfile",
+        "In a secrets manager or protected environment variable"
+      ],
+      "answer": 2,
+      "explanation": "Anything committed to Git can leak. Secrets managers control access and allow rotation.",
+      "topicId": "secrets"
+    },
+    {
+      "id": "q10",
+      "prompt": "What is the first priority during an incident?",
+      "options": [
+        "Finding who caused it",
+        "Restoring service for users",
+        "Writing the final report"
+      ],
+      "answer": 1,
+      "explanation": "Restore service first, then investigate the cause and write a blameless review.",
+      "topicId": "incident-response"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What does 3 === \"3\" evaluate to?",
+      "options": ["true", "false", "It throws an error"],
+      "answer": 1,
+      "explanation": "Strict equality compares type and value, and a number is not a string.",
+      "topicId": "syntax-types"
+    },
+    {
+      "id": "q2",
+      "prompt": "Which keyword should you use for a variable that never gets reassigned?",
+      "options": ["var", "let", "const"],
+      "answer": 2,
+      "explanation": "const signals that the binding won't change, which makes code easier to read.",
+      "topicId": "variables-scope"
+    },
+    {
+      "id": "q3",
+      "prompt": "What is a closure?",
+      "options": [
+        "A function that remembers variables from where it was created",
+        "A function that cannot be called",
+        "A way to close the browser tab"
+      ],
+      "answer": 0,
+      "explanation": "Closures keep access to their outer scope even after that scope has finished running.",
+      "topicId": "closures"
+    },
+    {
+      "id": "q4",
+      "prompt": "What decides the value of this in a regular function?",
+      "options": [
+        "Where the function is written",
+        "How the function is called",
+        "The file name"
+      ],
+      "answer": 1,
+      "explanation": "The call site determines this. Arrow functions are different because they inherit it.",
+      "topicId": "this-keyword"
+    },
+    {
+      "id": "q5",
+      "prompt": "What do objects use to share behaviour through inheritance?",
+      "options": ["The prototype chain", "The DOM tree", "The call stack"],
+      "answer": 0,
+      "explanation": "If a property isn't found on an object, JavaScript looks along its prototype chain.",
+      "topicId": "objects"
+    },
+    {
+      "id": "q6",
+      "prompt": "Which method creates a new array by transforming each item?",
+      "options": ["forEach", "map", "splice"],
+      "answer": 1,
+      "explanation": "map returns a new array with the result of the function on each item. forEach returns nothing.",
+      "topicId": "arrays"
+    },
+    {
+      "id": "q7",
+      "prompt": "In what order do these run: setTimeout with 0 ms, then a resolved promise callback?",
+      "options": [
+        "The promise callback first, then the timeout",
+        "The timeout first, then the promise callback",
+        "They run at the same time"
+      ],
+      "answer": 0,
+      "explanation": "Promise callbacks are queued as microtasks, which run before the next timer task.",
+      "topicId": "event-loop"
+    },
+    {
+      "id": "q8",
+      "prompt": "How should you handle a rejected promise when using await?",
+      "options": [
+        "Ignore it",
+        "Reload the page",
+        "Wrap the await in try and catch"
+      ],
+      "answer": 2,
+      "explanation": "A rejected promise throws at the await, so try and catch handle it.",
+      "topicId": "async-await"
+    },
+    {
+      "id": "q9",
+      "prompt": "Does fetch reject its promise when the server returns 404?",
+      "options": [
+        "Yes, always",
+        "No, you must check response.ok",
+        "Only on Fridays"
+      ],
+      "answer": 1,
+      "explanation": "fetch only rejects on network failure. HTTP errors still resolve, so check response.ok.",
+      "topicId": "fetch"
+    },
+    {
+      "id": "q10",
+      "prompt": "Which keyword brings code from another module into this file?",
+      "options": ["require only", "include", "import"],
+      "answer": 2,
+      "explanation": "ES modules use import and export. require belongs to the older CommonJS system.",
+      "topicId": "modules"
+    }
+  ]
+}

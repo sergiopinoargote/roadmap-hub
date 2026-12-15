@@ -1,0 +1,133 @@
+{
+  "title": "Backend",
+  "description": "Build the servers, APIs and databases that power applications behind the scenes.",
+  "category": "web",
+  "order": 2,
+  "sections": [
+    {
+      "title": "Foundations",
+      "topics": [
+        {
+          "id": "http-basics",
+          "title": "HTTP basics"
+        },
+        {
+          "id": "status-codes",
+          "title": "Status codes"
+        },
+        {
+          "id": "pick-a-language",
+          "title": "Choose a language"
+        },
+        {
+          "id": "json",
+          "title": "JSON"
+        },
+        {
+          "id": "git",
+          "title": "Git and version control"
+        }
+      ]
+    },
+    {
+      "title": "APIs",
+      "topics": [
+        {
+          "id": "rest-apis",
+          "title": "REST APIs"
+        },
+        {
+          "id": "api-validation",
+          "title": "Input validation"
+        },
+        {
+          "id": "api-versioning",
+          "title": "API versioning"
+        },
+        {
+          "id": "rate-limiting",
+          "title": "Rate limiting"
+        }
+      ]
+    },
+    {
+      "title": "Authentication and security",
+      "topics": [
+        {
+          "id": "authentication",
+          "title": "Authentication"
+        },
+        {
+          "id": "authorization",
+          "title": "Authorization"
+        },
+        {
+          "id": "sessions-cookies",
+          "title": "Sessions and cookies"
+        },
+        {
+          "id": "password-storage",
+          "title": "Password storage"
+        }
+      ]
+    },
+    {
+      "title": "Data",
+      "topics": [
+        {
+          "id": "relational-databases",
+          "title": "Relational databases"
+        },
+        {
+          "id": "sql",
+          "title": "SQL"
+        },
+        {
+          "id": "nosql",
+          "title": "NoSQL databases"
+        },
+        {
+          "id": "orm",
+          "title": "ORMs and query builders"
+        },
+        {
+          "id": "migrations",
+          "title": "Schema migrations"
+        },
+        {
+          "id": "caching",
+          "title": "Caching"
+        }
+      ]
+    },
+    {
+      "title": "Running in production",
+      "topics": [
+        {
+          "id": "message-queues",
+          "title": "Message queues"
+        },
+        {
+          "id": "testing",
+          "title": "Testing"
+        },
+        {
+          "id": "containers",
+          "title": "Docker and containers"
+        },
+        {
+          "id": "ci-cd",
+          "title": "CI/CD"
+        },
+        {
+          "id": "observability",
+          "title": "Logging and monitoring"
+        },
+        {
+          "id": "scalability",
+          "title": "Scalability"
+        }
+      ]
+    }
+  ]
+}

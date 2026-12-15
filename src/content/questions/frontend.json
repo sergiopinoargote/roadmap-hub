@@ -15,18 +15,98 @@
     {
       "id": "q2",
       "prompt": "Which element is the best choice for the main heading of a page?",
-      "options": ["<div class=\"big\">", "<h1>", "<b>"],
+      "options": ["A div with a big class", "An h1 element", "A bold element"],
       "answer": 1,
-      "explanation": "<h1> tells browsers, search engines and screen readers that this is the main heading. A styled div says nothing about meaning.",
-      "topicId": "html"
+      "explanation": "An h1 tells browsers, search engines and screen readers that this is the main heading. A styled div says nothing about meaning.",
+      "topicId": "semantic-html"
     },
     {
       "id": "q3",
-      "prompt": "Which CSS feature is designed for laying out items in rows and columns at the same time?",
-      "options": ["Grid", "Float", "Position: fixed"],
+      "prompt": "Why should a form input have a label?",
+      "options": [
+        "It makes the page load faster",
+        "It is required for the page to render",
+        "It tells users and assistive technology what the field is for"
+      ],
+      "answer": 2,
+      "explanation": "Labels name the field for screen readers and make the click target bigger. A placeholder is not a replacement because it disappears as you type.",
+      "topicId": "forms"
+    },
+    {
+      "id": "q4",
+      "prompt": "In the CSS box model, which layers surround an element's content, from inside to outside?",
+      "options": [
+        "Padding, border, margin",
+        "Margin, border, padding",
+        "Border, padding, margin"
+      ],
       "answer": 0,
+      "explanation": "Padding sits directly around the content, then the border, then the margin that separates the element from its neighbours.",
+      "topicId": "box-model"
+    },
+    {
+      "id": "q5",
+      "prompt": "Which CSS feature is designed for laying out items in rows and columns at the same time?",
+      "options": ["Float", "Grid", "Position fixed"],
+      "answer": 1,
       "explanation": "CSS Grid is a two-dimensional layout system. Flexbox handles one direction at a time.",
-      "topicId": "css"
+      "topicId": "grid"
+    },
+    {
+      "id": "q6",
+      "prompt": "You need a row of buttons evenly spaced and vertically centred. What fits best?",
+      "options": ["Flexbox", "Tables", "Absolute positioning"],
+      "answer": 0,
+      "explanation": "Flexbox aligns and spaces items along one axis with properties like justify-content and align-items.",
+      "topicId": "flexbox"
+    },
+    {
+      "id": "q7",
+      "prompt": "What does a media query let you do?",
+      "options": [
+        "Compress images automatically",
+        "Apply styles only when conditions like screen width are met",
+        "Load JavaScript faster"
+      ],
+      "answer": 1,
+      "explanation": "Media queries let one stylesheet adapt, for example by changing the layout below a certain width.",
+      "topicId": "responsive-design"
+    },
+    {
+      "id": "q8",
+      "prompt": "What does await do inside an async function?",
+      "options": [
+        "Pauses that function until a promise settles without blocking the page",
+        "Stops all JavaScript on the page",
+        "Runs the code in a new thread"
+      ],
+      "answer": 0,
+      "explanation": "Await waits for the promise inside that function while the rest of the page keeps running.",
+      "topicId": "async-javascript"
+    },
+    {
+      "id": "q9",
+      "prompt": "Which change most improves keyboard accessibility?",
+      "options": [
+        "Removing the focus outline",
+        "Using native buttons and links for interactive elements",
+        "Adding more animations"
+      ],
+      "answer": 1,
+      "explanation": "Native buttons and links are focusable and respond to Enter or Space with no extra code. Removing the outline hides where focus is.",
+      "topicId": "accessibility"
+    },
+    {
+      "id": "q10",
+      "prompt": "What is cross-site scripting?",
+      "options": [
+        "A way to compress scripts",
+        "An attack that runs an attacker's script in another site's page",
+        "A CSS technique for layouts"
+      ],
+      "answer": 1,
+      "explanation": "If untrusted input is inserted into a page as HTML, the browser runs any script in it. Escape output and avoid innerHTML with untrusted data.",
+      "topicId": "web-security"
     }
   ]
 }

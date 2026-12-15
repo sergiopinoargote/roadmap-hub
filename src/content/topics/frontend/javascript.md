@@ -1,9 +1,12 @@
 ---
-title: JavaScript
+title: 'JavaScript'
 resources:
   - type: docs
-    title: JavaScript first steps (MDN)
-    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/First_steps
+    title: 'JavaScript guide (MDN)'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+  - type: course
+    title: 'The Modern JavaScript Tutorial'
+    url: https://javascript.info/
 ---
 
-JavaScript is the language that makes pages react to people. Learn variables, functions, arrays, objects and how to handle events before reaching for frameworks.
+JavaScript is the language that makes pages react to people. Learn variables, functions, arrays, objects and control flow before reaching for any framework.

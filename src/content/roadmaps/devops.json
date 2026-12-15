@@ -1,0 +1,112 @@
+{
+  "title": "DevOps",
+  "description": "Ship software reliably by automating builds, infrastructure, deployments and monitoring.",
+  "category": "infrastructure",
+  "order": 3,
+  "sections": [
+    {
+      "title": "Foundations",
+      "topics": [
+        {
+          "id": "what-is-devops",
+          "title": "What is DevOps"
+        },
+        {
+          "id": "linux-basics",
+          "title": "Linux basics"
+        },
+        {
+          "id": "shell-scripting",
+          "title": "Shell scripting"
+        },
+        {
+          "id": "networking",
+          "title": "Networking basics"
+        },
+        {
+          "id": "git",
+          "title": "Git"
+        }
+      ]
+    },
+    {
+      "title": "Build and deliver",
+      "topics": [
+        {
+          "id": "ci-cd",
+          "title": "CI/CD pipelines"
+        },
+        {
+          "id": "docker",
+          "title": "Containers and Docker"
+        },
+        {
+          "id": "registries",
+          "title": "Container registries"
+        },
+        {
+          "id": "deployment-strategies",
+          "title": "Deployment strategies"
+        }
+      ]
+    },
+    {
+      "title": "Infrastructure",
+      "topics": [
+        {
+          "id": "kubernetes",
+          "title": "Kubernetes"
+        },
+        {
+          "id": "terraform",
+          "title": "Infrastructure as code"
+        },
+        {
+          "id": "config-management",
+          "title": "Configuration management"
+        },
+        {
+          "id": "cloud-providers",
+          "title": "Cloud providers"
+        },
+        {
+          "id": "gitops",
+          "title": "GitOps"
+        }
+      ]
+    },
+    {
+      "title": "Operate",
+      "topics": [
+        {
+          "id": "monitoring",
+          "title": "Monitoring and metrics"
+        },
+        {
+          "id": "logging",
+          "title": "Logging"
+        },
+        {
+          "id": "alerting",
+          "title": "Alerting and on-call"
+        },
+        {
+          "id": "secrets",
+          "title": "Secrets management"
+        },
+        {
+          "id": "security-scanning",
+          "title": "Security scanning"
+        },
+        {
+          "id": "incident-response",
+          "title": "Incident response"
+        },
+        {
+          "id": "sre-practices",
+          "title": "SRE practices"
+        }
+      ]
+    }
+  ]
+}

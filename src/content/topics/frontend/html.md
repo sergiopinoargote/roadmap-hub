@@ -1,9 +1,12 @@
 ---
-title: HTML
+title: 'HTML'
 resources:
   - type: docs
-    title: HTML basics (MDN)
-    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+    title: 'HTML reference (MDN)'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML
+  - type: course
+    title: 'Learn HTML'
+    url: https://web.dev/learn/html
 ---
 
-HTML describes the structure and meaning of a page with elements such as headings, lists, links and forms. Choosing the right element gives you accessibility and search-friendliness for free.
+HTML describes the structure and meaning of a page with elements such as headings, lists, links and images. Start by learning the common elements and how they nest.

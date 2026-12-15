@@ -7,16 +7,130 @@
     {
       "title": "Web basics",
       "topics": [
-        { "id": "how-the-web-works", "title": "How the web works" },
-        { "id": "html", "title": "HTML" },
-        { "id": "css", "title": "CSS" }
+        {
+          "id": "how-the-web-works",
+          "title": "How the web works"
+        },
+        {
+          "id": "html",
+          "title": "HTML"
+        },
+        {
+          "id": "semantic-html",
+          "title": "Semantic HTML"
+        },
+        {
+          "id": "forms",
+          "title": "Forms"
+        },
+        {
+          "id": "css",
+          "title": "CSS"
+        }
       ]
     },
     {
-      "title": "Interactivity",
+      "title": "Layout and design",
       "topics": [
-        { "id": "javascript", "title": "JavaScript" },
-        { "id": "dom", "title": "The DOM" }
+        {
+          "id": "box-model",
+          "title": "The box model"
+        },
+        {
+          "id": "flexbox",
+          "title": "Flexbox"
+        },
+        {
+          "id": "grid",
+          "title": "CSS Grid"
+        },
+        {
+          "id": "responsive-design",
+          "title": "Responsive design"
+        }
+      ]
+    },
+    {
+      "title": "JavaScript in the browser",
+      "topics": [
+        {
+          "id": "javascript",
+          "title": "JavaScript"
+        },
+        {
+          "id": "dom",
+          "title": "The DOM"
+        },
+        {
+          "id": "events",
+          "title": "Events"
+        },
+        {
+          "id": "fetch-api",
+          "title": "Fetch and APIs"
+        },
+        {
+          "id": "async-javascript",
+          "title": "Async JavaScript"
+        },
+        {
+          "id": "modules",
+          "title": "ES modules"
+        },
+        {
+          "id": "typescript",
+          "title": "TypeScript"
+        }
+      ]
+    },
+    {
+      "title": "Tools and frameworks",
+      "topics": [
+        {
+          "id": "git",
+          "title": "Git and version control"
+        },
+        {
+          "id": "package-managers",
+          "title": "Package managers"
+        },
+        {
+          "id": "build-tools",
+          "title": "Build tools"
+        },
+        {
+          "id": "react",
+          "title": "A UI framework"
+        }
+      ]
+    },
+    {
+      "title": "Quality",
+      "topics": [
+        {
+          "id": "accessibility",
+          "title": "Accessibility"
+        },
+        {
+          "id": "performance",
+          "title": "Web performance"
+        },
+        {
+          "id": "devtools",
+          "title": "Browser DevTools"
+        },
+        {
+          "id": "testing",
+          "title": "Testing"
+        },
+        {
+          "id": "web-security",
+          "title": "Web security"
+        },
+        {
+          "id": "seo",
+          "title": "SEO basics"
+        }
       ]
     }
   ]

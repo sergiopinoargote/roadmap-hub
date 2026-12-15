@@ -1,0 +1,116 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which status code means the requested resource does not exist?",
+      "options": ["403", "404", "500"],
+      "answer": 1,
+      "explanation": "404 means not found. 403 means the caller is known but not allowed, and 500 means the server itself failed.",
+      "topicId": "status-codes"
+    },
+    {
+      "id": "q2",
+      "prompt": "Which URL best follows REST conventions for reading order 42?",
+      "options": [
+        "GET /getOrder?id=42",
+        "POST /orders/read/42",
+        "GET /orders/42"
+      ],
+      "answer": 2,
+      "explanation": "REST uses nouns for resources and lets the HTTP method describe the action.",
+      "topicId": "rest-apis"
+    },
+    {
+      "id": "q3",
+      "prompt": "Why must a server validate input even if the browser already did?",
+      "options": [
+        "Clients can send any request without using your page",
+        "Browsers never validate anything",
+        "Validation makes responses smaller"
+      ],
+      "answer": 0,
+      "explanation": "Anyone can send requests directly to your API, so only server-side checks protect you.",
+      "topicId": "api-validation"
+    },
+    {
+      "id": "q4",
+      "prompt": "What is the difference between authentication and authorization?",
+      "options": [
+        "They mean the same thing",
+        "Authentication proves who you are, authorization decides what you may do",
+        "Authorization happens only in the browser"
+      ],
+      "answer": 1,
+      "explanation": "First the server identifies the caller, then it checks permissions for each action.",
+      "topicId": "authentication"
+    },
+    {
+      "id": "q5",
+      "prompt": "Which cookie flag stops JavaScript from reading the cookie?",
+      "options": ["Secure", "SameSite", "HttpOnly"],
+      "answer": 2,
+      "explanation": "HttpOnly hides the cookie from scripts, which limits the damage of cross-site scripting.",
+      "topicId": "sessions-cookies"
+    },
+    {
+      "id": "q6",
+      "prompt": "How should passwords be stored?",
+      "options": [
+        "As salted hashes made with a slow algorithm like Argon2 or bcrypt",
+        "Encrypted with a key kept in the code",
+        "In plain text in a protected table"
+      ],
+      "answer": 0,
+      "explanation": "Hashes can't be reversed, and a slow algorithm makes guessing expensive.",
+      "topicId": "password-storage"
+    },
+    {
+      "id": "q7",
+      "prompt": "Which technique prevents SQL injection?",
+      "options": [
+        "Parameterised queries",
+        "Longer column names",
+        "Lowercasing all input"
+      ],
+      "answer": 0,
+      "explanation": "Parameters keep data separate from the SQL text, so input can't change the query.",
+      "topicId": "sql"
+    },
+    {
+      "id": "q8",
+      "prompt": "What is the main difficulty of caching?",
+      "options": [
+        "Storing data is impossible",
+        "Knowing when cached data is out of date",
+        "Caches are always slower"
+      ],
+      "answer": 1,
+      "explanation": "A cache is only useful if you invalidate or expire stale entries correctly.",
+      "topicId": "caching"
+    },
+    {
+      "id": "q9",
+      "prompt": "When is a message queue most useful?",
+      "options": [
+        "To make small pages load slower",
+        "To style emails",
+        "To move slow work out of the request so users don't wait"
+      ],
+      "answer": 2,
+      "explanation": "Queues let a request return quickly while a worker finishes the job in the background.",
+      "topicId": "message-queues"
+    },
+    {
+      "id": "q10",
+      "prompt": "Which is the best thing to alert on?",
+      "options": [
+        "Symptoms users feel, like error rate or latency",
+        "Every log line",
+        "CPU use on one server only"
+      ],
+      "answer": 0,
+      "explanation": "Alerts on user-visible symptoms are actionable and avoid noise.",
+      "topicId": "observability"
+    }
+  ]
+}
