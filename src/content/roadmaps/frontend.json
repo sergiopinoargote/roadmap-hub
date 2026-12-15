@@ -1,0 +1,23 @@
+{
+  "title": "Frontend",
+  "description": "Build the part of the web people see and touch: pages, styles, interaction and performance.",
+  "category": "web",
+  "order": 1,
+  "sections": [
+    {
+      "title": "Web basics",
+      "topics": [
+        { "id": "how-the-web-works", "title": "How the web works" },
+        { "id": "html", "title": "HTML" },
+        { "id": "css", "title": "CSS" }
+      ]
+    },
+    {
+      "title": "Interactivity",
+      "topics": [
+        { "id": "javascript", "title": "JavaScript" },
+        { "id": "dom", "title": "The DOM" }
+      ]
+    }
+  ]
+}
