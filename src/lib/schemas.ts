@@ -1,0 +1,72 @@
+import { z } from 'astro/zod';
+
+export const categories = [
+  'web',
+  'infrastructure',
+  'data-ai',
+  'mobile',
+  'security',
+  'foundations',
+] as const;
+
+export const resourceSchema = z.object({
+  type: z.enum(['article', 'video', 'docs', 'course']),
+  title: z.string().min(1),
+  url: z.url({ protocol: /^https$/ }),
+});
+
+export const roadmapSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1),
+  category: z.enum(categories),
+  order: z.number().int(),
+  sections: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        topics: z
+          .array(
+            z.object({
+              id: z.string().regex(/^[a-z0-9-]+$/),
+              title: z.string().min(1),
+            }),
+          )
+          .min(1),
+      }),
+    )
+    .min(1),
+});
+
+export const topicSchema = z.object({
+  title: z.string().min(1),
+  resources: z.array(resourceSchema).min(1),
+});
+
+export const questionSchema = z
+  .object({
+    id: z.string().min(1),
+    prompt: z.string().min(1),
+    options: z.array(z.string().min(1)).min(2),
+    answer: z.number().int().min(0),
+    explanation: z.string().min(1),
+    topicId: z.string().optional(),
+  })
+  .refine((q) => q.answer < q.options.length, {
+    message: 'answer index is out of range',
+  });
+
+export const questionSetSchema = z.object({
+  questions: z.array(questionSchema).min(1),
+});
+
+export const practiceSchema = z.object({
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  order: z.number().int(),
+});
+
+export type Roadmap = z.infer<typeof roadmapSchema>;
+export type Topic = z.infer<typeof topicSchema>;
+export type Question = z.infer<typeof questionSchema>;
+export type QuestionSet = z.infer<typeof questionSetSchema>;
+export type Practice = z.infer<typeof practiceSchema>;
