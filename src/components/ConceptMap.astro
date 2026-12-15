@@ -1,0 +1,68 @@
+---
+import { layoutMap, type MapSection } from '../lib/conceptMap';
+import { localePath, type Locale } from '../lib/i18n';
+import { t } from '../lib/ui';
+
+interface Props {
+  slug: string;
+  title: string;
+  sections: MapSection[];
+  locale: Locale;
+}
+const { slug, title, sections, locale } = Astro.props;
+const map = layoutMap(title, sections);
+const bh = map.boxHeight;
+---
+
+<div class="cm" role="region" aria-label={t(locale, 'map.region', { title })} tabindex="0">
+  <svg viewBox={`0 0 ${map.width} ${map.height}`} width={map.width} height={map.height} role="group" aria-label={t(locale, 'map.region', { title })}>
+    <g class="cm-links">
+      {map.links.map((l) => <path d={l.d}></path>)}
+    </g>
+    <g class="cm-root">
+      <title>{map.root.title}</title>
+      <rect x={map.root.x} y={map.root.y - bh * 0.75} width={map.root.w} height={bh * 1.5} rx="10"></rect>
+      <text x={map.root.x + map.root.w / 2} y={map.root.y} text-anchor="middle" dominant-baseline="central">{map.root.label}</text>
+    </g>
+    {
+      map.branches.map((b) => (
+        <g class="cm-section">
+          <title>{b.title}</title>
+          <rect x={b.x} y={b.y - bh / 2} width={map.sectionW} height={bh} rx="8"></rect>
+          <text x={b.x + map.sectionW / 2} y={b.y} text-anchor="middle" dominant-baseline="central">{b.label}</text>
+        </g>
+      ))
+    }
+    {
+      map.branches.flatMap((b) =>
+        b.topics.map((tp) => (
+          <a class="cm-topic" data-topic={tp.id} href={localePath(locale, `/roadmaps/${slug}/${tp.id}`)}>
+            <title>{tp.title}</title>
+            <rect x={tp.x} y={tp.y - bh / 2} width={map.topicW} height={bh} rx="6"></rect>
+            <circle cx={tp.x + 14} cy={tp.y} r="5"></circle>
+            <text x={tp.x + 28} y={tp.y} dominant-baseline="central">{tp.label}</text>
+          </a>
+        )),
+      )
+    }
+  </svg>
+</div>
+<p class="muted cm-hint">{t(locale, 'map.hint')}</p>
+
+<style>
+  .cm { overflow-x: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); background: var(--surface); padding: 0.75rem; }
+  .cm svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--font-body); font-size: 13px; }
+  .cm-links path { fill: none; stroke: var(--line, var(--accent)); stroke-width: 1.6; opacity: 0.55; }
+  .cm-root rect { fill: var(--line, var(--accent)); }
+  .cm-root text { fill: var(--accent-fg); font-weight: 700; font-size: 14px; }
+  .cm-section rect { fill: color-mix(in srgb, var(--line, var(--accent)) 16%, var(--surface)); stroke: var(--line, var(--accent)); stroke-width: 1.6; }
+  .cm-section text { fill: var(--fg); font-weight: 600; }
+  .cm-topic rect { fill: var(--bg); stroke: var(--border); stroke-width: 1.2; }
+  .cm-topic circle { fill: var(--surface); stroke: var(--line, var(--accent)); stroke-width: 2.4; }
+  .cm-topic text { fill: var(--fg); }
+  .cm-topic:hover rect, .cm-topic:focus-visible rect { stroke: var(--accent); stroke-width: 2; }
+  .cm-topic:hover text { text-decoration: underline; }
+  .cm-topic.is-done circle { fill: var(--done); stroke: var(--done); }
+  .cm-topic.is-done text { fill: var(--muted); }
+  .cm-hint { margin-top: 0.5rem; font-size: 0.9rem; }
+</style>

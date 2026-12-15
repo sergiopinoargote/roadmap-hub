@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import type { ZodType } from 'astro/zod';
+import { figureShape } from '../src/lib/figure';
 import { isLocale, defaultLocale } from '../src/lib/i18n';
 import {
   practiceSchema,
@@ -123,7 +124,29 @@ function validateTranslations(content: string, errors: string[]): void {
             errors.push(`${label}: unknown topic "${id}" in roadmap "${slug}"`);
             continue;
           }
-          parseWith(topicTranslationSchema, frontMatter(path), label, errors);
+          const tr = parseWith(
+            topicTranslationSchema,
+            frontMatter(path),
+            label,
+            errors,
+          );
+          if (tr?.figure) {
+            const enTopic = parseWith(
+              topicSchema,
+              frontMatter(join(content, 'topics', slug, file)),
+              `topics/${slug}/${file}`,
+              [],
+            );
+            if (!enTopic?.figure) {
+              errors.push(
+                `${label}: figure, but the English topic has no figure`,
+              );
+            } else if (figureShape(enTopic.figure) !== figureShape(tr.figure)) {
+              errors.push(
+                `${label}: figure must have the same shape as the English one (${figureShape(enTopic.figure)})`,
+              );
+            }
+          }
           if (rawHtml.test(body(path))) {
             errors.push(
               `${label}: raw HTML (script, iframe, object, embed or style) is not allowed`,

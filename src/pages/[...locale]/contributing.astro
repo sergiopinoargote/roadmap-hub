@@ -26,6 +26,9 @@ const copy = {
     g1: "Write in your own words. Don't copy text from other sites.",
     g2: 'Prefer official documentation and free resources. Links must start with https. Types are article, video, docs, course or book.',
     g3: 'Keep explanations short. The links carry the depth.',
+    lessonH: 'Write a full lesson',
+    lesson: 'The text under the front matter is the lesson. Use headings, explain step by step, add code examples in fenced blocks and a short exercise. Add a summary (shown in the side panel) and an optional figure. The links become the “Reinforce” section.',
+    lessonFig: 'Figure types: flow (steps), layers (stacked levels) and compare (two columns). A translation must use the same type and the same number of items.',
     transH: 'Translate a topic',
     trans: 'Put the translated title and text in',
     transEnd: 'with the same file name. Only the title and the text are translated: links stay in the English file. Anything you leave out falls back to English.',
@@ -48,6 +51,9 @@ const copy = {
     g1: 'Escribe con tus propias palabras. No copies texto de otros sitios.',
     g2: 'Prefiere la documentación oficial y los recursos gratuitos. Los enlaces deben empezar por https. Los tipos son article, video, docs, course o book.',
     g3: 'Mantén las explicaciones cortas. Los enlaces aportan la profundidad.',
+    lessonH: 'Escribir una lección completa',
+    lesson: 'El texto bajo el front matter es la lección. Usa encabezados, explica paso a paso, añade ejemplos de código en bloques y un ejercicio corto. Añade un resumen (se ve en el panel lateral) y una figura opcional. Los enlaces pasan a la sección «Refuerza».',
+    lessonFig: 'Tipos de figura: flow (pasos), layers (niveles apilados) y compare (dos columnas). Una traducción debe usar el mismo tipo y el mismo número de elementos.',
     transH: 'Traducir un tema',
     trans: 'Pon el título y el texto traducidos en',
     transEnd: 'con el mismo nombre de archivo. Solo se traducen el título y el texto: los enlaces se quedan en el archivo en inglés. Lo que no traduzcas se muestra en inglés.',
@@ -70,6 +76,9 @@ const copy = {
     g1: 'Scrivi con parole tue. Non copiare testo da altri siti.',
     g2: 'Preferisci la documentazione ufficiale e le risorse gratuite. I link devono iniziare con https. I tipi sono article, video, docs, course o book.',
     g3: 'Mantieni le spiegazioni brevi. I link danno la profondità.',
+    lessonH: 'Scrivere una lezione completa',
+    lesson: 'Il testo sotto il front matter è la lezione. Usa titoli, spiega passo dopo passo, aggiungi esempi di codice in blocchi e un breve esercizio. Aggiungi un riassunto (mostrato nel pannello laterale) e una figura facoltativa. I link diventano la sezione «Rafforza».',
+    lessonFig: 'Tipi di figura: flow (passi), layers (livelli impilati) e compare (due colonne). Una traduzione deve usare lo stesso tipo e lo stesso numero di elementi.',
     transH: 'Traduci un argomento',
     trans: 'Metti il titolo e il testo tradotti in',
     transEnd: 'con lo stesso nome di file. Si traducono solo il titolo e il testo: i link restano nel file inglese. Ciò che non traduci appare in inglese.',
@@ -108,6 +117,27 @@ resources:
       <li>{copy.g2}</li>
       <li>{copy.g3}</li>
     </ul>
+
+    <h2>{copy.lessonH}</h2>
+    <p>{copy.lesson}</p>
+    <pre><code>---
+title: JSX
+summary: One or two sentences for the side panel.
+figure:
+  type: flow
+  caption: What happens before the screen updates.
+  items:
+    - label: You write JSX
+      note: Optional short note.
+    - label: React updates the page
+resources: [...]
+---
+
+## What it is
+...
+## Example
+```jsx ... ```</code></pre>
+    <p>{copy.lessonFig}</p>
 
     <h2>{copy.transH}</h2>
     <p>{copy.trans} <code>src/content/i18n/&lt;es|it&gt;/topics/&lt;roadmap&gt;/&lt;topic-id&gt;.md</code> {copy.transEnd}</p>

@@ -5,7 +5,8 @@ import {
   localizeQuestions,
   localizeRoadmap,
 } from './localize';
-import type { Practice, QuestionSet, Roadmap, Topic } from './schemas';
+import { localizeTopic } from './localize';
+import type { Figure, Practice, QuestionSet, Roadmap, Topic } from './schemas';
 
 export type RoadmapItem = { id: string; data: Roadmap };
 
@@ -35,6 +36,8 @@ export async function getRoadmap(
 export type TopicItem = {
   id: string;
   title: string;
+  summary?: string | undefined;
+  figure?: Figure | undefined;
   resources: Topic['resources'];
   Content: Awaited<ReturnType<typeof render>>['Content'];
 };
@@ -43,7 +46,9 @@ export async function getTopics(
   locale: Locale,
   slug: string,
 ): Promise<TopicItem[]> {
-  const base = await getCollection('topics', (t) => t.id.startsWith(`${slug}/`));
+  const base = await getCollection('topics', (t) =>
+    t.id.startsWith(`${slug}/`),
+  );
   return Promise.all(
     base.map(async (entry) => {
       const tr =
@@ -51,10 +56,13 @@ export async function getTopics(
           ? undefined
           : await getEntry('topicTr', `${locale}/topics/${entry.id}`);
       const { Content } = await render(tr ?? entry);
+      const data = localizeTopic(entry.data, tr?.data);
       return {
         id: entry.id.split('/').pop() ?? entry.id,
-        title: tr?.data.title ?? entry.data.title,
-        resources: entry.data.resources,
+        title: data.title,
+        summary: data.summary,
+        figure: data.figure,
+        resources: data.resources,
         Content,
       };
     }),

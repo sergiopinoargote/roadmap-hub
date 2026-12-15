@@ -2,6 +2,7 @@
 import type { Locale } from '../lib/i18n';
 import type { Roadmap } from '../lib/schemas';
 import type { TopicItem } from '../lib/content';
+import { localePath } from '../lib/i18n';
 import { t, type UiKey } from '../lib/ui';
 
 interface Props {
@@ -39,9 +40,10 @@ const total = sections.reduce((n, s) => n + s.topics.length, 0);
     ))}
   </ol>
 
-  {topics.map(({ id, title, resources, Content }) => (
+  {topics.map(({ id, title, summary, resources, Content }) => (
     <template id={`topic-${id}`} data-title={title}>
-      <div class="rv-body"><Content /></div>
+      <div class="rv-body">{summary ? <p>{summary}</p> : <Content />}</div>
+      <p><a class="btn" href={localePath(locale, `/roadmaps/${slug}/${id}`)}>{t(locale, 'topic.openLesson')}</a></p>
       <h3>{t(locale, 'roadmap.resources')}</h3>
       <ul class="rv-resources">
         {resources.map((r) => (

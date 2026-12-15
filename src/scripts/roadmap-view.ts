@@ -33,6 +33,9 @@ if (root && panel && backdrop && title && body && doneButton && closeButton) {
       const marker = node.querySelector<HTMLElement>('.rv-done-label');
       if (marker) marker.hidden = !isDone;
     }
+    for (const link of document.querySelectorAll<SVGElement>('.cm-topic')) {
+      link.classList.toggle('is-done', done.has(link.dataset['topic'] ?? ''));
+    }
     if (bar) bar.value = count;
     if (label)
       label.textContent = t(locale, 'roadmap.progress', {

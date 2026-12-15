@@ -1,0 +1,64 @@
+---
+import type { Figure } from '../lib/schemas';
+
+interface Props {
+  figure: Figure;
+}
+const { figure } = Astro.props;
+---
+
+<figure class={`fig fig-${figure.type}`}>
+  {
+    figure.type === 'compare' ? (
+      <div class="fig-cols">
+        {figure.columns.map((col) => (
+          <div class="fig-col">
+            <h3>{col.title}</h3>
+            <ul>{col.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <ol class="fig-steps">
+        {figure.items.map((item) => (
+          <li>
+            <strong>{item.label}</strong>
+            {item.note && <span>{item.note}</span>}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  <figcaption>{figure.caption}</figcaption>
+</figure>
+
+<style>
+  .fig { margin: 1.5rem 0; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); }
+  .fig figcaption { margin-top: 0.9rem; color: var(--muted); font-size: 0.92rem; }
+  .fig ol, .fig ul { list-style: none; margin: 0; padding: 0; }
+  .fig-steps li { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.7rem 0.9rem; border-radius: var(--radius); border: 2px solid var(--line, var(--accent)); background: var(--bg); }
+  .fig-steps strong { font-family: var(--font-display); }
+  .fig-steps span { color: var(--muted); font-size: 0.9rem; }
+
+  .fig-flow .fig-steps { display: grid; gap: 1.6rem; counter-reset: step; }
+  .fig-flow .fig-steps li { position: relative; }
+  .fig-flow .fig-steps li:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -1.5rem; transform: translateX(-50%); color: var(--line, var(--accent)); font-weight: 700; font-size: 1.2rem; }
+  @media (min-width: 46rem) {
+    .fig-flow .fig-steps { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.8rem; }
+    .fig-flow .fig-steps li:not(:last-child)::after { content: '→'; left: auto; right: -1.55rem; bottom: auto; top: 50%; transform: translateY(-50%); }
+  }
+
+  .fig-layers .fig-steps { display: grid; gap: 0.35rem; }
+  .fig-layers .fig-steps li { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; border-color: transparent; background: color-mix(in srgb, var(--line, var(--accent)) 14%, var(--bg)); }
+  .fig-layers .fig-steps li:nth-child(2) { background: color-mix(in srgb, var(--line, var(--accent)) 24%, var(--bg)); }
+  .fig-layers .fig-steps li:nth-child(3) { background: color-mix(in srgb, var(--line, var(--accent)) 34%, var(--bg)); }
+  .fig-layers .fig-steps li:nth-child(n + 4) { background: color-mix(in srgb, var(--line, var(--accent)) 44%, var(--bg)); }
+
+  .fig-cols { display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .fig-cols { grid-template-columns: 1fr 1fr; } }
+  .fig-col { padding: 0.8rem 1rem; border: 2px solid var(--line, var(--accent)); border-radius: var(--radius); background: var(--bg); }
+  .fig-col:nth-child(2) { border-style: dashed; }
+  .fig-col h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+  .fig-col li { padding: 0.2rem 0 0.2rem 1.1rem; position: relative; }
+  .fig-col li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--line, var(--accent)); }
+</style>

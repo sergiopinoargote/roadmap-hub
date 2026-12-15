@@ -1,12 +1,13 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import RoadmapView from '../../../components/RoadmapView.astro';
-import { categoryLabel, topicCount } from '../../../lib/categories';
-import { getRoadmaps, getTopics } from '../../../lib/content';
-import { localePath } from '../../../lib/i18n';
-import { localizedPaths } from '../../../lib/paths';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ConceptMap from '../../../../components/ConceptMap.astro';
+import RoadmapView from '../../../../components/RoadmapView.astro';
+import { categoryLabel, topicCount } from '../../../../lib/categories';
+import { getRoadmaps, getTopics } from '../../../../lib/content';
+import { localePath } from '../../../../lib/i18n';
+import { localizedPaths } from '../../../../lib/paths';
 import { getEntry } from 'astro:content';
-import { t } from '../../../lib/ui';
+import { t } from '../../../../lib/ui';
 
 export async function getStaticPaths() {
   const english = await getRoadmaps('en');
@@ -27,6 +28,9 @@ const hasQuestions = (await getEntry('questions', roadmap.id)) !== undefined;
     <p>{roadmap.data.description}</p>
     <p class="muted">{t(locale, 'roadmap.count', { n: topicCount(roadmap.data) })}</p>
     {hasQuestions && <p><a class="btn" href={localePath(locale, `/questions/${roadmap.id}`)}>{t(locale, 'roadmap.test')}</a></p>}
+    <h2>{t(locale, 'map.title')}</h2>
+    <ConceptMap slug={roadmap.id} title={roadmap.data.title} sections={roadmap.data.sections} locale={locale} />
+    <h2 class="list-title">{t(locale, 'list.title')}</h2>
     <RoadmapView slug={roadmap.id} sections={roadmap.data.sections} topics={topics} locale={locale} />
   </section>
 </BaseLayout>

@@ -69,6 +69,12 @@ The site is available in English (`/`), Spanish (`/es/`) and Italian (`/it/`). T
 - A missing translation falls back to English. `pnpm validate` checks that translated ids, topic names and option counts match the English source.
 - The translations were written with AI help, so a native review is welcome.
 
+## Lessons
+
+Each topic has its own page at `/roadmaps/<roadmap>/<topic>`: a short summary, an optional figure, the full lesson in Markdown (headings, explanations, code examples) and the links as "Reinforce". Each roadmap page also shows a map built automatically from its sections and topics.
+
+Topic front matter: `title`, optional `summary`, optional `figure` (`flow`, `layers` or `compare`), and `resources`. A topic without `summary` shows its whole text in the side panel. `src/content/topics/react/jsx.md` is the model lesson, with Spanish and Italian versions in `src/content/i18n/`. A translated figure must have the same type and number of items as the English one (`pnpm validate` checks it).
+
 ## Security and legal
 
 - Every page carries a Content-Security-Policy (added by Astro with hashes). `public/_headers` adds HSTS, `nosniff`, Referrer-Policy, Permissions-Policy and `frame-ancestors 'none'` for Netlify and Cloudflare Pages. On another host, set the same headers in its configuration.

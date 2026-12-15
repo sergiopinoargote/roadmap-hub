@@ -37,8 +37,42 @@ export const roadmapSchema = z.object({
     .min(1),
 });
 
+const figureItem = z.object({
+  label: z.string().min(1),
+  note: z.string().min(1).optional(),
+});
+
+/** A small explanatory figure, drawn by the site from words only, so it can be translated. */
+export const figureSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('flow'),
+    caption: z.string().min(1),
+    items: z.array(figureItem).min(2).max(7),
+  }),
+  z.object({
+    type: z.literal('layers'),
+    caption: z.string().min(1),
+    items: z.array(figureItem).min(2).max(7),
+  }),
+  z.object({
+    type: z.literal('compare'),
+    caption: z.string().min(1),
+    columns: z
+      .array(
+        z.object({
+          title: z.string().min(1),
+          items: z.array(z.string().min(1)).min(1).max(6),
+        }),
+      )
+      .length(2),
+  }),
+]);
+
 export const topicSchema = z.object({
   title: z.string().min(1),
+  /** One or two sentences for the side panel. Without it the panel shows the whole text. */
+  summary: z.string().min(1).optional(),
+  figure: figureSchema.optional(),
   resources: z.array(resourceSchema).min(1),
 });
 
@@ -65,6 +99,7 @@ export const practiceSchema = z.object({
   order: z.number().int(),
 });
 
+export type Figure = z.infer<typeof figureSchema>;
 export type Roadmap = z.infer<typeof roadmapSchema>;
 export type Topic = z.infer<typeof topicSchema>;
 export type Question = z.infer<typeof questionSchema>;
@@ -79,13 +114,20 @@ export const roadmapTranslationSchema = z.object({
     z.object({
       title: z.string().min(1),
       topics: z.array(
-        z.object({ id: z.string().regex(/^[a-z0-9-]+$/), title: z.string().min(1) }),
+        z.object({
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          title: z.string().min(1),
+        }),
       ),
     }),
   ),
 });
 
-export const topicTranslationSchema = z.object({ title: z.string().min(1) });
+export const topicTranslationSchema = z.object({
+  title: z.string().min(1),
+  summary: z.string().min(1).optional(),
+  figure: figureSchema.optional(),
+});
 
 export const questionTranslationSchema = z.object({
   questions: z.array(

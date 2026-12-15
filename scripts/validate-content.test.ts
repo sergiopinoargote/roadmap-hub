@@ -163,6 +163,48 @@ describe('validateContent', () => {
       expect(validateContent(root)).toEqual([]);
     });
 
+    describe('figures', () => {
+      const englishFigure = (items: number): string =>
+        `---\ntitle: html\nfigure:\n  type: flow\n  caption: Steps\n  items:\n${Array.from(
+          { length: items },
+          (_, i) => `    - label: S${i}\n`,
+        ).join(
+          '',
+        )}resources:\n  - type: docs\n    title: Docs\n    url: https://example.com\n---\nText.\n`;
+      const trFigure = (items: number): string =>
+        `---\ntitle: HTML\nfigure:\n  type: flow\n  caption: Pasos\n  items:\n${Array.from(
+          { length: items },
+          (_, i) => `    - label: P${i}\n`,
+        ).join('')}---\nTexto.\n`;
+
+      function setup(englishItems: number | null, trItems: number): string {
+        const root = withTranslations({
+          'es/topics/web/html.md': trFigure(trItems),
+        });
+        if (englishItems !== null) {
+          writeFileSync(
+            join(root, 'src', 'content', 'topics', 'web', 'html.md'),
+            englishFigure(englishItems),
+          );
+        }
+        return root;
+      }
+
+      it('accepts a translated figure with the same shape', () => {
+        expect(validateContent(setup(3, 3))).toEqual([]);
+      });
+
+      it('reports a translated figure with a different shape', () => {
+        const errors = validateContent(setup(3, 2));
+        expect(errors.join('\n')).toMatch(/figure.*same shape/);
+      });
+
+      it('reports a translated figure when English has none', () => {
+        const errors = validateContent(setup(null, 3));
+        expect(errors.join('\n')).toMatch(/figure.*no figure/);
+      });
+    });
+
     it('reports a translated topic that does not exist in English', () => {
       const root = withTranslations({ 'es/topics/web/nope.md': topicEs });
       expect(
