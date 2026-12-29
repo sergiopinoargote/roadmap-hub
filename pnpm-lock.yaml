@@ -18,8 +18,8 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource/caveat':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/ibm-plex-sans':
         specifier: ^5.3.1
         version: 5.3.1
@@ -458,8 +458,8 @@ packages:
   '@fontsource-variable/bricolage-grotesque@5.3.2':
     resolution: {integrity: sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ==}
 
-  '@fontsource/caveat@5.3.1':
-    resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
+  '@fontsource/caveat@6.0.0':
+    resolution: {integrity: sha512-F2+7r93mjaowUUAqIDzuvBhBnp58Tfu1HXWZVerpLK+f5qehEAUOVgeZuIqDxPvfQw2gVgDRUFsu016P8G/0zQ==}
 
   '@fontsource/ibm-plex-sans@5.3.1':
     resolution: {integrity: sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==}
@@ -2661,7 +2661,7 @@ snapshots:
 
   '@fontsource-variable/bricolage-grotesque@5.3.2': {}
 
-  '@fontsource/caveat@5.3.1': {}
+  '@fontsource/caveat@6.0.0': {}
 
   '@fontsource/ibm-plex-sans@5.3.1': {}
 
